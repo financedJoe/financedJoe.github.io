@@ -37,7 +37,8 @@ button:hover,.btn:hover{border-color:var(--acc2)}
 #loader.done{opacity:0;pointer-events:none}
 nav{position:sticky;top:0;z-index:10;background:var(--nav);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:22px;min-height:62px}
-nav .logo{font-weight:700;font-size:22px;text-decoration:none;margin-right:auto}
+nav .logo{font-weight:700;font-size:22px;text-decoration:none;margin-right:auto;flex:none}
+@media(max-width:640px){nav .wrap{gap:12px}nav .links{gap:14px;font-size:15px}#np{right:12px;bottom:12px}#np .chip2{width:46px;height:46px;min-height:46px}}
 nav .logo span{color:var(--acc2)}
 nav .links{display:flex;gap:20px;overflow-x:auto}
 nav .links a{text-decoration:none;color:var(--soft);flex:none;padding:10px 0}
@@ -170,7 +171,7 @@ footer{padding:28px 0;color:var(--soft);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{text-decoration:none}
 @media(max-width:900px){.docs{grid-template-columns:minmax(0,1fr)}.fit,.pkpanel,.models{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}header .wrap,.idx,.panel{grid-template-columns:minmax(0,1fr)}.list{flex-direction:row;overflow-x:auto;border-top:0;gap:8px;padding-bottom:6px}.list button{flex:none;max-width:250px;border:1px solid var(--line);border-radius:12px;gap:10px}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)!important}.tl div{grid-template-columns:minmax(0,1fr);gap:2px}nav .logo{display:none}.col{min-height:220px;padding:7px}.card{font-size:12.5px;padding:6px 7px}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)!important}.tl div{grid-template-columns:minmax(0,1fr);gap:2px}.col{min-height:220px;padding:7px}.card{font-size:12.5px;padding:6px 7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .snd{min-height:38px;padding:0 14px;font-size:13.5px;font-weight:600;flex:none}.snd[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 #sp{position:fixed;left:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}#sp iframe,#spi{width:300px;height:80px}
@@ -193,7 +194,7 @@ footer a{text-decoration:none}
 
 <nav><div class="wrap">
 <a class="logo" href="#top">joe<span>.</span></a>
-<div class="links"><a href="#work">Work<sup>11</sup></a><a href="#path">Experience</a><a href="#method">Method</a><a href="#hire">Work with me</a><a href="#contact">Contact</a></div><button class="theme" id="theme" type="button" aria-label="Switch to dark mode">☾</button>
+<div class="links"><a href="#work">Work<sup>12</sup></a><a href="#path">Experience</a><a href="#method">Method</a><a href="#hire">Work with me</a><a href="#contact">Contact</a></div><button class="theme" id="theme" type="button" aria-label="Switch to dark mode">☾</button>
 </div></nav>
 
 <header id="top"><div class="glow" id="glow" aria-hidden="true"></div><div class="wrap">
@@ -225,7 +226,7 @@ footer a{text-decoration:none}
 </div></div>
 
 <section id="work"><div class="wrap">
-<div class="head"><h2>the <em>work</em>.</h2><span class="num">01 / 11 projects</span></div>
+<div class="head"><h2>the <em>work</em>.</h2><span class="num">01 / 12 projects</span></div>
 <div class="idx">
 <div class="list" role="tablist" id="list"></div>
 <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
@@ -328,6 +329,7 @@ const work=[
  {t:'Authoring IBM\u2019s summer internship program',tag:'IBM · programs & people',d:'I authored the Summer Internship 2026 program and its playbook for IBM: how interns are selected, onboarded, organised into squads, mentored, reviewed and signed off at the end of the summer. It gave every squad lead the same rules for running and assessing their team.',spec:[['Wrote','Summer Internship 2026 Program & Playbook'],['Covers','Selection to sign-off'],['Used by','Squad leads and interns'],['Hiring','Communication first']]},
  {t:'Studio blueprints, vision down to task',tag:'Production design · documentation',d:'Before a team builds, I draw the studio: organisation and role hierarchy, Jira structure, operational pipeline, sprint cycle, and a work breakdown structure that takes the game from its vision to plain technical tasks. Every developer can then branch their work straight from the backlog.',spec:[['Diagrams','WBS, OBS, roles, pipeline, sprint cycle'],['Jira','Structure and backlog breakdown'],['Used for','Kickoffs, audits, onboarding'],['Tools','draw.io, Jira']]},
  {t:'A production operating system, automated',tag:'Consulting toolkit',d:'Merged everything I\u2019ve run across studios into one production operating system: principles, backlog structure, sprints, life cycle and launch, roles, playbooks, templates and a 40-check audit, with a small-team and a full-studio setup. Then I automated the setup itself, so a kickoff turns into a structured Jira backlog with commissions in hours, not days.',spec:[['Covers','Backlog, sprints, launch, roles, audit'],['Setups','Small team or full studio'],['Automation','Docs to Jira backlog and commissions'],['Tools','Jira, Claude, draw.io']]},
+ {t:'Live ops that keep players coming back',tag:'Willzic Productions · live operations',d:'As Head of Live Operations I lead live ops across Willzic\u2019s partnered games: the update calendar, in-game events and the fixes that follow, so each game keeps giving players a reason to return after launch.',spec:[['Role','Head of Live Operations'],['Scope','Partnered Roblox games'],['Owns','Updates, events, player return'],['Since','Current']],u:'https://willzic.productions/team',l:'Willzic team page'},
  {t:'Taking a construction firm onto an ERP',tag:'Smart Construction · operations',d:'Leading the Odoo ERP rollout that moves a construction company\u2019s operations from paper and spreadsheets to digital processes. My finance internships there and at Concrete Plus (inventory audits, cost analysis, site logs) mean I know the processes being replaced.',spec:[['System','Odoo ERP'],['Scope','Operations moved to digital'],['Role','Associate Project Manager'],['Since','Sep 2026']]}
 ];
 const caps=[
@@ -381,8 +383,8 @@ showWork();
 const now=[
  {org:'Clover Systems',t:'Director of Game Production & Design',d:'Owns production direction and delivery: planning, analysis and game design from concept to shippable milestones.',w:'Dec 2026 to now',u:'https://systems.clover-roblox.com/person?p=yousef-elyan',l:'My Clover profile'},
  {org:'Gradeon',t:'Administrative Oversight Council',d:'In charge of the auditing team at Gradeon, an audit company for game studios. Established the team\u2019s basics: audit method, checklist, reporting and follow-up.',w:'Dec 2026 to now',u:'https://systems.clover-roblox.com/gradeon',l:'Gradeon, a Clover subsidiary'},
- {org:'Willzic Productions',t:'Director of Live Operations',d:'',w:'Current'},
- {org:'Aquartz Studios',t:'Project Manager',d:'',w:'Current'},
+ {org:'Willzic Productions',t:'Head of Live Operations',d:'Leads live ops across Willzic\u2019s partnered games: updates, events and keeping players coming back.',w:'Current',u:'https://willzic.productions/team',l:'Willzic team page'},
+ {org:'Aquartz Studios',t:'Project Manager',d:'Runs project delivery for a Roblox studio building its own games, from prototype to post-launch updates.',w:'Current',u:'https://aquartzstudios.com/#team',l:'Aquartz Studios'},
  {org:'HammerDev',t:'Project Coordinator',d:'Author of the HammerDev Development Program: squads, sprint rhythm, status flow and dependency planning.',w:'Current',u:'https://www.roblox.com/communities/318915049',l:'HammerDev on Roblox'},
  {org:'Smart Construction',t:'Associate Project Manager',d:'Leads the Odoo ERP rollout and the move of operations to digital processes.',w:'Sep 2026 to now'}
 ];
