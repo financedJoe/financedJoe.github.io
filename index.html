@@ -198,6 +198,10 @@ footer a{text-decoration:none}
 @media(prefers-reduced-motion:reduce){#np.playing .chip2 i{animation:none}}
 
 body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--grain)}
+.hbk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:10px 0 26px}.hbk a{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;min-height:118px;transition:border-color .2s,transform .2s}.hbk a:hover{border-color:var(--acc2);transform:translateY(-2px)}.hbk b{color:var(--acc2);font-size:13px}.hbk span{font-weight:600;line-height:1.2}.hbk small{color:var(--soft);font-size:13.5px;line-height:1.35}
+#handbook .btns{display:flex;flex-wrap:wrap;gap:10px}
+.pitch{flex:none;text-decoration:none;font-weight:600;font-size:14px;color:#fff;background:var(--acc);border-radius:999px;padding:8px 14px}.pitch:hover{filter:brightness(1.15)}
+@media(max-width:900px){.hbk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.pitch{display:none}}
 .offer{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-block:26px;border-bottom:1px solid var(--line)}
 .offer small{display:block;color:var(--acc2);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
 .offer h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}.offer p{color:var(--soft);margin:0;max-width:44em}
@@ -239,21 +243,21 @@ dialog#mailbox{max-width:min(420px,92vw);width:100%;border:1px solid var(--line)
 </head>
 <body>
 <a class="skip" href="#work">Skip to content</a>
-<div id="loader" aria-hidden="true"><div>portfolio loading. <b id="pct">0%</b><small>Planning sprint…</small></div></div>
+<div id="loader" aria-hidden="true"><div>studio loading. <b id="pct">0%</b><small>Planning sprint…</small></div></div>
 
 <nav><div class="wrap">
 <a class="logo" href="#top">joe<span>.</span></a>
-<div class="links"><a href="#work">Work<sup>12</sup></a><a href="#structure">Structure</a><a href="#path">Experience</a><a href="#method">Method</a><a href="#hire">Work with me</a><a href="#contact">Contact</a></div><button class="theme" id="theme" type="button" aria-label="Switch to dark mode">☾</button>
+<div class="links"><a href="#hire">Services</a><a href="#structure">Structure</a><a href="#work">Work<sup>12</sup></a><a href="handbook/">Handbook</a><a href="#path">Experience</a><a href="#contact">Contact</a></div><a class="pitch" href="pitch/" title="Present the pitch deck">Pitch ▸</a><button class="theme" id="theme" type="button" aria-label="Switch to dark mode">☾</button>
 </div></nav>
 
 <header id="top"><div class="glow" id="glow" aria-hidden="true"></div><div class="wrap">
 <div>
-<div class="label"><b>Portfolio / 2026</b><span>Cairo, Egypt · remote worldwide</span></div>
+<div class="label"><b>Game production consulting</b><span>Cairo, Egypt · remote worldwide</span></div>
 <h1>hello, i'm <em>joe</em>.</h1>
 <div class="roles-line">i run <button id="rw" aria-live="polite">production</button><small>tap to change</small></div>
 <p class="slogan">Enterprise-grade production. <span>Indie-speed delivery.</span></p>
 <p class="sub">Yousef Elyan. <strong>What the best industries run on, brought to your studio.</strong> I bring what no studio has brought you before: production, design and project management in one seat, so your team ships on clean ground rules.</p>
-<div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Intro%20call">Book a free intro call</a><a class="btn" href="#work">See the work</a></div>
+<div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Intro%20call">Book a free intro call</a><a class="btn" href="#hire">See the services</a><a class="btn" href="services.pdf" target="_blank" rel="noopener">Download profile (PDF)</a></div>
 </div>
 <div class="board" aria-label="Interactive sample sprint board">
 <div class="bar"><b>sprint 3 · try it: drag or tap cards</b><span id="day">Day 1 of 5</span></div>
@@ -276,6 +280,27 @@ dialog#mailbox{max-width:min(420px,92vw);width:100%;border:1px solid var(--line)
 </div></div>
 <div class="wrap offer"><div><small>Start here</small><h3>A production audit, in 1 to 2 weeks</h3><p>I score how your studio plans, tracks and ships against 40 checks, then hand back the top five risks and a 30-day fix plan your team can run without me. Scope and fee are agreed together on a free intro call.</p></div><div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Intro%20call">Book a free intro call</a><a class="btn" href="#hire">See all six packages</a></div></div>
 
+<section id="hire"><div class="wrap">
+<div class="head"><h2>the <em>services</em>.</h2><span class="num" id="n5"></span></div>
+<p class="intro">I help game studios ship on time by running, fixing or setting up their production, mostly for teams of about 5 to 60 people on Roblox, mobile or PC. Tick what sounds like your studio and I'll show you where to start.</p>
+<div class="fit">
+<div class="signs" id="signs" role="group" aria-label="Signs your studio needs help"></div>
+<div class="rec" id="rec" aria-live="polite"></div>
+</div>
+<div class="pk"><div class="pktabs" role="tablist" id="pktabs"></div><div class="pkpanel" id="pkpanel" role="tabpanel"></div></div>
+<p class="note"><b>Studio recovery</b> can be added to any package when a game is in trouble: stabilise, talk to every developer, diagnose the drop, re-scope by cost against impact, re-staff on honest written terms, fix monetisation, and take a written continue, pivot or wind-down decision after six weeks.</p>
+<h3 class="sub3">How an engagement starts</h3>
+<div class="steps" id="steps"></div>
+<div class="models" id="models"></div>
+<div class="docs" id="docs"></div></div></section>
+
+<section id="structure"><div class="wrap">
+<div class="head"><h2>the <em>structure</em>.</h2><span class="num" id="n2"></span></div>
+<p class="intro">My organisation breakdown structure. I sit in three seats, each with its own remit: consultant, head of production and project manager. Every role has one named owner, squads own whole systems, and discipline leads set the quality bar. Tap any role to see what it owns and produces.</p>
+<div class="obs"><div class="bar"><b>studio OBS · tap a role<span class="swipe"> · swipe sideways</span></b><div class="seg" role="group" aria-label="Studio size"><button id="obsFull" aria-pressed="true">Full studio</button><button id="obsSmall" aria-pressed="false">Small team</button></div></div>
+<div class="hats" id="hats" role="group" aria-label="My seats"></div><div class="obsg"><div class="otree"><div class="oin" id="oin"></div></div><div class="opanel" id="opanel" aria-live="polite"></div></div>
+<div class="olegend"><span>delivery and reporting</span><span class="d">advises or sets the quality bar</span></div></div>
+</div></section>
 <section id="work"><div class="wrap">
 <div class="head"><h2>the <em>work</em>.</h2><span class="num" id="n1"></span></div>
 <div class="idx">
@@ -289,13 +314,7 @@ dialog#mailbox{max-width:min(420px,92vw);width:100%;border:1px solid var(--line)
 </div></section>
 
 <div class="qband"><div class="wrap"><blockquote>Yousef is, without question, the kind of leader who uplifts those around him.</blockquote><div class="who"><span><b>Founder &amp; CEO, Solaria Interactive</b> · recommendation letter, Oct 2025</span><button class="letterbtn" type="button">Read the full letter</button></div></div></div>
-<section id="structure"><div class="wrap">
-<div class="head"><h2>the <em>structure</em>.</h2><span class="num" id="n2"></span></div>
-<p class="intro">My organisation breakdown structure. I sit in three seats, each with its own remit: consultant, head of production and project manager. Every role has one named owner, squads own whole systems, and discipline leads set the quality bar. Tap any role to see what it owns and produces.</p>
-<div class="obs"><div class="bar"><b>studio OBS · tap a role<span class="swipe"> · swipe sideways</span></b><div class="seg" role="group" aria-label="Studio size"><button id="obsFull" aria-pressed="true">Full studio</button><button id="obsSmall" aria-pressed="false">Small team</button></div></div>
-<div class="hats" id="hats" role="group" aria-label="My seats"></div><div class="obsg"><div class="otree"><div class="oin" id="oin"></div></div><div class="opanel" id="opanel" aria-live="polite"></div></div>
-<div class="olegend"><span>delivery and reporting</span><span class="d">advises or sets the quality bar</span></div></div>
-</div></section>
+
 
 <section id="path"><div class="wrap">
 <div class="head"><h2>the <em>path</em>.</h2><span class="num" id="n3"></span></div>
@@ -310,19 +329,14 @@ dialog#mailbox{max-width:min(420px,92vw);width:100%;border:1px solid var(--line)
 <div class="games"><b>See the work for yourself</b><div class="svc" id="games"></div></div>
 </div></section>
 
-<section id="hire"><div class="wrap">
-<div class="head"><h2>work <em>with me</em>.</h2><span class="num" id="n5"></span></div>
-<p class="intro">I help game studios ship on time by running, fixing or setting up their production, mostly for teams of about 5 to 60 people on Roblox, mobile or PC. Tick what sounds like your studio and I'll show you where to start.</p>
-<div class="fit">
-<div class="signs" id="signs" role="group" aria-label="Signs your studio needs help"></div>
-<div class="rec" id="rec" aria-live="polite"></div>
-</div>
-<div class="pk"><div class="pktabs" role="tablist" id="pktabs"></div><div class="pkpanel" id="pkpanel" role="tabpanel"></div></div>
-<p class="note"><b>Studio recovery</b> can be added to any package when a game is in trouble: stabilise, talk to every developer, diagnose the drop, re-scope by cost against impact, re-staff on honest written terms, fix monetisation, and take a written continue, pivot or wind-down decision after six weeks.</p>
-<h3 class="sub3">How an engagement starts</h3>
-<div class="steps" id="steps"></div>
-<div class="models" id="models"></div>
-<div class="docs" id="docs"></div></div></section>
+
+
+<section id="handbook"><div class="wrap">
+<div class="head"><h2>the <em>handbook</em>.</h2><span class="num"><b>10</b> / 10 chapters</span></div>
+<p class="intro">The operating system I run and audit studios with, open to read. Ten chapters, written to work at any studio size. Clients keep a copy; anyone can browse it.</p>
+<div class="hbk" id="hbk"></div>
+<div class="btns"><a class="btn main" href="handbook/">Open the handbook</a><a class="btn" href="handbook/#studio-audit-checklist">The 40-check studio audit</a><a class="btn" href="pitch/">See the pitch deck</a></div>
+</div></section>
 
 <section id="contact"><div class="wrap">
 <div class="head"><h2>say <em>hi</em>.</h2><span class="num" id="n6"></span></div>
@@ -454,6 +468,8 @@ const now=[
  {org:'Willzic Productions',t:'Head of Live Operations',d:'Leads live ops across Willzic\u2019s partnered games: updates, events and keeping players coming back.',w:'Current',u:'https://willzic.productions/team',l:'Willzic team page'},
  {org:'Aquartz Studios',t:'Project Manager',d:'Runs project delivery for a Roblox studio building its own games, from prototype to post-launch updates.',w:'Current',u:'https://aquartzstudios.com/#team',l:'Aquartz Studios'},
  {org:'HammerDev',t:'Project Coordinator',d:'Author of the HammerDev Development Program: squads, sprint rhythm, status flow and dependency planning.',w:'Current',u:'https://www.roblox.com/communities/318915049',l:'HammerDev on Roblox'},
+ {org:'Noobly Studios',t:'Project Manager',d:'Project management on Escape from Roblox (EFR), the studio\u2019s game, now in beta (about 947K visits).',w:'Roblox studio',u:'https://www.roblox.com/games/131734762450209/EFR',l:'Escape from Roblox'},
+ {org:'Oathcrown',t:'Project Manager',d:'Project management for the Oathcrown community\u2019s game, The Last Dance.',w:'Roblox community'},
  {org:'Smart Construction',t:'Associate Project Manager',d:'Leads the Odoo ERP rollout and the move of operations to digital processes.',w:'Sep 2026 to now'}
 ];
 const past=[
@@ -468,6 +484,9 @@ $('now').innerHTML=now.map(r=>`<div><span class="org">${esc(r.org)}</span><b>${e
 $('tl').innerHTML=past.map(([a,b,c,u,l,x])=>`<div><i>${esc(a)}</i><span><b>${esc(b)}</b>${c?`<p>${esc(c)}</p>`:''}<span class="links2">${x?`<button class="letterbtn" type="button">Read the CEO’s recommendation letter</button>`:''}${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`:''}</span></span></div>`).join('');
 const dlg=$('letter');document.addEventListener('click',e=>{if(e.target.closest('.letterbtn'))dlg.showModal();if(e.target.closest('#closel')||e.target===dlg)dlg.close()});
 
+
+/* handbook teaser */
+$('hbk').innerHTML=[['production-operating-system','Start here','Ten core rules and how to pick your setup'],['backlog-structure','Backlog structure','Levels, naming, fields, statuses'],['sprints-and-ceremonies','Sprints','Both cadences, day by day'],['life-cycle-design-and-launch','Life cycle and launch','Gates, design docs, KPIs, live ops'],['roles-teams-and-communication','Roles and teams','Role map, squads, hiring, pay'],['playbook-when-things-go-wrong','Playbook','When things go wrong'],['templates','Templates','Copy-paste formats for every task'],['consulting-approach','Consulting approach','Discovery, the two lanes, what you get'],['studio-audit-checklist','Studio audit','The 40 checks I score studios on'],['method-review','Method review','How the method compares with common practice']].map(([id,t,d],i)=>`<a href="handbook/#${id}"><b>${String(i+1).padStart(2,'0')}</b><span>${esc(t)}</span><small>${esc(d)}</small></a>`).join('');
 /* method */
 const method=[
  ['Discovery first','Before I take anything on I ask for the scope, responsibilities, current project status, what the department needs and how many people are in it.'],
@@ -479,6 +498,7 @@ const method=[
 ];
 $('mlist').innerHTML=method.map(([a,b])=>`<div><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('');
 const proof=[['Solaria Interactive and studios I\u2019ve run',[['Kaiju Revolution','https://www.roblox.com/games/17253714789/Kaiju-Revolution'],['CyberNet BETA','https://www.roblox.com/games/94098365156148/CyberNet-BETA'],['Titanage REVAMP','https://www.roblox.com/communities/672765555/Titanage-REVAMP'],['Nocturnal Studios','https://www.roblox.com/communities/7421064']]],
+ ['Other studios I project-manage',[['Escape from Roblox (EFR)','https://www.roblox.com/games/131734762450209/EFR'],['Noobly Studios','https://www.roblox.com/communities/35288134']]],
  ['Willzic Productions, games I run live ops for',[['Urban Graffiti','https://www.roblox.com/games/124675142564227/Urban-Graffiti'],['A Very Deep Pool','https://www.roblox.com/games/16539629369/A-Very-Deep-Pool'],['Get Chased by Hulk','https://www.roblox.com/games/101527854251487/Get-Chased-by-Hulk'],['Roller Life','https://www.roblox.com/games/80379629003961/Roller-Life'],['Dress My Room','https://www.roblox.com/games/97346690830559/Dress-My-Room'],['Project Clutch Up','https://www.roblox.com/games/90861052496961/Project-Clutch-Up'],['Top Corner Free Kick','https://www.roblox.com/games/75402278775496/Top-Corner-Free-Kick']]]];
 $('games').innerHTML=proof.map(([h,g])=>`<small class="pg">${esc(h)}</small>`+g.map(([a,b])=>`<a class="chip" href="${esc(b)}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join('')).join('');
 
