@@ -165,7 +165,7 @@ dialog#letter img{display:block;width:100%;height:auto}.quote{padding:14px 18px;
 .handles a{font-size:19px;text-decoration:none;overflow-wrap:anywhere}
 .handles .h{font-size:19px}
 .handles a:hover{color:var(--acc2)}
-.handles .row{display:flex;gap:8px;flex-wrap:wrap}
+.handles .row{display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;border:0;padding:0;border-radius:0}.handles .row .btn{font-size:14px;min-height:44px;padding:0 16px}.handles .row .btn.main:hover{color:#fff}
 .handles button{min-height:44px;font-size:14px;padding:0 14px}
 footer{padding:28px 0;color:var(--soft);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -448,7 +448,7 @@ $('models').innerHTML=[['Fixed fee','One price per package: audit, setup or plan
 
 /* contact */
 const handles=[['Email','yousefelyan411@gmail.com','mailto:yousefelyan411@gmail.com'],['Discord','@2makaveli',''],['LinkedIn','linkedin.com/in/yousefelyan','https://www.linkedin.com/in/yousefelyan'],['Clover leadership profile','systems.clover-roblox.com','https://systems.clover-roblox.com/person?p=yousef-elyan']];
-$('handles').innerHTML=handles.map(([a,b,c],i)=>`<div><b>${esc(a)}</b>${c?`<a href="${esc(c)}" target="_blank" rel="noopener">${esc(b)}</a>`:`<span class="h">${esc(b)}</span>`}<div class="row"><button data-c="${i}">${i<2?'Copy':'Copy link'}</button></div></div>`).join('');
+$('handles').innerHTML=handles.map(([a,b,c],i)=>`<div><b>${esc(a)}</b>${c?`<a href="${esc(c)}" target="_blank" rel="noopener">${esc(b)}</a>`:`<span class="h">${esc(b)}</span>`}<div class="row"><button data-c="${i}">${i<2?'Copy':'Copy link'}</button>${i===0?`<a class="btn main" href="${esc(c)}?subject=${encodeURIComponent('Working together')}">Email me</a>`:''}</div></div>`).join('');
 $('handles').addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;try{await navigator.clipboard.writeText(+b.dataset.c<2?handles[+b.dataset.c][1]:handles[+b.dataset.c][2]);b.textContent='Copied'}catch{b.textContent=handles[+b.dataset.c][1]}setTimeout(()=>b.textContent=+b.dataset.c<2?'Copy':'Copy link',1800)});
 
 
