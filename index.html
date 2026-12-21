@@ -470,7 +470,7 @@ const now=[
  {org:'Aquartz Studios',t:'Project Manager',d:'Runs project delivery for a Roblox studio building its own games, from prototype to post-launch updates.',w:'Current',u:'https://aquartzstudios.com/#team',l:'Aquartz Studios'},
  {org:'HammerDev',t:'Project Coordinator',d:'Author of the HammerDev Development Program: squads, sprint rhythm, status flow and dependency planning.',w:'Current',u:'https://www.roblox.com/communities/318915049',l:'HammerDev on Roblox'},
  {org:'Noobly Studios',t:'Project Manager',d:'Project management on Escape from Roblox (EFR), the studio\u2019s game, now in beta (about 947K visits).',w:'Roblox studio',u:'https://www.roblox.com/games/131734762450209/EFR',l:'Escape from Roblox'},
- {org:'Oathcrown',t:'Project Manager',d:'Project management for the Oathcrown community\u2019s game, The Last Dance.',w:'Roblox community'},
+ {org:'Oathcrown',t:'Project Manager',d:'Project management for the Oathcrown community\u2019s game, The Last Dance.',w:'Roblox community',u:'https://www.roblox.com/communities/15749575/OATHCROWN',l:'OATHCROWN on Roblox'},
  {org:'Smart Construction',t:'Associate Project Manager',d:'Leads the Odoo ERP rollout and the move of operations to digital processes.',w:'Sep 2026 to now'}
 ];
 const past=[
@@ -499,7 +499,7 @@ const method=[
 ];
 $('mlist').innerHTML=method.map(([a,b])=>`<div><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('');
 const proof=[['Solaria Interactive and studios I\u2019ve run',[['Kaiju Revolution','https://www.roblox.com/games/17253714789/Kaiju-Revolution'],['CyberNet BETA','https://www.roblox.com/games/94098365156148/CyberNet-BETA'],['Titanage REVAMP','https://www.roblox.com/communities/672765555/Titanage-REVAMP'],['Nocturnal Studios','https://www.roblox.com/communities/7421064']]],
- ['Other studios I project-manage',[['Escape from Roblox (EFR)','https://www.roblox.com/games/131734762450209/EFR'],['Noobly Studios','https://www.roblox.com/communities/35288134']]],
+ ['Other studios I project-manage',[['Escape from Roblox (EFR)','https://www.roblox.com/games/131734762450209/EFR'],['Noobly Studios','https://www.roblox.com/communities/35288134'],['OATHCROWN','https://www.roblox.com/communities/15749575/OATHCROWN']]],
  ['Willzic Productions, games I run live ops for',[['Urban Graffiti','https://www.roblox.com/games/124675142564227/Urban-Graffiti'],['A Very Deep Pool','https://www.roblox.com/games/16539629369/A-Very-Deep-Pool'],['Get Chased by Hulk','https://www.roblox.com/games/101527854251487/Get-Chased-by-Hulk'],['Roller Life','https://www.roblox.com/games/80379629003961/Roller-Life'],['Dress My Room','https://www.roblox.com/games/97346690830559/Dress-My-Room'],['Project Clutch Up','https://www.roblox.com/games/90861052496961/Project-Clutch-Up'],['Top Corner Free Kick','https://www.roblox.com/games/75402278775496/Top-Corner-Free-Kick']]]];
 $('games').innerHTML=proof.map(([h,g])=>`<small class="pg">${esc(h)}</small>`+g.map(([a,b])=>`<a class="chip" href="${esc(b)}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join('')).join('');
 
