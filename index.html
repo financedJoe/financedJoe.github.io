@@ -173,10 +173,18 @@ footer a{text-decoration:none}
 @media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)!important}.tl div{grid-template-columns:minmax(0,1fr);gap:2px}nav .logo{display:none}.col{min-height:220px;padding:7px}.card{font-size:12.5px;padding:6px 7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .snd{min-height:38px;padding:0 14px;font-size:13.5px;font-weight:600;flex:none}.snd[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-#player{position:fixed;right:16px;bottom:16px;z-index:25;width:min(360px,calc(100vw - 32px));background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 12px 32px rgba(26,21,18,.18);display:none}
-#player.open{display:block}#player .pbar{display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:13.5px}#player .pbar b{margin-right:auto}
-#player .pbar button,#player .pbar a{min-height:36px;padding:0 12px;font-size:13px}#player .pbar a{border:1px solid var(--line);border-radius:999px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
-#sp{border-radius:12px;overflow:hidden;min-height:80px}
+#sp{position:fixed;left:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}#sp iframe,#spi{width:300px;height:80px}
+#np{position:fixed;right:18px;bottom:18px;z-index:25;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#np .chip2{width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;background:var(--acc);border:0;color:#fff;justify-content:center;gap:3px;box-shadow:0 8px 22px rgba(118,0,0,.35)}
+#np .chip2 i{display:block;width:3px;height:14px;background:#fff;border-radius:2px;transform-origin:bottom}
+#np.playing .chip2 i{animation:eq 1s ease-in-out infinite}#np.playing .chip2 i:nth-child(2){animation-delay:-.35s}#np.playing .chip2 i:nth-child(3){animation-delay:-.7s}
+@keyframes eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+#np .pop{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:min(290px,calc(100vw - 36px));box-shadow:0 12px 32px rgba(0,0,0,.25);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s,transform .2s}
+#np:hover .pop,#np:focus-within .pop,#np.show .pop{opacity:1;transform:none;pointer-events:auto}
+#np .pop small{display:block;color:var(--acc2);font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+#np .pop b{display:block;font-size:15.5px;line-height:1.3;margin-top:2px}#np .pop span{display:block;color:var(--soft);font-size:13.5px}
+#np .pop div{display:flex;gap:8px;margin-top:10px}#np .pop button,#np .pop a{min-height:34px;padding:0 12px;font-size:13px}#np .pop a{border:1px solid var(--line);border-radius:999px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
+@media(prefers-reduced-motion:reduce){#np.playing .chip2 i{animation:none}}
 </style>
 </head>
 <body>
@@ -185,7 +193,7 @@ footer a{text-decoration:none}
 
 <nav><div class="wrap">
 <a class="logo" href="#top">joe<span>.</span></a>
-<div class="links"><a href="#work">Work<sup>11</sup></a><a href="#path">Experience</a><a href="#method">Method</a><a href="#hire">Work with me</a><a href="#contact">Contact</a></div><button class="theme" id="theme" type="button" aria-label="Switch to dark mode">☾</button><button class="snd" id="snd" type="button" aria-pressed="true" aria-controls="player">♪ music on</button>
+<div class="links"><a href="#work">Work<sup>11</sup></a><a href="#path">Experience</a><a href="#method">Method</a><a href="#hire">Work with me</a><a href="#contact">Contact</a></div><button class="theme" id="theme" type="button" aria-label="Switch to dark mode">☾</button>
 </div></nav>
 
 <header id="top"><div class="glow" id="glow" aria-hidden="true"></div><div class="wrap">
@@ -262,7 +270,7 @@ footer a{text-decoration:none}
 </div></section>
 
 <dialog id="letter" aria-label="Recommendation letter from Solaria Interactive"><div class="dhead"><b>Recommendation · Kerven Wolf Sincere, Founder &amp; CEO, Solaria Interactive</b><button id="closel" type="button">Close</button></div><img src="solaria-recommendation.jpg" alt="Letter of recommendation for Yousef Elyan from the Founder and CEO of Solaria Interactive LLC, dated October 23, 2025"><p class="quote">“Yousef is, without question, the kind of leader who uplifts those around him.”</p></dialog>
-<div id="player" class="open" role="region" aria-label="Music player"><div class="pbar"><b>joe’s playlist</b><button id="shuf" type="button">Shuffle</button><a href="https://open.spotify.com/playlist/0P0Rgbv2oksGYXrTlj7VeR" target="_blank" rel="noopener">Spotify ↗</a><button id="pclose" type="button" aria-label="Close player">✕</button></div><div id="sp"><div id="spi"></div></div></div>
+<div id="sp" aria-hidden="true"><div id="spi"></div></div><div id="np"><div class="pop" id="pop" role="status"><small id="nps">Tap anywhere to play</small><b id="npt">joe’s playlist</b><span id="npa"></span><div><button id="shuf" type="button">Shuffle</button><button id="mute" type="button">Mute</button><a href="https://open.spotify.com/playlist/0P0Rgbv2oksGYXrTlj7VeR" target="_blank" rel="noopener">Spotify ↗</a></div></div><button class="chip2" id="npb" type="button" aria-label="Music: show what’s playing" aria-controls="pop"><i></i><i></i><i></i></button></div>
 <footer><div class="wrap"><span>joe. · © 2026 Yousef Elyan</span><a href="#top">Back to top ↑</a></div></footer>
 
 <script>
@@ -436,24 +444,26 @@ $('handles').innerHTML=handles.map(([a,b,c],i)=>`<div><b>${esc(a)}</b>${c?`<a hr
 $('handles').addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;try{await navigator.clipboard.writeText(+b.dataset.c<2?handles[+b.dataset.c][1]:handles[+b.dataset.c][2]);b.textContent='Copied'}catch{b.textContent=handles[+b.dataset.c][1]}setTimeout(()=>b.textContent=+b.dataset.c<2?'Copy':'Copy link',1800)});
 
 
-/* music: Joe's Spotify playlist, always on: starts on the visitor's first tap, click or key, random track each time */
+/* music: Joe's Spotify playlist, always on. The Spotify player is hidden; a themed chip shows the song on hover. */
 {
-const ids=['7eAZT1tIeaVMvljSx0Rgeb','7I2GzEUE2hADoq9uuAvYh7','0BxE4FqsDD1Ot4YuBXwAPp','7xAxfesAmS3AD6bqfBh9GN','0LBdR8Oub0hKQSuW9KEfvt','4hjxVY7QYNDmOclMny7hVY','6urCAbunOQI4bLhmGpX7iS','4h5KB1btt2aZBq9EJHmWF4','2Jz0vpHfPTtwkXa03R6Swg','3BaKLTlA5X7ApOxDMSZtoY','3riRdhyMDfEQz5nKrxfbwv','0hrUkTth28irKp4NrUM7a5'];
-let last=-1,ctl=null,on=true,ended=false,started=false;
+const tr=[['7eAZT1tIeaVMvljSx0Rgeb','Before I Let Go','Maze, Frankie Beverly'],['7I2GzEUE2hADoq9uuAvYh7','Ana Ghaltan','Bahaa Sultan'],['0BxE4FqsDD1Ot4YuBXwAPp','505','Arctic Monkeys'],['7xAxfesAmS3AD6bqfBh9GN','Masadaat Etabelna','Ramy Sabry'],['0LBdR8Oub0hKQSuW9KEfvt','بحكيلك عن الأيام','Ramy Sabry'],['4hjxVY7QYNDmOclMny7hVY','Dead Presidents II','JAY-Z'],['6urCAbunOQI4bLhmGpX7iS','Don\u2019t Speak','No Doubt'],['4h5KB1btt2aZBq9EJHmWF4','Slave to the Rhythm','Michael Jackson'],['2Jz0vpHfPTtwkXa03R6Swg','Pt. 2 (feat. Tupac Shakur)','Jon B., 2Pac'],['3BaKLTlA5X7ApOxDMSZtoY','Circe','Zak Azoury'],['3riRdhyMDfEQz5nKrxfbwv','MUTT (feat. Chris Brown)','Leon Thomas, Chris Brown'],['0hrUkTth28irKp4NrUM7a5','On Top of the Game','Lawless']];
+let cur=-1,ctl=null,on=true,ended=false,started=false;
 try{if(localStorage.getItem('music')==='off')on=false}catch(e){}
-const pick=()=>{let i;do{i=Math.random()*ids.length|0}while(ids.length>1&&i===last);last=i;return 'spotify:track:'+ids[i]};
-const P=$('player'),B=$('snd');
-const ui=()=>{B.setAttribute('aria-pressed',on);B.textContent=on?'♪ music on':'♪ music off';P.classList.toggle('open',on)};
-const play=()=>{if(ctl&&on){ctl.play();started=true}};
-window.onSpotifyIframeApiReady=api=>{api.createController($('spi'),{uri:pick(),width:'100%',height:80},c=>{ctl=c;
+const N=$('np');
+const pick=()=>{let i;do{i=Math.random()*tr.length|0}while(tr.length>1&&i===cur);cur=i;return 'spotify:track:'+tr[i][0]};
+const ui=()=>{const t=tr[cur]||['','joe\u2019s playlist',''];$('npt').textContent=t[1];$('npa').textContent=t[2];
+ $('nps').textContent=!on?'Music muted':started?'Now playing':'Tap anywhere to play';$('mute').textContent=on?'Mute':'Unmute';N.classList.toggle('playing',on&&started)};
+const play=()=>{if(ctl&&on){ctl.play();started=true;ui()}};
+window.onSpotifyIframeApiReady=api=>{api.createController($('spi'),{uri:pick(),width:300,height:80},c=>{ctl=c;ui();
  c.addListener('playback_update',e=>{const d=e.data;if(!d||!d.duration)return;if(!d.isPaused&&d.position<d.duration-1500)ended=false;
-  if(d.position>=d.duration-1500&&!ended){ended=true;c.loadUri(pick());setTimeout(()=>on&&c.play(),800)}})})};
+  if(d.position>=d.duration-1500&&!ended){ended=true;c.loadUri(pick());ui();setTimeout(()=>on&&c.play(),800)}})})};
 const sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;document.body.appendChild(sc);
-const first=e=>{if(e.target.closest&&e.target.closest('#snd,#player'))return;['pointerdown','keydown'].forEach(t=>removeEventListener(t,first,true));if(!started)play()};
+const first=e=>{if(e.target.closest&&e.target.closest('#np'))return;['pointerdown','keydown'].forEach(t=>removeEventListener(t,first,true));if(!started)play()};
 ['pointerdown','keydown'].forEach(t=>addEventListener(t,first,true));
-B.addEventListener('click',()=>{on=!on;try{localStorage.setItem('music',on?'on':'off')}catch(e){}ui();if(on)play();else ctl&&ctl.pause()});
-$('pclose').addEventListener('click',()=>{on=false;try{localStorage.setItem('music','off')}catch(e){}ui();ctl&&ctl.pause()});
-$('shuf').addEventListener('click',()=>{if(ctl){ctl.loadUri(pick());setTimeout(()=>ctl.play(),800);started=true}});
+const setOn=v=>{on=v;try{localStorage.setItem('music',on?'on':'off')}catch(e){}if(on)play();else ctl&&ctl.pause();ui()};
+$('mute').addEventListener('click',()=>setOn(!on));
+$('npb').addEventListener('click',()=>{if(!started&&on){play();return}N.classList.toggle('show')});
+$('shuf').addEventListener('click',()=>{if(ctl){ctl.loadUri(pick());on=true;started=true;ui();setTimeout(()=>ctl.play(),800)}});
 ui();
 }
 
