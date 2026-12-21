@@ -538,7 +538,7 @@ $('handles').addEventListener('click',async e=>{const b=e.target.closest('button
 
 /* music: Joe's Spotify playlist; plays only when the visitor presses the button. Spotify's player is hidden; the popup shows the song. */
 {
-const tr=[['7eAZT1tIeaVMvljSx0Rgeb','Before I Let Go','Maze, Frankie Beverly'],['7I2GzEUE2hADoq9uuAvYh7','Ana Ghaltan','Bahaa Sultan'],['0BxE4FqsDD1Ot4YuBXwAPp','505','Arctic Monkeys'],['7xAxfesAmS3AD6bqfBh9GN','Masadaat Etabelna','Ramy Sabry'],['0LBdR8Oub0hKQSuW9KEfvt','بحكيلك عن الأيام','Ramy Sabry'],['4hjxVY7QYNDmOclMny7hVY','Dead Presidents II','JAY-Z'],['6urCAbunOQI4bLhmGpX7iS','Don\u2019t Speak','No Doubt'],['4h5KB1btt2aZBq9EJHmWF4','Slave to the Rhythm','Michael Jackson'],['2Jz0vpHfPTtwkXa03R6Swg','Pt. 2 (feat. Tupac Shakur)','Jon B., 2Pac'],['3BaKLTlA5X7ApOxDMSZtoY','Circe','Zak Azoury'],['3riRdhyMDfEQz5nKrxfbwv','MUTT (feat. Chris Brown)','Leon Thomas, Chris Brown'],['0hrUkTth28irKp4NrUM7a5','On Top of the Game','Lawless']];
+let tr=[['7eAZT1tIeaVMvljSx0Rgeb','Before I Let Go','Maze, Frankie Beverly'],['7I2GzEUE2hADoq9uuAvYh7','Ana Ghaltan','Bahaa Sultan'],['0BxE4FqsDD1Ot4YuBXwAPp','505','Arctic Monkeys'],['7xAxfesAmS3AD6bqfBh9GN','Masadaat Etabelna','Ramy Sabry'],['0LBdR8Oub0hKQSuW9KEfvt','بحكيلك عن الأيام','Ramy Sabry'],['4hjxVY7QYNDmOclMny7hVY','Dead Presidents II','JAY-Z'],['6urCAbunOQI4bLhmGpX7iS','Don\u2019t Speak','No Doubt'],['4h5KB1btt2aZBq9EJHmWF4','Slave to the Rhythm','Michael Jackson'],['2Jz0vpHfPTtwkXa03R6Swg','Pt. 2 (feat. Tupac Shakur)','Jon B., 2Pac'],['3BaKLTlA5X7ApOxDMSZtoY','Circe','Zak Azoury'],['3riRdhyMDfEQz5nKrxfbwv','MUTT (feat. Chris Brown)','Leon Thomas, Chris Brown'],['0hrUkTth28irKp4NrUM7a5','On Top of the Game','Lawless']];
 let cur=-1,ctl=null,playing=false,used=false,ended=false,pend=false;
 const N=$('np'),D=$('npb');
 try{const l=tr.findIndex(t=>t[0]===localStorage.getItem('lastTrack'));if(l>-1)cur=l}catch(e){}
@@ -549,7 +549,9 @@ const ui=()=>{const t=tr[cur];if(used&&t){$('npt').textContent=t[1];$('npa').tex
 window.onSpotifyIframeApiReady=api=>{api.createController($('spi'),{uri:pick(),width:300,height:80},c=>{ctl=c;if(pend){pend=false;c.play()}
  c.addListener('playback_update',e=>{const d=e.data;if(!d)return;playing=!d.isPaused;if(d.duration&&!d.isPaused&&d.position<d.duration-1500)ended=false;
   if(d.duration&&d.position>=d.duration-1500&&!ended){ended=true;c.loadUri(pick());setTimeout(()=>c.play(),800)}ui()})})};
-const sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;document.body.appendChild(sc);
+const load=()=>{const sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;document.body.appendChild(sc)};
+/* tracks.json is re-synced from the playlist every hour by a GitHub Action; the list above is only a fallback */
+fetch('tracks.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length&&j.every(t=>Array.isArray(t)&&t[0])){tr=j;cur=-1;try{const l=tr.findIndex(t=>t[0]===localStorage.getItem('lastTrack'));if(l>-1)cur=l}catch(e){}}}).catch(()=>{}).finally(()=>{if(!used)$('npa').textContent=tr.length+' tracks, shuffled';load()});
 const toggle=()=>{if(!used){used=true;playing=true;if(ctl)ctl.play();else pend=true;ui();return}
  if(!ctl)return;if(playing){ctl.pause();playing=false}else{ctl.resume?ctl.resume():ctl.play();playing=true}ui()};
 D.addEventListener('click',()=>{toggle();if(!matchMedia('(hover:hover)').matches)N.classList.add('show')});
