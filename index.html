@@ -260,6 +260,10 @@ dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:va
 .rec>:nth-child(n+4){animation-delay:.15s}
 .rv{opacity:0;transform:translateY(calc(var(--rise)*2));transition:opacity .8s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
 .rv.in{opacity:1;transform:none}
+.oin path.run{stroke:var(--acc2);stroke-width:2.4;stroke-linecap:round}.oin path.run.rd{stroke-dasharray:4 4;stroke-linecap:butt}
+.osel{position:absolute;left:0;top:0;z-index:2;pointer-events:none;border-radius:11px;box-shadow:0 0 0 2px var(--acc2),0 8px 22px var(--glow);opacity:0;transition:transform .55s var(--ease),width .55s var(--ease),height .55s var(--ease),opacity .3s}
+.onode,.oband{transition:background-color .4s var(--ease),border-color .4s var(--ease),color .4s var(--ease)}
+.onode small{transition:color .4s var(--ease)}
 </style>
 </head>
 <body>
@@ -638,22 +642,28 @@ const oin=$('oin');
 const isMe=id=>M[mode].me.includes(id);
 const node=id=>{const [t,sub]=N[id];return `<button class="onode${isMe(id)?' me':''}" data-o="${id}" aria-pressed="${sel===id}">${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</button>`};
 const band=id=>`<button class="oband" data-o="${id}" aria-pressed="${sel===id}" aria-label="${esc(N[id][0])}">${M[mode].squads.map(([n,c])=>`<span class="sq">${esc(n)}<i>${c.map(x=>`<span>${esc(x)}</span>`).join('')}</i></span>`).join('')}</button>`;
-const lines=()=>{const r=oin.getBoundingClientRect();const pos=id=>oin.querySelector(`[data-o="${id}"]`).getBoundingClientRect();
- const on=new Set();M[mode].links.forEach(([a,b])=>{if(a===sel||b===sel)on.add(a+b)});
- oin.querySelector('svg').innerHTML=M[mode].links.map(([a,b,d])=>{const A=pos(a),B=pos(b);const x1=A.left+A.width/2-r.left,y1=A.bottom-r.top,y2=B.top-r.top;
+const lines=(anim)=>{const r=oin.getBoundingClientRect();const pos=id=>oin.querySelector(`[data-o="${id}"]`).getBoundingClientRect();
+ const path=([a,b])=>{const A=pos(a),B=pos(b);const x1=A.left+A.width/2-r.left,y1=A.bottom-r.top,y2=B.top-r.top;
   let x2=B.left+B.width/2-r.left;if(b==='sq'||b==='ssq')x2=Math.min(Math.max(x1,B.left-r.left+12),B.right-r.left-12);
-  if(a==='con')x2=B.right-r.left-14;
-  const ym=y1+(y2-y1)/2;return `<path class="${d?'d':''}${on.has(a+b)?' on':''}" d="M${x1} ${y1}V${ym}H${x2}V${y2}"/>`}).join('')};
+  if(a==='con')x2=B.right-r.left-14;const ym=y1+(y2-y1)/2;return `M${x1} ${y1}V${ym}H${x2}V${y2}`};
+ const L=M[mode].links,act=L.filter(([a,b])=>a===sel||b===sel);
+ /* parent link first, then the links down to reports: the red runs from the boss to the role, then on to its people */
+ act.sort((x,y)=>(x[1]===sel?0:1)-(y[1]===sel?0:1));
+ const svg=oin.querySelector('svg');svg.innerHTML=L.map(l=>`<path class="${l[2]?'d':''}" d="${path(l)}"/>`).join('')+act.map(l=>`<path class="run${l[2]?' rd':''}" d="${path(l)}"/>`).join('');
+ const runs=[...svg.querySelectorAll('.run')];
+ runs.forEach((pth,i)=>{const len=pth.getTotalLength();if(pth.classList.contains('rd')){pth.style.opacity=anim?0:1;if(anim){pth.getBoundingClientRect();pth.style.transition=`opacity .5s var(--ease) ${.1+i*.08}s`;pth.style.opacity=1}return}
+  pth.style.strokeDasharray=len;pth.style.strokeDashoffset=anim?len:0;if(anim){pth.getBoundingClientRect();pth.style.transition=`stroke-dashoffset .6s cubic-bezier(.65,0,.35,1) ${(act[i][1]===sel?0:.35)+i*.04}s`;pth.style.strokeDashoffset=0}});
+ const os=oin.querySelector('.osel'),n=oin.querySelector(`[data-o="${sel}"]`);if(os&&n){const b=n.getBoundingClientRect();os.style.width=b.width+'px';os.style.height=b.height+'px';os.style.transform=`translate3d(${b.left-r.left}px,${b.top-r.top}px,0)`;os.style.opacity=1;if(!anim){os.style.transition='none';os.getBoundingClientRect();os.style.transition=''}}};
 const panel=()=>{const [t,sub,own,rep,bl,pr,gv]=N[sel];const ids=M[mode].rows.flat(2);$('n2').innerHTML=`<b>${String(ids.indexOf(sel)+1).padStart(2,'0')}</b> / ${String(ids.length).padStart(2,'0')} roles · ${esc(t)}`;$('opanel').innerHTML=`<small>${isMe(sel)?'my seat · '+esc(sub||''):esc(sub||'role')}</small><h3>${esc(t)}</h3><dl><div><dt>Owns</dt><dd>${esc(own)}</dd></div><div><dt>Reports to</dt><dd>${esc(rep)}</dd></div><div><dt>On the backlog</dt><dd>${esc(bl)}</dd></div><div><dt>Produces</dt><dd>${esc(pr)}</dd></div>${gv?`<div class="gv"><dt>${isMe(sel)?'What this seat gives':'Gives me'}</dt><dd>${esc(gv)}</dd></div>`:''}</dl>`;
  document.querySelectorAll('#hats button').forEach(h=>h.setAttribute('aria-pressed',h.dataset.h===sel))};
-const draw=()=>{oin.innerHTML='<svg aria-hidden="true"></svg>'+M[mode].rows.map((row,ri)=>`<div class="orow${ri===M[mode].compact?' cmp':''}">${row.map(g=>`<div class="grp">${g.map(id=>(id==='sq'||id==='ssq')?band(id):node(id)).join('')}</div>`).join('')}</div>`).join('');
- $('hats').innerHTML='<span>my seats</span>'+M[mode].me.map(id=>`<button data-h="${id}" aria-pressed="${sel===id}">${esc(N[id][0])}</button>`).join('');panel();requestAnimationFrame(lines)};
-const pick=id=>{sel=id;oin.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.o===sel));panel();lines()};
+const draw=()=>{oin.innerHTML='<svg aria-hidden="true"></svg><i class="osel" aria-hidden="true"></i>'+M[mode].rows.map((row,ri)=>`<div class="orow${ri===M[mode].compact?' cmp':''}">${row.map(g=>`<div class="grp">${g.map(id=>(id==='sq'||id==='ssq')?band(id):node(id)).join('')}</div>`).join('')}</div>`).join('');
+ $('hats').innerHTML='<span>my seats</span>'+M[mode].me.map(id=>`<button data-h="${id}" aria-pressed="${sel===id}">${esc(N[id][0])}</button>`).join('');panel();requestAnimationFrame(()=>lines(true))};
+const pick=id=>{sel=id;oin.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.o===sel));panel();lines(true)};
 oin.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)pick(b.dataset.o)});
 $('hats').addEventListener('click',e=>{const b=e.target.closest('button[data-h]');if(b)pick(b.dataset.h)});
 const setMode=m=>{mode=m;sel=m==='full'?'hop':'sprod';$('obsFull').setAttribute('aria-pressed',m==='full');$('obsSmall').setAttribute('aria-pressed',m==='small');draw();ctr()};
 $('obsFull').addEventListener('click',()=>setMode('full'));$('obsSmall').addEventListener('click',()=>setMode('small'));
-const ot=oin.parentElement;const ctr=()=>{ot.scrollLeft=(ot.scrollWidth-ot.clientWidth)/2};addEventListener('resize',lines);document.fonts&&document.fonts.ready.then(lines);
+const ot=oin.parentElement;const ctr=()=>{ot.scrollLeft=(ot.scrollWidth-ot.clientWidth)/2};addEventListener('resize',()=>lines(false));document.fonts&&document.fonts.ready.then(()=>lines(false));
 draw();ctr();
 }
 
