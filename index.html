@@ -204,6 +204,19 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .pitch{flex:none;text-decoration:none;font-weight:600;font-size:14px;color:#fff;background:var(--acc);border-radius:999px;padding:8px 14px}.pitch:hover{filter:brightness(1.15)}
 @media(max-width:900px){.hbk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.pitch{display:none}}
 .rec .why{font-size:14.5px;color:var(--soft);margin:0 0 10px}.rec .why b{color:var(--ink)}.rec ol.then{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:6px}.rec ol.then li{display:flex;gap:10px;align-items:baseline;font-weight:600}.rec ol.then span{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--acc2);font-size:18px;min-width:34px}
+.ar{font-family:"Segoe UI","Noto Sans Arabic","Geeza Pro",Tahoma,system-ui,sans-serif;font-weight:inherit}
+.bey .intro{margin-bottom:26px}
+.beyo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:34px}
+.beyo div{border-top:2px solid var(--acc);padding-top:12px}.beyo b{display:block}.beyo p{color:var(--soft);font-size:15px;margin:4px 0 0}
+.beyc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.beyc article{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg2);display:flex;flex-direction:column;gap:8px}
+.beyc small{color:var(--acc2);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.beyc h3{font-size:21px;margin:0}.beyc p{color:var(--soft);font-size:15px;margin:0}
+.beyc ul{margin:4px 0 0;padding-left:18px;color:var(--soft);font-size:14.5px}.beyc li{margin:3px 0}
+.beyl{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+.beyl p{margin:0;max-width:46em;font-size:17px}.beyl p em{font-family:'Instrument Serif',serif;font-size:1.15em;color:var(--acc2)}
+@media(max-width:900px){.beyo{grid-template-columns:repeat(2,minmax(0,1fr))}.beyc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.beyo{grid-template-columns:minmax(0,1fr)}.beyl .btns{width:100%}.beyl .btn{flex:1;justify-content:center}}
 .offer{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-block:26px;border-bottom:1px solid var(--line)}
 .offer small{display:block;color:var(--acc2);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
 .offer h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}.offer p{color:var(--soft);margin:0;max-width:44em}
@@ -272,7 +285,7 @@ dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:va
 
 <nav><div class="wrap">
 <a class="logo" href="#top">joe<span>.</span></a>
-<div class="links"><a href="#hire">Services</a><a href="#structure">Structure</a><a href="#work">Work<sup>12</sup></a><a href="method/">Method</a><a href="#path">Experience</a><a href="#contact">Contact</a></div><button class="theme" id="theme" type="button" aria-label="Switch to dark mode">☾</button>
+<div class="links"><a href="#hire">Services</a><a href="#beyond">Beyond games</a><a href="#structure">Structure</a><a href="#work">Work<sup>12</sup></a><a href="method/">Method</a><a href="#path">Experience</a><a href="#contact">Contact</a></div><button class="theme" id="theme" type="button" aria-label="Switch to dark mode">☾</button>
 </div></nav>
 
 <header id="top"><div class="glow" id="glow" aria-hidden="true"></div><div class="wrap">
@@ -307,7 +320,7 @@ dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:va
 
 <section id="hire"><div class="wrap">
 <div class="head"><h2>the <em>services</em>.</h2><span class="num" id="n5"></span></div>
-<p class="intro">I help game studios ship on time by running, fixing or setting up their production, mostly for teams of about 5 to 60 people on Roblox, mobile or PC. Tick what sounds like your studio and I'll show you where to start.</p>
+<p class="intro">I help game studios ship on time by running, fixing or setting up their production, mostly for teams of about 5 to 60 people on Roblox, mobile or PC. Tick what sounds like your studio and I'll show you where to start. Not a game studio? See <a href="#beyond">beyond games</a>.</p>
 <div class="fit">
 <div class="signs" id="signs" role="group" aria-label="Signs your studio needs help"></div>
 <div class="rec" id="rec" aria-live="polite"></div>
@@ -318,6 +331,23 @@ dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:va
 <div class="steps" id="steps"></div>
 <div class="models" id="models"></div>
 <div class="docs" id="docs"></div></div></section>
+
+<section id="beyond" class="bey"><div class="wrap">
+<div class="head"><h2>beyond <em>games</em>.</h2><span class="num"><b>3</b> cases outside games</span></div>
+<p class="intro">Not a game studio? I also take on project management for any team that has to ship on time: setting up how projects are run, keeping delivery on track, and rolling out the tools that hold it together.</p>
+<div class="beyo">
+<div><b>PMO and process setup</b><p>A project management function built from zero: structure, roles, workflows, templates and standards, plus training for the people who run it.</p></div>
+<div><b>Delivery and governance</b><p>Sprint and milestone plans, reporting lines, status reporting to owners and stakeholders, and requirements kept visible to everyone.</p></div>
+<div><b>Risks and dependencies</b><p>Dependencies mapped across teams before work starts, blockers removed early, and conflicts resolved before they cost a deadline.</p></div>
+<div><b>Systems and tool rollouts</b><p>ERP implementation, Jira setup and automation, and moving manual operations onto digital processes, with cost tracking and documentation kept up.</p></div>
+</div>
+<div class="beyc">
+<article><small>IBM · e-commerce</small><h3>Style<span class="ar">ك</span>, an e-commerce app</h3><p>Project Manager Intern on a product built by 50 interns across squads, to market standards, in a summer.</p><ul><li>Designed the cross-squad workflow so squads worked in parallel</li><li>Owned the sprint schedule and reporting lines</li><li>Ran sprint planning with the business analyst leads and architecture workshops with the lead architect</li><li>Built the product backlog and Jira work breakdown with the batch</li><li>Prototyped an AI-assisted Scrum workflow</li></ul></article>
+<article><small>Smart Construction · ERP</small><h3>Odoo ERP implementation</h3><p>Associate Project Manager, Sep 2026 to now, on the Odoo rollout and the move of company operations to digital processes.</p><ul><li>Assigned PM for the Odoo ERP implementation</li><li>Digitising the company’s operations processes</li><li>Came in knowing the operations: a year there first as an accounting intern, on inventory audits, usage and cost analysis, site logs with engineers and PMs, and cheque tracking with the treasury</li></ul></article>
+<article><small>Solaria Interactive · PMO</small><h3>A PM department from zero</h3><p>As Head Project Manager I founded the project management department and set the standards the whole company now uses.</p><ul><li>All workflows, templates and standards, company-wide</li><li>Trained junior project managers on company policy</li><li>Coordinated between ownership, clients and department heads</li><li>Wrote the CEO- and COO-approved PM Program Paper and Development Handbook</li><li>Moved issue tracking into Jira with end-to-end automation</li></ul></article>
+</div>
+<div class="beyl"><p>The method doesn’t change between a game and a business: <em>one source of truth</em> for the work, dependencies planned ahead, and acceptance criteria on every task. Only the vocabulary does.</p><div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Project%20management%20intro%20call">Book a free intro call</a><a class="btn" href="https://www.linkedin.com/in/yousefelyan" target="_blank" rel="noopener">Full history on LinkedIn ↗</a></div></div>
+</div></section>
 
 <section id="structure"><div class="wrap">
 <div class="head"><h2>the <em>structure</em>.</h2><span class="num" id="n2"></span></div>
@@ -426,7 +456,7 @@ $('glow').style.cssText='';
 const work=[
  {t:'Building a PM department from zero',k:'60–100+ contributors',tag:'Solaria Interactive · governance',d:'Founded Solaria\u2019s project management department and the company-wide workflow it runs on: intake, backlog structure, sprint rhythm, status flow and reporting. I wrote the PM Program Paper and the Development Program & Handbook, set the rules every project followed, and grew the department from me alone to a team of trained PMs.',spec:[['Scale','60–100+ contributors'],['Wrote','PM Program Paper, Development Handbook'],['Built','Department, roles, reporting lines'],['Period','Apr 2025 – Dec 2026']],u:'https://discord.gg/V7r2YbGEKf',l:'Solaria Interactive community'},
  {t:'Running 15+ Roblox projects at once',k:'15+ projects delivered',tag:'Solaria Interactive · head of development',d:'As Head of Development I ran several titles in parallel, including Kaiju Revolution, CyberNet BETA and Titanage REVAMP. I held the roadmap for each, issued staff directives, tracked cost against progress, and moved developers between projects when one fell behind, so no title stalled while another shipped.',spec:[['Projects','15+ delivered'],['Titles','Kaiju Revolution, CyberNet BETA, Titanage'],['Owned','Roadmaps, staffing, cost tracking'],['Period','Jul 2025 – Dec 2026']],u:'https://www.roblox.com/games/17253714789',l:'Play Kaiju Revolution'},
- {t:'Leading a 50-person product team at IBM',k:'50 people, multi-squad',tag:'IBM · product delivery',d:'Project manager for a 50-person, multi-squad product build. I designed a dependency-based workflow so squads could work in parallel, owned the sprint schedule and reporting lines, ran sprint planning with the business analyst leads, and hosted architecture workshops to surface dependencies early.',spec:[['Team','50 people across squads'],['Owned','Sprint schedule, reporting lines'],['Built','Cross-squad workflow, AI-assisted Scrum prototype'],['Recognition','IBM Rising Talent certification']]},
+ {t:'Leading a 50-person product team at IBM',k:'50 people, multi-squad',tag:'IBM · product delivery',d:'Project manager for Styleك, an e-commerce application built by 50 interns across squads. I designed a dependency-based workflow so squads could work in parallel, owned the sprint schedule and reporting lines, ran sprint planning with the business analyst leads, and hosted architecture workshops to surface dependencies early.',spec:[['Product','Styleك, an e-commerce app'],['Team','50 people across squads'],['Owned','Sprint schedule, reporting lines'],['Built','Cross-squad workflow, AI-assisted Scrum prototype'],['Recognition','IBM Rising Talent certification']]},
  {t:'From pitch to sprint-ready backlog',tag:'Clover Systems · production',d:'Took a greenlit Roblox concept and turned it into work a team can start on Monday: a high-level design with architecture, data flow and module diagrams, a game design document, and a Jira backlog built from them. Every art, animation, sound and UI need is routed to its artist as a commission with a deadline a sprint ahead.',spec:[['Backlog','12 features · 31 stories · 29 tasks'],['Commissions','39 asset sub-tasks'],['Planning','3 sprints, dependencies linked'],['Tools','Jira, draw.io, Claude']],u:'https://systems.clover-roblox.com/person?p=yousef-elyan',l:'My Clover profile'},
  {t:'Leading an auditing team from the ground up',tag:'Gradeon · studio audits',d:'Gradeon audits game studios and Roblox groups. As the Administrative Oversight Council member in charge of the auditing team, I established its basics: the audit method, the checklist, how findings are reported and how fixes are followed up. On an audit we step into a studio, map its hierarchy and pipelines, find where work stalls or nobody owns a decision, and hand back clean ground rules, with fixes ranked by cost against impact on the game.',spec:[['Role','Administrative Oversight Council, head of audits'],['Built','Audit method, checklist, reporting'],['Checks','40 across 10 areas'],['Output','Findings, fix plan, ground rules']],u:'https://systems.clover-roblox.com/gradeon',l:'Gradeon'},
  {t:'A development program studios can run on',tag:'HammerDev · operating model',d:'Wrote the development program that squads, leads and PMs work to: cross-discipline squads that own a system end to end, a five-day sprint with fixed demo and planning days, a seven-step status flow from To Do to Ready for Demo, and dependencies planned a sprint ahead. I trained project and development managers to run it.',spec:[['Sprint','5 days, Sunday to Thursday'],['Status flow','7 steps to Ready for Demo'],['Teams','Cross-discipline squads'],['Trained','PMs and development managers']],u:'https://www.roblox.com/communities/318915049',l:'HammerDev on Roblox'},
@@ -495,17 +525,17 @@ const now=[
  {org:'HammerDev',t:'Project Coordinator',d:'Author of the HammerDev Development Program: squads, sprint rhythm, status flow and dependency planning.',w:'Current',u:'https://www.roblox.com/communities/318915049',l:'HammerDev on Roblox'},
  {org:'Noobly Studios',t:'Project Manager',d:'Project management on Escape from Roblox (EFR), the studio\u2019s game, now in beta (about 947K visits).',w:'Roblox studio',u:'https://www.roblox.com/games/131734762450209/EFR',l:'Escape from Roblox'},
  {org:'Oathcrown',t:'Project Manager',d:'Project management for the Oathcrown community\u2019s game, The Last Dance.',w:'Roblox community',u:'https://www.roblox.com/communities/15749575/OATHCROWN',l:'OATHCROWN on Roblox'},
- {org:'Smart Construction',t:'Associate Project Manager',d:'Leads the Odoo ERP rollout and the move of operations to digital processes.',w:'Sep 2026 to now'}
+ {org:'Smart Construction',t:'Associate Project Manager',d:'Assigned PM for the Odoo ERP implementation and the move of company operations to digital processes.',w:'Sep 2026 to now',u:'#beyond',l:'See the case'}
 ];
 const past=[
  ['Dec 2025 – Dec 2026','Head Project Manager, Solaria Interactive','Founded the PM department and its company-wide workflows, trained junior PMs, launched a full-lifecycle internship program. 15+ projects delivered across the studio.','https://discord.gg/V7r2YbGEKf','Solaria Interactive community','letter'],
  ['Jul 2025 – Dec 2026','Head of Development, Solaria Interactive','Ran multiple titles, built the Jira-integrated Discord commission bot, wrote the PM Program Paper and the Development Handbook.'],
  ['Apr 2025 – Dec 2025','Project Manager, Solaria Interactive','Concept design delivery, staff directives, documentation and cost tracking.'],
- ['Jul – Aug 2026','Project Manager Intern, IBM','Led a 50-person, multi-squad product team and authored the Summer Internship 2026 program. Rising Talent certification.'],
+ ['Jul – Aug 2026','Project Manager Intern, IBM','Led the 50-person, multi-squad team behind Styleك, an e-commerce app, and authored the Summer Internship 2026 program. Rising Talent certification.'],
  ['Jan – Feb 2026','Texas Regional Judge, Business Professionals of America','Scored and coached visual design teams on their branding packages.'],
  ['2024 – 2026','Finance internships, Concrete Plus and Smart Construction','Inventory audits, usage and cost analysis, site logs and cheque tracking.']
 ];
-$('now').innerHTML=now.map(r=>`<div><span class="org">${esc(r.org)}</span><b>${esc(r.t)}</b>${r.d?`<p>${esc(r.d)}</p>`:''}<small>${esc(r.w)}</small>${r.u?`<a class="go" href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.l)} ↗</a>`:''}</div>`).join('');
+$('now').innerHTML=now.map(r=>`<div><span class="org">${esc(r.org)}</span><b>${esc(r.t)}</b>${r.d?`<p>${esc(r.d)}</p>`:''}<small>${esc(r.w)}</small>${r.u?`<a class="go" href="${esc(r.u)}"${r.u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(r.l)} ↗</a>`:''}</div>`).join('');
 $('tl').innerHTML=past.map(([a,b,c,u,l,x])=>`<div><i>${esc(a)}</i><span><b>${esc(b)}</b>${c?`<p>${esc(c)}</p>`:''}<span class="links2">${x?`<button class="letterbtn" type="button">Read the CEO’s recommendation letter</button>`:''}${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`:''}</span></span></div>`).join('');
 const dlg=$('letter');document.addEventListener('click',e=>{if(e.target.closest('.letterbtn')){dlg.showModal();dlg.focus({preventScroll:true})}if(e.target.closest('#closel')||e.target===dlg)dlg.close()});
 
@@ -594,7 +624,7 @@ ui();
 
 /* scroll reveal */
 {
-const sel='section .head,section .intro,.strip .wrap>div,.offer>div,.qband blockquote,.qband .who,.idx,.caps-head,.capgrid,.method>div,.games,.obs,.now>div,.tl>div,.fit,.pk,.note,.sub3,.steps>div,.models,.docs>*,.hbk,#handbook .btns,.handles>div';
+const sel='section .head,section .intro,.beyo>div,.beyc>article,.beyl,.strip .wrap>div,.offer>div,.qband blockquote,.qband .who,.idx,.caps-head,.capgrid,.method>div,.games,.obs,.now>div,.tl>div,.fit,.pk,.note,.sub3,.steps>div,.models,.docs>*,.hbk,#handbook .btns,.handles>div';
 const els=[...document.querySelectorAll(sel)].filter(e=>e.getBoundingClientRect().top>innerHeight*.9);
 const sib=new Map();els.forEach(e=>{const p=e.parentElement,n=sib.get(p)||0;sib.set(p,n+1);e.style.setProperty('--d',Math.min(n,6)*0.07+'s');e.classList.add('rv')});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
