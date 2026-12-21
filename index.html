@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f1e9;--bg2:#fffcf6;--line:#e3d9ca;--ink:#1a1512;--soft:#5f554b;--acc:#760000;--acc2:#760000;--warm:#ff8a4c;--nav:rgba(246,241,233,.9);--col:#efe7db;--card:#fffcf6;--pressed:#f3e4e4;--glow:rgba(118,0,0,.12);--shade:rgba(26,21,18,.6)}
-[data-theme=dark]{--bg:#2b2b2e;--bg2:#343438;--line:#47474d;--ink:#f1efec;--soft:#b3b0ab;--acc:#760000;--acc2:#e01414;--nav:rgba(43,43,46,.92);--col:#2f2f33;--card:#3d3d42;--pressed:#4a1c1c;--glow:rgba(150,0,0,.3);--shade:rgba(0,0,0,.7);color-scheme:dark}
+[data-theme=dark]{--bg:#1e1e20;--bg2:#27272a;--line:#3a3a3f;--ink:#f1efec;--soft:#b3b0ab;--acc:#760000;--acc2:#e01414;--nav:rgba(30,30,32,.92);--col:#232326;--card:#313135;--pressed:#4a1c1c;--glow:rgba(150,0,0,.3);--shade:rgba(0,0,0,.7);color-scheme:dark}
 body{transition:background .3s,color .3s}.theme{min-height:38px;width:38px;padding:0;justify-content:center;font-size:16px;flex:none}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -477,7 +477,7 @@ ui();
 /* light / dark toggle, remembered */
 {
 const T=$('theme'),H=document.documentElement,mc=document.querySelector('meta[name=theme-color]');
-const sync=()=>{const d=H.dataset.theme==='dark';T.textContent=d?'☀':'☾';T.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');mc.content=d?'#2b2b2e':'#f6f1e9'};
+const sync=()=>{const d=H.dataset.theme==='dark';T.textContent=d?'☀':'☾';T.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');mc.content=d?'#1e1e20':'#f6f1e9'};
 T.addEventListener('click',()=>{if(H.dataset.theme==='dark')delete H.dataset.theme;else H.dataset.theme='dark';try{localStorage.setItem('theme',H.dataset.theme||'light')}catch(e){}sync()});
 sync();
 }
