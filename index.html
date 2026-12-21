@@ -169,6 +169,7 @@ footer a{text-decoration:none}
 @media(max-width:900px){.docs{grid-template-columns:minmax(0,1fr)}.fit,.pkpanel,.models{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}header .wrap,.idx,.panel{grid-template-columns:minmax(0,1fr)}.list{flex-direction:row;overflow-x:auto;border-top:0;gap:8px;padding-bottom:6px}.list button{flex:none;max-width:250px;border:1px solid var(--line);border-radius:12px;gap:10px}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)!important}.tl div{grid-template-columns:minmax(0,1fr);gap:2px}nav .logo{display:none}.col{min-height:220px;padding:7px}.card{font-size:12.5px;padding:6px 7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.snd{min-height:38px;padding:0 14px;font-size:13.5px;font-weight:600;flex:none}.snd[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 </style>
 </head>
 <body>
@@ -205,7 +206,7 @@ footer a{text-decoration:none}
 <div><strong>2+ yrs</strong><span>running production and project management for game studios</span></div>
 <div><strong>60–100+</strong><span>contributors coordinated across concurrent titles</span></div>
 <div><strong>15+</strong><span>projects delivered at Solaria Interactive</span></div>
-<div><strong>50</strong><span>people led on a product team at IBM</span></div>
+<div><strong>110+</strong><span>people who have worked under me, from IBM to the studios I run</span></div>
 </div></div>
 
 <section id="work"><div class="wrap">
@@ -425,6 +426,7 @@ $('models').innerHTML=[['Fixed fee','One price per package: audit, setup or plan
 const handles=[['Email','yousefelyan411@gmail.com','mailto:yousefelyan411@gmail.com'],['Discord','@2makaveli',''],['LinkedIn','linkedin.com/in/yousefelyan','https://www.linkedin.com/in/yousefelyan'],['Clover leadership profile','systems.clover-roblox.com','https://systems.clover-roblox.com/person?p=yousef-elyan']];
 $('handles').innerHTML=handles.map(([a,b,c],i)=>`<div><b>${esc(a)}</b>${c?`<a href="${esc(c)}" target="_blank" rel="noopener">${esc(b)}</a>`:`<span class="h">${esc(b)}</span>`}<div class="row"><button data-c="${i}">${i<2?'Copy':'Copy link'}</button></div></div>`).join('');
 $('handles').addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;try{await navigator.clipboard.writeText(+b.dataset.c<2?handles[+b.dataset.c][1]:handles[+b.dataset.c][2]);b.textContent='Copied'}catch{b.textContent=handles[+b.dataset.c][1]}setTimeout(()=>b.textContent=+b.dataset.c<2?'Copy':'Copy link',1800)});
+
 }
 </script>
 </body>
