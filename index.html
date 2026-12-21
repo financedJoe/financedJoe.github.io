@@ -185,7 +185,7 @@ footer a{text-decoration:none}
 
 <nav><div class="wrap">
 <a class="logo" href="#top">joe<span>.</span></a>
-<div class="links"><a href="#work">Work<sup>11</sup></a><a href="#path">Experience</a><a href="#method">Method</a><a href="#hire">Work with me</a><a href="#contact">Contact</a></div><button class="theme" id="theme" type="button" aria-label="Switch to dark mode">☾</button><button class="snd" id="snd" type="button" aria-pressed="false" aria-controls="player">♪ music</button>
+<div class="links"><a href="#work">Work<sup>11</sup></a><a href="#path">Experience</a><a href="#method">Method</a><a href="#hire">Work with me</a><a href="#contact">Contact</a></div><button class="theme" id="theme" type="button" aria-label="Switch to dark mode">☾</button><button class="snd" id="snd" type="button" aria-pressed="true" aria-controls="player">♪ music on</button>
 </div></nav>
 
 <header id="top"><div class="glow" id="glow" aria-hidden="true"></div><div class="wrap">
@@ -262,7 +262,7 @@ footer a{text-decoration:none}
 </div></section>
 
 <dialog id="letter" aria-label="Recommendation letter from Solaria Interactive"><div class="dhead"><b>Recommendation · Kerven Wolf Sincere, Founder &amp; CEO, Solaria Interactive</b><button id="closel" type="button">Close</button></div><img src="solaria-recommendation.jpg" alt="Letter of recommendation for Yousef Elyan from the Founder and CEO of Solaria Interactive LLC, dated October 23, 2025"><p class="quote">“Yousef is, without question, the kind of leader who uplifts those around him.”</p></dialog>
-<div id="player" role="region" aria-label="Music player"><div class="pbar"><b>joe’s playlist</b><button id="shuf" type="button">Shuffle</button><a href="https://open.spotify.com/playlist/0P0Rgbv2oksGYXrTlj7VeR" target="_blank" rel="noopener">Spotify ↗</a><button id="pclose" type="button" aria-label="Close player">✕</button></div><div id="sp"><div id="spi"></div></div></div>
+<div id="player" class="open" role="region" aria-label="Music player"><div class="pbar"><b>joe’s playlist</b><button id="shuf" type="button">Shuffle</button><a href="https://open.spotify.com/playlist/0P0Rgbv2oksGYXrTlj7VeR" target="_blank" rel="noopener">Spotify ↗</a><button id="pclose" type="button" aria-label="Close player">✕</button></div><div id="sp"><div id="spi"></div></div></div>
 <footer><div class="wrap"><span>joe. · © 2026 Yousef Elyan</span><a href="#top">Back to top ↑</a></div></footer>
 
 <script>
@@ -317,7 +317,7 @@ const work=[
  {t:'Leading an auditing team from the ground up',tag:'Gradeon · studio audits',d:'Gradeon audits game studios and Roblox groups. As the Administrative Oversight Council member in charge of the auditing team, I established its basics: the audit method, the checklist, how findings are reported and how fixes are followed up. On an audit we step into a studio, map its hierarchy and pipelines, find where work stalls or nobody owns a decision, and hand back clean ground rules, with fixes ranked by cost against impact on the game.',spec:[['Role','Administrative Oversight Council, head of audits'],['Built','Audit method, checklist, reporting'],['Checks','40 across 10 areas'],['Output','Findings, fix plan, ground rules']],u:'https://systems.clover-roblox.com/gradeon',l:'Gradeon'},
  {t:'A development program studios can run on',tag:'HammerDev · operating model',d:'Wrote the development program that squads, leads and PMs work to: cross-discipline squads that own a system end to end, a five-day sprint with fixed demo and planning days, a seven-step status flow from To Do to Ready for Demo, and dependencies planned a sprint ahead. I trained project and development managers to run it.',spec:[['Sprint','5 days, Sunday to Thursday'],['Status flow','7 steps to Ready for Demo'],['Teams','Cross-discipline squads'],['Trained','PMs and development managers']],u:'https://www.roblox.com/communities/318915049',l:'HammerDev on Roblox'},
  {t:'Commissions that route themselves',tag:'Solaria Interactive · automation',d:'Artists were losing time chasing briefs. I built a Discord bot tied to Jira: when a task needs a model, animation, sound or UI piece, the sub-task for that discipline opens a commission for the right artist with its brief, reference and deadline, and status flows back to the board. Built through AI-assisted coding on top of my own system design.',spec:[['Links','Jira ↔ Discord'],['Trigger','One sub-task per discipline'],['Result','No manual hand-offs to artists'],['Built by','Me, design and build']]},
- {t:'Training the next PMs',tag:'Solaria · HammerDev · people',d:'Launched a full-lifecycle internship program and wrote the Summer Internship 2026 Playbook: how interns are picked, onboarded, mentored, reviewed and signed off. I hire on communication first, and I trained junior PMs and development managers on the same program I run.',spec:[['Wrote','Summer Internship 2026 Playbook'],['Program','Full lifecycle, intake to sign-off'],['Hiring','Communication first'],['Trained','Junior PMs, dev managers']]},
+ {t:'Authoring IBM\u2019s summer internship program',tag:'IBM · programs & people',d:'I authored the Summer Internship 2026 program and its playbook for IBM: how interns are selected, onboarded, organised into squads, mentored, reviewed and signed off at the end of the summer. It gave every squad lead the same rules for running and assessing their team.',spec:[['Wrote','Summer Internship 2026 Program & Playbook'],['Covers','Selection to sign-off'],['Used by','Squad leads and interns'],['Hiring','Communication first']]},
  {t:'Studio blueprints, vision down to task',tag:'Production design · documentation',d:'Before a team builds, I draw the studio: organisation and role hierarchy, Jira structure, operational pipeline, sprint cycle, and a work breakdown structure that takes the game from its vision to plain technical tasks. Every developer can then branch their work straight from the backlog.',spec:[['Diagrams','WBS, OBS, roles, pipeline, sprint cycle'],['Jira','Structure and backlog breakdown'],['Used for','Kickoffs, audits, onboarding'],['Tools','draw.io, Jira']]},
  {t:'A production operating system, automated',tag:'Consulting toolkit',d:'Merged everything I\u2019ve run across studios into one production operating system: principles, backlog structure, sprints, life cycle and launch, roles, playbooks, templates and a 40-check audit, with a small-team and a full-studio setup. Then I automated the setup itself, so a kickoff turns into a structured Jira backlog with commissions in hours, not days.',spec:[['Covers','Backlog, sprints, launch, roles, audit'],['Setups','Small team or full studio'],['Automation','Docs to Jira backlog and commissions'],['Tools','Jira, Claude, draw.io']]},
  {t:'Taking a construction firm onto an ERP',tag:'Smart Construction · operations',d:'Leading the Odoo ERP rollout that moves a construction company\u2019s operations from paper and spreadsheets to digital processes. My finance internships there and at Concrete Plus (inventory audits, cost analysis, site logs) mean I know the processes being replaced.',spec:[['System','Odoo ERP'],['Scope','Operations moved to digital'],['Role','Associate Project Manager'],['Since','Sep 2026']]}
@@ -436,23 +436,25 @@ $('handles').innerHTML=handles.map(([a,b,c],i)=>`<div><b>${esc(a)}</b>${c?`<a hr
 $('handles').addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;try{await navigator.clipboard.writeText(+b.dataset.c<2?handles[+b.dataset.c][1]:handles[+b.dataset.c][2]);b.textContent='Copied'}catch{b.textContent=handles[+b.dataset.c][1]}setTimeout(()=>b.textContent=+b.dataset.c<2?'Copy':'Copy link',1800)});
 
 
-/* music: Joe's Spotify playlist, random track each time */
+/* music: Joe's Spotify playlist, always on: starts on the visitor's first tap, click or key, random track each time */
 {
 const ids=['7eAZT1tIeaVMvljSx0Rgeb','7I2GzEUE2hADoq9uuAvYh7','0BxE4FqsDD1Ot4YuBXwAPp','7xAxfesAmS3AD6bqfBh9GN','0LBdR8Oub0hKQSuW9KEfvt','4hjxVY7QYNDmOclMny7hVY','6urCAbunOQI4bLhmGpX7iS','4h5KB1btt2aZBq9EJHmWF4','2Jz0vpHfPTtwkXa03R6Swg','3BaKLTlA5X7ApOxDMSZtoY','3riRdhyMDfEQz5nKrxfbwv','0hrUkTth28irKp4NrUM7a5'];
-let last=-1,ctl=null,api=null,want=false,ended=false;
+let last=-1,ctl=null,on=true,ended=false,started=false;
+try{if(localStorage.getItem('music')==='off')on=false}catch(e){}
 const pick=()=>{let i;do{i=Math.random()*ids.length|0}while(ids.length>1&&i===last);last=i;return 'spotify:track:'+ids[i]};
 const P=$('player'),B=$('snd');
-const make=()=>{api.createController($('spi'),{uri:pick(),width:'100%',height:80},c=>{ctl=c;
- c.addListener('ready',()=>{if(want)c.play()});
+const ui=()=>{B.setAttribute('aria-pressed',on);B.textContent=on?'♪ music on':'♪ music off';P.classList.toggle('open',on)};
+const play=()=>{if(ctl&&on){ctl.play();started=true}};
+window.onSpotifyIframeApiReady=api=>{api.createController($('spi'),{uri:pick(),width:'100%',height:80},c=>{ctl=c;
  c.addListener('playback_update',e=>{const d=e.data;if(!d||!d.duration)return;if(!d.isPaused&&d.position<d.duration-1500)ended=false;
-  if(d.position>=d.duration-1500&&!ended){ended=true;c.loadUri(pick());setTimeout(()=>c.play(),800)}})})};
-window.onSpotifyIframeApiReady=a=>{api=a;if(want)make()};
-const load=()=>{if(document.getElementById('spapi'))return;const sc=document.createElement('script');sc.id='spapi';sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;document.body.appendChild(sc)};
-const open=()=>{P.classList.add('open');B.setAttribute('aria-pressed','true');want=true;if(ctl){ctl.play()}else if(api){make()}else load()};
-const close=()=>{P.classList.remove('open');B.setAttribute('aria-pressed','false');want=false;ctl&&ctl.pause()};
-B.addEventListener('click',()=>P.classList.contains('open')?close():open());
-$('pclose').addEventListener('click',close);
-$('shuf').addEventListener('click',()=>{if(ctl){ctl.loadUri(pick());setTimeout(()=>ctl.play(),800)}});
+  if(d.position>=d.duration-1500&&!ended){ended=true;c.loadUri(pick());setTimeout(()=>on&&c.play(),800)}})})};
+const sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;document.body.appendChild(sc);
+const first=e=>{if(e.target.closest&&e.target.closest('#snd,#player'))return;['pointerdown','keydown'].forEach(t=>removeEventListener(t,first,true));if(!started)play()};
+['pointerdown','keydown'].forEach(t=>addEventListener(t,first,true));
+B.addEventListener('click',()=>{on=!on;try{localStorage.setItem('music',on?'on':'off')}catch(e){}ui();if(on)play();else ctl&&ctl.pause()});
+$('pclose').addEventListener('click',()=>{on=false;try{localStorage.setItem('music','off')}catch(e){}ui();ctl&&ctl.pause()});
+$('shuf').addEventListener('click',()=>{if(ctl){ctl.loadUri(pick());setTimeout(()=>ctl.play(),800);started=true}});
+ui();
 }
 
 /* light / dark toggle, remembered */
