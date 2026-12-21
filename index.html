@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f1e9;--bg2:#fffcf6;--line:#e3d9ca;--ink:#1a1512;--soft:#5f554b;--acc:#760000;--acc2:#760000;--warm:#ff8a4c;--nav:rgba(246,241,233,.9);--col:#efe7db;--card:#fffcf6;--pressed:#f3e4e4;--glow:rgba(118,0,0,.12);--shade:rgba(26,21,18,.6)}
-[data-theme=dark]{--bg:#13110e;--bg2:#1c1915;--line:#2f2a23;--ink:#efe8dc;--soft:#a39a8c;--acc:#760000;--acc2:#c00000;--nav:rgba(19,17,14,.9);--col:#16130f;--card:#25211b;--pressed:#2a0b0b;--glow:rgba(150,0,0,.3);--shade:rgba(0,0,0,.7);color-scheme:dark}
+[data-theme=dark]{--bg:#2b2b2e;--bg2:#343438;--line:#47474d;--ink:#f1efec;--soft:#b3b0ab;--acc:#760000;--acc2:#e01414;--nav:rgba(43,43,46,.92);--col:#2f2f33;--card:#3d3d42;--pressed:#4a1c1c;--glow:rgba(150,0,0,.3);--shade:rgba(0,0,0,.7);color-scheme:dark}
 body{transition:background .3s,color .3s}.theme{min-height:38px;width:38px;padding:0;justify-content:center;font-size:16px;flex:none}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -123,7 +123,7 @@ dialog#letter img{display:block;width:100%;height:auto}.quote{padding:14px 18px;
 .method div{padding:20px 0;border-top:1px solid var(--line)}
 .method b{display:block;font-size:19px;margin-bottom:6px}
 .method p{color:var(--soft);font-size:15.5px;margin:0}
-.games b{display:block;color:var(--soft);font-weight:500;font-size:14.5px;margin-bottom:10px}
+.pg{flex-basis:100%;color:var(--soft);font-size:13px;margin:8px 0 -2px}.games b{display:block;color:var(--soft);font-weight:500;font-size:14.5px;margin-bottom:10px}
 .fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-bottom:34px}
 .signs{display:flex;flex-direction:column;gap:8px}
 .signs button{justify-content:flex-start;text-align:left;border-radius:12px;padding:12px 16px;font-weight:500;color:var(--soft);min-height:52px}
@@ -313,7 +313,7 @@ $('reset').addEventListener('click',()=>{stopAuto();reset()});
 $('auto').addEventListener('click',()=>{if(timer){stopAuto();return}timer=setInterval(step,1100);$('auto').setAttribute('aria-pressed','true');$('auto').textContent='Pause'});
 reset();
 /* hero */
-const words=['production','sprints','studio audits','backlogs','live ops','game launches'];let wi=0;
+const words=['production','sprints','studio audits','workflows','org structures','backlogs','live ops','game launches'];let wi=0;
 $('rw').addEventListener('click',()=>{wi=(wi+1)%words.length;$('rw').textContent=words[wi]});
 if(!reduce)setInterval(()=>{if(document.activeElement!==$('rw')){wi=(wi+1)%words.length;$('rw').textContent=words[wi]}},2600);
 const hd=document.getElementById('top');hd.addEventListener('pointermove',e=>{const r=hd.getBoundingClientRect();hd.style.setProperty('--x',(e.clientX-r.left)+'px');hd.style.setProperty('--y',(e.clientY-r.top)+'px')});
@@ -328,9 +328,9 @@ const work=[
  {t:'A development program studios can run on',tag:'HammerDev · operating model',d:'Wrote the development program that squads, leads and PMs work to: cross-discipline squads that own a system end to end, a five-day sprint with fixed demo and planning days, a seven-step status flow from To Do to Ready for Demo, and dependencies planned a sprint ahead. I trained project and development managers to run it.',spec:[['Sprint','5 days, Sunday to Thursday'],['Status flow','7 steps to Ready for Demo'],['Teams','Cross-discipline squads'],['Trained','PMs and development managers']],u:'https://www.roblox.com/communities/318915049',l:'HammerDev on Roblox'},
  {t:'Commissions that route themselves',tag:'Solaria Interactive · automation',d:'Artists were losing time chasing briefs. I built a Discord bot tied to Jira: when a task needs a model, animation, sound or UI piece, the sub-task for that discipline opens a commission for the right artist with its brief, reference and deadline, and status flows back to the board. Built through AI-assisted coding on top of my own system design.',spec:[['Links','Jira ↔ Discord'],['Trigger','One sub-task per discipline'],['Result','No manual hand-offs to artists'],['Built by','Me, design and build']]},
  {t:'Authoring IBM\u2019s summer internship program',tag:'IBM · programs & people',d:'I authored the Summer Internship 2026 program and its playbook for IBM: how interns are selected, onboarded, organised into squads, mentored, reviewed and signed off at the end of the summer. It gave every squad lead the same rules for running and assessing their team.',spec:[['Wrote','Summer Internship 2026 Program & Playbook'],['Covers','Selection to sign-off'],['Used by','Squad leads and interns'],['Hiring','Communication first']]},
- {t:'Studio blueprints, vision down to task',tag:'Production design · documentation',d:'Before a team builds, I draw the studio: organisation and role hierarchy, Jira structure, operational pipeline, sprint cycle, and a work breakdown structure that takes the game from its vision to plain technical tasks. Every developer can then branch their work straight from the backlog.',spec:[['Diagrams','WBS, OBS, roles, pipeline, sprint cycle'],['Jira','Structure and backlog breakdown'],['Used for','Kickoffs, audits, onboarding'],['Tools','draw.io, Jira']]},
+ {t:'Studio blueprints: OBS, workflows, WBS',tag:'Production design · documentation',d:'Before a team builds, I draw the studio: an organisation breakdown structure (OBS) of every department, team and role, the role hierarchy, the workflows each team follows, the Jira structure, operational pipeline, sprint cycle, and a work breakdown structure that takes the game from its vision to plain technical tasks. I\u2019ve drawn these for studios including Willzic and HammerDev, then held teams to industry best practice until the new way of working stuck.',spec:[['Diagrams','OBS, WBS, roles, workflows, pipeline'],['Jira','Structure and backlog breakdown'],['Used for','Kickoffs, audits, onboarding'],['Tools','draw.io, Jira']]},
  {t:'A production operating system, automated',tag:'Consulting toolkit',d:'Merged everything I\u2019ve run across studios into one production operating system: principles, backlog structure, sprints, life cycle and launch, roles, playbooks, templates and a 40-check audit, with a small-team and a full-studio setup. Then I automated the setup itself, so a kickoff turns into a structured Jira backlog with commissions in hours, not days.',spec:[['Covers','Backlog, sprints, launch, roles, audit'],['Setups','Small team or full studio'],['Automation','Docs to Jira backlog and commissions'],['Tools','Jira, Claude, draw.io']]},
- {t:'Live ops that keep players coming back',tag:'Willzic Productions · live operations',d:'As Head of Live Operations I lead live ops across Willzic\u2019s partnered games: the update calendar, in-game events and the fixes that follow, so each game keeps giving players a reason to return after launch.',spec:[['Role','Head of Live Operations'],['Scope','Partnered Roblox games'],['Owns','Updates, events, player return'],['Since','Current']],u:'https://willzic.productions/team',l:'Willzic team page'},
+ {t:'Live ops that keep players coming back',tag:'Willzic Productions · live operations',d:'As Head of Live Operations I lead live ops across Willzic\u2019s partnered games: the update calendar, in-game events and the fixes that follow, so each game keeps giving players a reason to return after launch. The portfolio includes Urban Graffiti, Get Chased by Hulk, A Very Deep Pool and Roller Life.',spec:[['Role','Head of Live Operations'],['Portfolio','7 games, 95M combined visits'],['Peak','18.9K combined players'],['Owns','Updates, events, player return']],u:'https://willzic.productions/team',l:'Willzic team page'},
  {t:'Taking a construction firm onto an ERP',tag:'Smart Construction · operations',d:'Leading the Odoo ERP rollout that moves a construction company\u2019s operations from paper and spreadsheets to digital processes. My finance internships there and at Concrete Plus (inventory audits, cost analysis, site logs) mean I know the processes being replaced.',spec:[['System','Odoo ERP'],['Scope','Operations moved to digital'],['Role','Associate Project Manager'],['Since','Sep 2026']]}
 ];
 const caps=[
@@ -347,7 +347,9 @@ const caps=[
  ['Audits & consulting','Prioritisation','Rank every update by cost against impact and ship the highest-value work first.'],
  ['Studio & departments','Build a PM department','Structure, ranks, responsibilities, hiring process and templates, from zero.'],
  ['Studio & departments','Handbooks & SOPs','Development programs, governance handbooks and standard operating procedures.'],
- ['Studio & departments','Org & role hierarchies','Role maps, organisation charts and operational pipelines with a named owner for every role.'],
+ ['Studio & departments','Organisation breakdown structures','OBS diagrams that map every department, team and role, with a named owner and clear reporting lines for each.'],
+ ['Studio & departments','Workflow creation','How work moves through the studio, from intake to hand-off, review and sign-off, written down so every team runs it the same way.'],
+ ['Audits & consulting','Industry best practices that stick','Bring teams onto proven practice (Scrum, clear ownership, definition of done) and coach them until it becomes habit.'],
  ['Studio & departments','Squads & team charters','Cross-discipline squads that own a whole system, with a charter and shared space.'],
  ['Studio & departments','Internship programs','Full-lifecycle internship playbooks covering workflow standards and collaboration.'],
  ['Game production & design','Design before code','High-level architecture, data flow and module diagrams for every system.'],
@@ -411,18 +413,20 @@ const method=[
  ['Detailed, then simple','I start detailed, sometimes overcomplicated, to find out how the team should really run. Then I simplify until the work feels seamless.']
 ];
 $('mlist').innerHTML=method.map(([a,b])=>`<div><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('');
-const proof=[['Kaiju Revolution','https://www.roblox.com/games/17253714789/Kaiju-Revolution'],['CyberNet BETA','https://www.roblox.com/games/94098365156148/CyberNet-BETA'],['Titanage REVAMP','https://www.roblox.com/communities/672765555/Titanage-REVAMP'],['Nocturnal Studios','https://www.roblox.com/communities/7421064']];
-$('games').innerHTML=proof.map(([a,b])=>`<a class="chip" href="${esc(b)}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join('');
+const proof=[['Solaria Interactive and studios I\u2019ve run',[['Kaiju Revolution','https://www.roblox.com/games/17253714789/Kaiju-Revolution'],['CyberNet BETA','https://www.roblox.com/games/94098365156148/CyberNet-BETA'],['Titanage REVAMP','https://www.roblox.com/communities/672765555/Titanage-REVAMP'],['Nocturnal Studios','https://www.roblox.com/communities/7421064']]],
+ ['Willzic Productions, games I run live ops for',[['Urban Graffiti','https://www.roblox.com/games/124675142564227/Urban-Graffiti'],['A Very Deep Pool','https://www.roblox.com/games/16539629369/A-Very-Deep-Pool'],['Get Chased by Hulk','https://www.roblox.com/games/101527854251487/Get-Chased-by-Hulk'],['Roller Life','https://www.roblox.com/games/80379629003961/Roller-Life'],['Dress My Room','https://www.roblox.com/games/97346690830559/Dress-My-Room'],['Project Clutch Up','https://www.roblox.com/games/90861052496961/Project-Clutch-Up'],['Top Corner Free Kick','https://www.roblox.com/games/75402278775496/Top-Corner-Free-Kick']]]];
+$('games').innerHTML=proof.map(([h,g])=>`<small class="pg">${esc(h)}</small>`+g.map(([a,b])=>`<a class="chip" href="${esc(b)}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join('')).join('');
 
 /* consulting */
 const pk=[
  {n:'Production audit',d:'I review how the studio plans, tracks and ships against a fixed checklist, score each area, and hand back a findings report with a fix plan.',best:'You suspect production is the problem but don\u2019t know where.',len:'1 to 2 weeks',keep:['Scored audit checklist','Findings report, top 5 risks first','30-day fix plan']},
  {n:'Production setup',d:'I set up Jira or Trello, the issue hierarchy, workflow statuses, sprint rhythm, definition of done and templates, then train your leads.',best:'New studio, new project, or a backlog that has to be rebuilt.',len:'2 to 4 weeks',keep:['Configured backlog tool','Workflow and status guide','Issue templates with acceptance criteria','Sprint calendar and team charter','Training for each discipline lead']},
  {n:'Pre-production planning',d:'I turn the game idea or GDD into features, user stories, a high-level architecture, tasks and cross-discipline dependencies, then build the milestone plan to soft launch.',best:'The game is greenlit but not yet planned.',len:'2 to 6 weeks',keep:['Feature list and user stories','High-level architecture diagram','Task and dependency map','Milestone plan to soft launch','Asset commission list']},
+ {n:'Structure & workflows',d:'I build the studio\u2019s organisation breakdown structure (OBS) and role hierarchy, design the workflows each team runs, write them up as SOPs, and coach everyone onto industry best practice until it sticks.',best:'Nobody is sure who owns what, or every team works a different way.',len:'2 to 4 weeks',keep:['OBS and role hierarchy','Workflow and pipeline maps','Written SOPs','Best-practice ground rules','Team coaching']},
  {n:'Fractional producer',d:'I run production part-time: sprint planning, dependency tracking, demos, a risk log and a weekly status to the owners.',best:'You have no producer, or yours is overloaded.',len:'Ongoing, monthly',keep:['Sprint plans','Weekly status report','Risk and decision log','Demo notes and meeting minutes']},
  {n:'Launch & live ops',d:'I define launch KPIs and go/no-go gates, the soft-launch plan, the update cadence and the live-ops calendar.',best:'Launch is 1 to 3 months away.',len:'3 to 6 weeks',keep:['KPI targets and go/no-go gates','Soft-launch plan','Analytics event list','90-day live-ops calendar']}
 ];
-const signs=[['Sprints end with half the work \u201calmost done\u201d.',[1,3]],['Programmers wait on art, audio or UI nobody scheduled.',[2,1]],['The backlog doesn\u2019t match what the team is building.',[1,0]],['Nobody can say when the game launches, or what it must hit.',[4,2]],['We have an idea or GDD but no real plan yet.',[2]],['Something is wrong and we can\u2019t tell what.',[0]],['Nobody owns production day to day.',[3]]];
+const signs=[['Sprints end with half the work \u201calmost done\u201d.',[1,4]],['Programmers wait on art, audio or UI nobody scheduled.',[2,1]],['The backlog doesn\u2019t match what the team is building.',[1,0]],['Nobody can say when the game launches, or what it must hit.',[5,2]],['We have an idea or GDD but no real plan yet.',[2]],['Something is wrong and we can\u2019t tell what.',[0]],['Nobody owns production day to day.',[4]],['Nobody is sure who owns what, or teams all work differently.',[3,0]]];
 const on=new Set();let cur=0;
 const showPk=i=>{cur=i;const x=pk[i];
  $('pktabs').innerHTML=pk.map((o,j)=>`<button role="tab" aria-selected="${j===i}" data-k="${j}">${esc(o.n)}</button>`).join('');
@@ -467,7 +471,7 @@ ui();
 /* light / dark toggle, remembered */
 {
 const T=$('theme'),H=document.documentElement,mc=document.querySelector('meta[name=theme-color]');
-const sync=()=>{const d=H.dataset.theme==='dark';T.textContent=d?'☀':'☾';T.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');mc.content=d?'#13110e':'#f6f1e9'};
+const sync=()=>{const d=H.dataset.theme==='dark';T.textContent=d?'☀':'☾';T.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');mc.content=d?'#2b2b2e':'#f6f1e9'};
 T.addEventListener('click',()=>{if(H.dataset.theme==='dark')delete H.dataset.theme;else H.dataset.theme='dark';try{localStorage.setItem('theme',H.dataset.theme||'light')}catch(e){}sync()});
 sync();
 }
