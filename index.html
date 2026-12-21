@@ -87,7 +87,7 @@ header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);ga
 .strip span{color:var(--soft);font-size:14.5px}
 section{padding:clamp(64px,9vw,110px) 0;border-bottom:1px solid var(--line)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
-.head .num{color:var(--soft);font-size:14.5px}
+.head .num{color:var(--soft);font-size:14.5px;font-variant-numeric:tabular-nums}.head .num b{color:var(--acc2);font-weight:700}
 .intro{color:var(--soft);max-width:40em;font-size:18px}
 .idx{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px}
 .list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
@@ -274,7 +274,7 @@ dialog#mailbox{max-width:min(420px,92vw);width:100%;border:1px solid var(--line)
 <div class="wrap offer"><div><small>Start here</small><h3>A production audit, in 1 to 2 weeks</h3><p>I score how your studio plans, tracks and ships against 40 checks, then hand back the top five risks and a 30-day fix plan your team can run without me. Scope and fee are agreed together on a free intro call.</p></div><div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Intro%20call">Book a free intro call</a><a class="btn" href="#hire">See all six packages</a></div></div>
 
 <section id="work"><div class="wrap">
-<div class="head"><h2>the <em>work</em>.</h2><span class="num">01 / 12 things I’ve done</span></div>
+<div class="head"><h2>the <em>work</em>.</h2><span class="num" id="n1"></span></div>
 <div class="idx">
 <div class="list" role="tablist" id="list"></div>
 <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
@@ -287,7 +287,7 @@ dialog#mailbox{max-width:min(420px,92vw);width:100%;border:1px solid var(--line)
 
 <div class="qband"><div class="wrap"><blockquote>Yousef is, without question, the kind of leader who uplifts those around him.</blockquote><div class="who"><span><b>Founder &amp; CEO, Solaria Interactive</b> · recommendation letter, Oct 2025</span><button class="letterbtn" type="button">Read the full letter</button></div></div></div>
 <section id="structure"><div class="wrap">
-<div class="head"><h2>the <em>structure</em>.</h2><span class="num">02 / how I build a studio</span></div>
+<div class="head"><h2>the <em>structure</em>.</h2><span class="num" id="n2"></span></div>
 <p class="intro">My organisation breakdown structure. I sit in three seats, each with its own remit: consultant, head of production and project manager. Every role has one named owner, squads own whole systems, and discipline leads set the quality bar. Tap any role to see what it owns and produces.</p>
 <div class="obs"><div class="bar"><b>studio OBS · tap a role<span class="swipe"> · swipe sideways</span></b><div class="seg" role="group" aria-label="Studio size"><button id="obsFull" aria-pressed="true">Full studio</button><button id="obsSmall" aria-pressed="false">Small team</button></div></div>
 <div class="hats" id="hats" role="group" aria-label="My seats"></div><div class="obsg"><div class="otree"><div class="oin" id="oin"></div></div><div class="opanel" id="opanel" aria-live="polite"></div></div>
@@ -295,20 +295,20 @@ dialog#mailbox{max-width:min(420px,92vw);width:100%;border:1px solid var(--line)
 </div></section>
 
 <section id="path"><div class="wrap">
-<div class="head"><h2>the <em>path</em>.</h2><span class="num">03 / experience</span></div>
+<div class="head"><h2>the <em>path</em>.</h2><span class="num" id="n3"></span></div>
 <div class="now" id="now"></div>
 <div class="tl" id="tl"></div>
 </div></section>
 
 <section id="method"><div class="wrap">
-<div class="head"><h2>how i <em>work</em>.</h2><span class="num">04 / method</span></div>
+<div class="head"><h2>how i <em>work</em>.</h2><span class="num" id="n4"></span></div>
 <p class="intro">Production, design and project management are usually three separate seats. I cover all three: I own the planning, analysis and design phase and scale it up as the project grows.</p>
 <div class="method" id="mlist"></div>
 <div class="games"><b>See the work for yourself</b><div class="svc" id="games"></div></div>
 </div></section>
 
 <section id="hire"><div class="wrap">
-<div class="head"><h2>work <em>with me</em>.</h2><span class="num">05 / consulting</span></div>
+<div class="head"><h2>work <em>with me</em>.</h2><span class="num" id="n5"></span></div>
 <p class="intro">I help game studios ship on time by running, fixing or setting up their production, mostly for teams of about 5 to 60 people on Roblox, mobile or PC. Tick what sounds like your studio and I'll show you where to start.</p>
 <div class="fit">
 <div class="signs" id="signs" role="group" aria-label="Signs your studio needs help"></div>
@@ -322,7 +322,7 @@ dialog#mailbox{max-width:min(420px,92vw);width:100%;border:1px solid var(--line)
 <div class="docs" id="docs"></div></div></section>
 
 <section id="contact"><div class="wrap">
-<div class="head"><h2>say <em>hi</em>.</h2><span class="num">06 / contact</span></div>
+<div class="head"><h2>say <em>hi</em>.</h2><span class="num" id="n6"></span></div>
 <p class="intro">Want an intro call? Email or message me on Discord with your studio, your game and what's slowing you down. I reply within a day (Cairo time, UTC+2).</p>
 <div class="handles" id="handles"></div>
 </div></section>
@@ -435,7 +435,7 @@ const drawCaps=()=>{$('capf').innerHTML=cats.map(c=>`<button aria-pressed="${c==
 $('capf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cf=b.dataset.c;drawCaps()}});drawCaps();
 let w=0,open3=false;
 const pad=n=>String(n).padStart(2,'0');
-const showWork=()=>{const x=work[w];
+const showWork=()=>{const x=work[w];$('n1').innerHTML=`<b>${pad(w+1)}</b> / ${pad(work.length)} things I\u2019ve done`;
  if(w>=3)open3=true;$('list').innerHTML=work.map((o,i)=>(i<3||open3)?`<button role="tab" aria-selected="${i===w}" data-i="${i}"><span>${esc(o.t)}${o.k?`<span class="key">${esc(o.k)}</span>`:''}</span><span>${pad(i+1)}</span></button>`:'').join('')+(open3?'':`<button class="more" id="more" type="button">+ ${work.length-3} more things I’ve done</button>`);
  $('panel').innerHTML=`<div><div class="tag">${esc(x.tag)}</div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="pn"><button id="prev">← Prev</button><button id="next">Next →</button><span>${pad(w+1)} / ${pad(work.length)}</span></div></div><div><ul>${x.spec.map(([a,b])=>`<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('')}</ul>${x.u?`<a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.l)} ↗</a>`:''}</div>`;
  $('prev').addEventListener('click',()=>{w=(w+work.length-1)%work.length;showWork()});
@@ -493,7 +493,7 @@ const on=new Set();let cur=0;
 const showPk=i=>{cur=i;const x=pk[i];
  $('pktabs').innerHTML=pk.map((o,j)=>`<button role="tab" aria-selected="${j===i}" data-k="${j}">${esc(o.n)}</button>`).join('');
  $('pkpanel').innerHTML=`<div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><p><b style="color:var(--ink)">Best when:</b> ${esc(x.best)}</p><div class="meta"><span>Typical length: ${esc(x.len)}</span></div></div><div><b>You keep</b><ul>${x.keep.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>`};
-const score=()=>{const sc=pk.map(()=>0);on.forEach(i=>signs[i][1].forEach((p,r)=>sc[p]+=r?1:2));const best=sc.indexOf(Math.max(...sc));
+const score=()=>{$('n5').innerHTML=`<b>${on.size}</b> / ${signs.length} signs ticked · ${pk.length} packages`;const sc=pk.map(()=>0);on.forEach(i=>signs[i][1].forEach((p,r)=>sc[p]+=r?1:2));const best=sc.indexOf(Math.max(...sc));
  $('rec').innerHTML=on.size?`<small>Based on ${on.size} sign${on.size>1?'s':''}, start with</small><h3>${esc(pk[best].n)}</h3><p>${esc(pk[best].d)}</p><div class="btns"><button id="see">See what you get</button><a class="btn main" href="#contact">Book an intro call</a></div>`:`<small>Your best starting point</small><h3>Tick a sign on the left</h3><p>Six packages, taken alone or combined. Every one ends with things your studio keeps and can run without me.</p>`;
  if(on.size){$('see').addEventListener('click',()=>{showPk(best);$('pktabs').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});showPk(best)}};
 $('signs').innerHTML=signs.map(([t],i)=>`<button aria-pressed="false" data-s="${i}">${esc(t)}</button>`).join('');
@@ -582,7 +582,7 @@ const lines=()=>{const r=oin.getBoundingClientRect();const pos=id=>oin.querySele
   let x2=B.left+B.width/2-r.left;if(b==='sq'||b==='ssq')x2=Math.min(Math.max(x1,B.left-r.left+12),B.right-r.left-12);
   if(a==='con')x2=B.right-r.left-14;
   const ym=y1+(y2-y1)/2;return `<path class="${d?'d':''}${on.has(a+b)?' on':''}" d="M${x1} ${y1}V${ym}H${x2}V${y2}"/>`}).join('')};
-const panel=()=>{const [t,sub,own,rep,bl,pr,gv]=N[sel];$('opanel').innerHTML=`<small>${isMe(sel)?'my seat · '+esc(sub||''):esc(sub||'role')}</small><h3>${esc(t)}</h3><dl><div><dt>Owns</dt><dd>${esc(own)}</dd></div><div><dt>Reports to</dt><dd>${esc(rep)}</dd></div><div><dt>On the backlog</dt><dd>${esc(bl)}</dd></div><div><dt>Produces</dt><dd>${esc(pr)}</dd></div>${gv?`<div class="gv"><dt>${isMe(sel)?'What this seat gives':'Gives me'}</dt><dd>${esc(gv)}</dd></div>`:''}</dl>`;
+const panel=()=>{const [t,sub,own,rep,bl,pr,gv]=N[sel];const ids=M[mode].rows.flat(2);$('n2').innerHTML=`<b>${String(ids.indexOf(sel)+1).padStart(2,'0')}</b> / ${String(ids.length).padStart(2,'0')} roles · ${esc(t)}`;$('opanel').innerHTML=`<small>${isMe(sel)?'my seat · '+esc(sub||''):esc(sub||'role')}</small><h3>${esc(t)}</h3><dl><div><dt>Owns</dt><dd>${esc(own)}</dd></div><div><dt>Reports to</dt><dd>${esc(rep)}</dd></div><div><dt>On the backlog</dt><dd>${esc(bl)}</dd></div><div><dt>Produces</dt><dd>${esc(pr)}</dd></div>${gv?`<div class="gv"><dt>${isMe(sel)?'What this seat gives':'Gives me'}</dt><dd>${esc(gv)}</dd></div>`:''}</dl>`;
  document.querySelectorAll('#hats button').forEach(h=>h.setAttribute('aria-pressed',h.dataset.h===sel))};
 const draw=()=>{oin.innerHTML='<svg aria-hidden="true"></svg>'+M[mode].rows.map((row,ri)=>`<div class="orow${ri===M[mode].compact?' cmp':''}">${row.map(g=>`<div class="grp">${g.map(id=>(id==='sq'||id==='ssq')?band(id):node(id)).join('')}</div>`).join('')}</div>`).join('');
  $('hats').innerHTML='<span>my seats</span>'+M[mode].me.map(id=>`<button data-h="${id}" aria-pressed="${sel===id}">${esc(N[id][0])}</button>`).join('');panel();requestAnimationFrame(lines)};
@@ -608,6 +608,11 @@ $('mcp').addEventListener('click',()=>cp(EM,$('mcps'),'Copied ✓'));
 $('mdc').addEventListener('click',()=>cp('2makaveli',$('mdcs'),'Copied, add me on Discord ✓'));
 $('mbx').addEventListener('click',()=>D.close());D.addEventListener('click',e=>{if(e.target===D)D.close()});
 }
+
+/* section labels that count */
+$('n3').innerHTML=`<b>${now.length}</b> roles now · ${past.length} before`;
+$('n4').innerHTML=`<b>${method.length}</b> principles · ${proof.reduce((a,[,g])=>a+g.length,0)} games & groups to check`;
+$('n6').innerHTML=`<b>${handles.length}</b> ways to reach me`;
 }
 </script>
 </body>
