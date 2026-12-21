@@ -93,6 +93,10 @@ section{padding:clamp(64px,9vw,110px) 0;border-bottom:1px solid var(--line)}
 .panel li span:last-child{text-align:right}
 .pn{display:flex;gap:10px;margin-top:18px;align-items:center;flex-wrap:wrap}
 .pn span{color:var(--soft);font-size:14px;margin-left:auto}
+.caps{margin-top:56px}.caps-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}.caps-head h3{font-size:clamp(24px,3vw,32px)}
+.capf{display:flex;gap:8px;flex-wrap:wrap}.capf button{min-height:40px;font-size:14px;padding:0 14px;color:var(--soft)}.capf button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.capgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.cap{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg2)}.cap b{display:block;font-size:17px;margin-bottom:4px}.cap p{color:var(--soft);font-size:14.5px;margin:0}.cap span{display:inline-block;color:var(--acc2);font-size:12.5px;margin-bottom:6px}
 .now{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:48px}
 .now div{border:1px solid var(--line);border-radius:14px;padding:20px}
 .now b{display:block;font-size:18px;margin-bottom:4px}
@@ -209,6 +213,10 @@ footer a{text-decoration:none}
 <div class="list" role="tablist" id="list"></div>
 <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
 </div>
+<div class="caps">
+<div class="caps-head"><h3>everything I can take on</h3><div class="capf" id="capf" role="group" aria-label="Filter by area"></div></div>
+<div class="capgrid" id="capgrid"></div>
+</div>
 </div></section>
 
 <section id="path"><div class="wrap">
@@ -296,6 +304,42 @@ const work=[
  {t:'Building a PM department from zero',tag:'Solaria Interactive · governance',d:'Founded Solaria\u2019s project management department: wrote the PM Program Paper and the Development Program & Handbook, trained junior PMs, launched an internship program and built a Discord bot that routes Jira commissions to artists automatically.',spec:[['Scale','60–100+ contributors, 15+ projects'],['Docs','PM Program Paper, Dev Handbook'],['Automation','Jira → Discord commission bot'],['Period','Apr 2025 – Dec 2026']]},
  {t:'Leading a 50-person product team at IBM',tag:'IBM · product delivery',d:'Project manager for a 50-person, multi-squad product build. I designed a dependency-based workflow so squads could work in parallel, owned the sprint schedule and reporting lines, ran sprint planning with the business analyst leads, and hosted architecture workshops to surface dependencies early.',spec:[['Team','50 people across squads'],['Owned','Sprint schedule, reporting lines'],['Built','Cross-squad workflow, AI-assisted Scrum prototype'],['Recognition','IBM Rising Talent certification']]}
 ];
+const caps=[
+ ['Project management','Run delivery end to end','Plan, schedule and track multiple titles at once, from kickoff to shippable milestones.'],
+ ['Project management','Agile & Scrum setup','Sprint rhythm, ceremonies, definition of done and a status flow artists and programmers both use.'],
+ ['Project management','Backlogs from any document','Turn a pitch, GDD, PRD or meeting notes into features, stories, tasks and acceptance criteria.'],
+ ['Project management','Work breakdown structures','Break a game down from vision to plain technical task, so every developer can branch from the backlog.'],
+ ['Project management','Dependency planning','Raise art, audio and UI dependencies a sprint ahead and link cross-squad blockers.'],
+ ['Project management','Fractional producer','Run production part-time: sprint plans, risk log, demos and weekly owner updates.'],
+ ['Audits & consulting','Studio production audits','40 checks across 10 areas, scored, with the top five risks and a 30-day fix plan.'],
+ ['Audits & consulting','Operational reviews','Map hierarchy and pipelines as they really run, find bottlenecks and unclear ownership.'],
+ ['Audits & consulting','Workflow fixes & ground rules','Clean, written rules a team can work to, then a re-audit 60 to 90 days later.'],
+ ['Audits & consulting','Studio recovery','Stabilise a failing game: diagnose the drop, re-scope by cost against impact, re-staff, decide.'],
+ ['Audits & consulting','Prioritisation','Rank every update by cost against impact and ship the highest-value work first.'],
+ ['Studio & departments','Build a PM department','Structure, ranks, responsibilities, hiring process and templates, from zero.'],
+ ['Studio & departments','Handbooks & SOPs','Development programs, governance handbooks and standard operating procedures.'],
+ ['Studio & departments','Org & role hierarchies','Role maps, organisation charts and operational pipelines with a named owner for every role.'],
+ ['Studio & departments','Squads & team charters','Cross-discipline squads that own a whole system, with a charter and shared space.'],
+ ['Studio & departments','Internship programs','Full-lifecycle internship playbooks covering workflow standards and collaboration.'],
+ ['Game production & design','Design before code','High-level architecture, data flow and module diagrams for every system.'],
+ ['Game production & design','Game design documents','GDDs that tie mechanics to player needs and to the backlog.'],
+ ['Game production & design','Pre-production planning','Feature list, milestone plan to soft launch and asset commission list.'],
+ ['Game production & design','Asset commissions','One brief per discipline (modeling, animation, UI, SFX, VFX) with reference material.'],
+ ['Live ops & launch','Launch readiness','KPI targets, go/no-go gates and a soft-launch plan before shipping.'],
+ ['Live ops & launch','Live operations','Update cadence, 90-day live-ops calendar and KPI reviews that change the backlog.'],
+ ['Live ops & launch','Release control','Written go/no-go per release, full test passes and P0 holds.'],
+ ['People & training','Hiring','Judge applications on communication, run discipline tests and probation sprints.'],
+ ['People & training','Training PMs & dev managers','Teach producers and leads the program until it runs without me.'],
+ ['People & training','Onboarding','Clear communication lines between management and production for new staff.'],
+ ['Tools & automation','Jira administration','Issue hierarchy, workflows, templates and boards, set up and maintained.'],
+ ['Tools & automation','Jira → Discord automation','A bot that routes each commission to the right artist automatically.'],
+ ['Tools & automation','AI-assisted workflows','AI agents working the backlog and internal tools built on proper system design.'],
+ ['Tools & automation','ERP rollouts','Odoo implementation and moving company operations to digital processes.']
+];
+const cats=['All',...new Set(caps.map(c=>c[0]))];let cf='All';
+const drawCaps=()=>{$('capf').innerHTML=cats.map(c=>`<button aria-pressed="${c===cf}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+ $('capgrid').innerHTML=caps.filter(c=>cf==='All'||c[0]===cf).map(([a,b,d])=>`<div class="cap"><span>${esc(a)}</span><b>${esc(b)}</b><p>${esc(d)}</p></div>`).join('')};
+$('capf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cf=b.dataset.c;drawCaps()}});drawCaps();
 let w=0;
 const pad=n=>String(n).padStart(2,'0');
 const showWork=()=>{const x=work[w];
