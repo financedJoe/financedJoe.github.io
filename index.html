@@ -210,7 +210,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .obs{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px}
 .obs .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.obs .bar b{font-size:15px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}.seg button{min-height:38px;border:0;font-size:13.5px;padding:0 14px}.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
-.obsg{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.opanel dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}@media(max-width:700px){.opanel dl{grid-template-columns:minmax(0,1fr)}}
+.obsg{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.opanel dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px}@media(max-width:1000px){.opanel dl{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.opanel dl{grid-template-columns:minmax(0,1fr)}}
 .otree{position:relative;overflow-x:auto;background:var(--col);border-radius:12px;padding:14px 10px}
 .oin{position:relative;min-width:900px}
 .oin svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -218,7 +218,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .orow{position:relative;display:flex;justify-content:center;gap:8px;margin-bottom:34px}.orow:last-child{margin-bottom:0}.orow.cmp .onode small{display:none}.orow.cmp .onode{padding:8px 9px}.orow .grp{display:flex;gap:6px;flex:1;justify-content:center}
 .onode{flex-direction:column;gap:0;position:relative;z-index:1;flex:0 1 auto;min-width:0;min-height:44px;max-width:150px;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;line-height:1.25;text-align:center;justify-content:center;color:var(--ink)}
 .onode small{display:block;font-weight:500;color:var(--soft);font-size:11.5px;margin-top:2px}
-.onode.me{border-color:var(--acc2)}.onode.me::after{content:'my seat';position:absolute;top:-9px;right:-6px;background:var(--acc);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px}
+.onode.me{border-color:var(--acc2);border-width:1.5px;max-width:210px}.onode.me small{color:var(--acc2);font-weight:600}.onode.me[aria-pressed=true] small{color:#f0d6d6}.onode.me::after{content:'my seat';position:absolute;top:-9px;right:-6px;background:var(--acc);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px}
 .onode[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.onode[aria-pressed=true] small{color:#f0d6d6}
 .oband{position:relative;z-index:1;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;width:100%;padding:10px;border:1.5px dashed var(--line);border-radius:12px;background:transparent;min-height:0;font:inherit;cursor:pointer;color:var(--ink)}
 .oband[aria-pressed=true]{border-color:var(--acc2)}
@@ -226,7 +226,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .sq i{display:flex;gap:4px;flex-wrap:wrap;font-style:normal;margin-top:6px}.sq i span{font-size:11px;font-weight:600;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--soft)}
 .opanel{border:1px solid var(--line);border-radius:12px;padding:18px}.opanel small{color:var(--acc2);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .opanel h3{font-size:22px;margin:4px 0 10px}.opanel dl{margin:0}.opanel dt{color:var(--soft);font-size:13px;margin-top:10px}.opanel dd{margin:2px 0 0;font-size:15px}
-.swipe{display:none;font-weight:500;color:var(--soft)}@media(max-width:900px){.swipe{display:inline}}.olegend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;color:var(--soft);font-size:13px}.olegend span::before{content:'';display:inline-block;width:22px;height:0;border-top:2px solid var(--line);vertical-align:middle;margin-right:6px}.olegend span.d::before{border-top-style:dashed}
+.swipe{display:none;font-weight:500;color:var(--soft)}@media(max-width:900px){.swipe{display:inline}}.hats{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.hats span{color:var(--soft);font-size:13px;margin-right:4px}.hats button{min-height:38px;font-size:13.5px;padding:0 14px}.hats button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.olegend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;color:var(--soft);font-size:13px}.olegend span::before{content:'';display:inline-block;width:22px;height:0;border-top:2px solid var(--line);vertical-align:middle;margin-right:6px}.olegend span.d::before{border-top-style:dashed}
 @media(max-width:900px){.obsg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.board .add,#auto,#reset{display:none}.col{min-height:170px}.board{padding:14px}.offer .btns{width:100%}.offer .btn{flex:1;justify-content:center}.sub{margin:16px 0 22px}}
 </style>
@@ -284,10 +284,10 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <div class="qband"><div class="wrap"><blockquote>Yousef is, without question, the kind of leader who uplifts those around him.</blockquote><div class="who"><span><b>Founder &amp; CEO, Solaria Interactive</b> · recommendation letter, Oct 2025</span><button class="letterbtn" type="button">Read the full letter</button></div></div></div>
 <section id="structure"><div class="wrap">
 <div class="head"><h2>the <em>structure</em>.</h2><span class="num">02 / how I build a studio</span></div>
-<p class="intro">My organisation breakdown structure. Every role has one named owner, squads own whole systems, and discipline leads set the quality bar. Tap any role to see what it owns.</p>
+<p class="intro">My organisation breakdown structure. I sit in three seats, each with its own remit: consultant, head of production and project manager. Every role has one named owner, squads own whole systems, and discipline leads set the quality bar. Tap any role to see what it owns and produces.</p>
 <div class="obs"><div class="bar"><b>studio OBS · tap a role<span class="swipe"> · swipe sideways</span></b><div class="seg" role="group" aria-label="Studio size"><button id="obsFull" aria-pressed="true">Full studio</button><button id="obsSmall" aria-pressed="false">Small team</button></div></div>
-<div class="obsg"><div class="otree"><div class="oin" id="oin"></div></div><div class="opanel" id="opanel" aria-live="polite"></div></div>
-<div class="olegend"><span>delivery and reporting</span><span class="d">sets the quality bar</span></div></div>
+<div class="hats" id="hats" role="group" aria-label="My seats"></div><div class="obsg"><div class="otree"><div class="oin" id="oin"></div></div><div class="opanel" id="opanel" aria-live="polite"></div></div>
+<div class="olegend"><span>delivery and reporting</span><span class="d">advises or sets the quality bar</span></div></div>
 </div></section>
 
 <section id="path"><div class="wrap">
@@ -535,47 +535,51 @@ sync();
 
 /* OBS: how Joe structures a studio */
 {
+// id: [title, sub, owns, reports to, on the backlog, produces]
+const L=(d,x)=>[d+' lead','head of discipline',`Sets the quality bar for ${x}: turns business requirements into technical work, reviews every ${x} deliverable and trains the people doing it.`,'Creative director',`Reviews ${x} sub-tasks before they close`,`The ${x} benchmark, reviews, discipline training`];
 const N={
- own:['Owners','','Vision, funding and the final call at each go/no-go gate.','Nobody','Approve releases and big scope changes'],
- hop:['Head of production','','Product goals, backlog priority, alignment with the owners, and escalations.','Owners','Sets priority across every feature'],
- prod:['Producer / PM','delivery','Milestones, squads, stakeholder meetings, sprint planning, and the risk and decision log.','Head of production','Owns the stories'],
- cd:['Creative director','vision','The game\u2019s vision, design sign-off, and the standard every discipline works to.','Head of production','Signs off design sections'],
- arch:['Architect','tech','Runs the architecture workshop each sprint and maps every story to tasks and dependencies.','Producer','Owns the architecture tasks'],
- an:['Analysts','backlog','Write and refine stories, keep the documentation on the backlog, and keep squads aligned on what is done.','Producer','Write and maintain the stories'],
- ux:['UX','screens','Screen flows on features and screens on stories, before anything is built.','Producer','Attach screens to stories'],
- qa:['QA','testing','Tests on integration and on release candidates, and joins sprint planning.','Producer','Own the test tasks'],
- ops:['DevOps','deploy','Deploys what reaches Ready for Demo, from requirements written on the backlog.','Producer','Own deployment sub-tasks'],
- lp:['Code lead','head of discipline','Sets the bar for code: turns business requirements into technical work and reviews it.','Creative director','Reviews build tasks'],
- lm:['Model lead','head of discipline','Sets the bar for models and reviews every model commission.','Creative director','Reviews model sub-tasks'],
- la:['Anim lead','head of discipline','Sets the bar for animation and reviews every animation commission.','Creative director','Reviews animation sub-tasks'],
- lu:['Art & UI lead','head of discipline','Sets the bar for art, GFX and UI and reviews every art commission.','Creative director','Reviews art and UI sub-tasks'],
- lsfx:['Audio lead','head of discipline','Sets the bar for sound and music and reviews every audio commission.','Creative director','Reviews audio sub-tasks'],
- sq:['Squads','cross-discipline','Each squad owns one system end to end, code and assets together, and picks its own build tasks each sprint. A sprint lead rotates every sprint.','Producer for delivery, discipline leads for quality','Build tasks and their sub-tasks'],
- sown:['Owner','','Vision, funding and the final call.','Nobody','Approves releases'],
- sprod:['Producer','also architect & analyst','In a small team one person holds several roles: runs the sprint, writes the stories and forms the tasks.','Owner','Stories and architecture tasks'],
- sqa:['QA','part-time','Tests each build before it goes out; often a developer on rotation.','Producer','Test tasks'],
- ssq:['One squad','the whole team','Everyone builds together. Each developer is the standard for their own discipline until leads are hired.','Producer','Build tasks and sub-tasks']
+ con:['Consultant','audits, ground rules, best practice','An outside view: audits how the studio plans, tracks and ships, maps the hierarchy and pipelines, finds the bottlenecks, sets clean ground rules and coaches the team onto industry best practice.','The owners, on contract (fixed fee, retainer or revenue share)','Raises findings and fixes as issues; does not own delivery','Audit report with top five risks, 30-day fix plan, SOPs, OBS and WBS diagrams, re-audit after 60 to 90 days'],
+ own:['Owners','','Vision, funding and the final call at each go/no-go gate.','Nobody','Approve releases and big scope changes','Vision, budget, go/no-go decisions'],
+ hop:['Head of production','priority, staffing, how we work','Product goals, backlog priority across every game, alignment with the owners, staffing calls and escalations. Sets how the studio works.','Owners','Sets priority across every feature','Roadmap, priority calls, owner updates, go/no-go recommendation'],
+ prod:['Project manager','sprints, backlog, delivery','Runs delivery: milestones, squads, sprint planning, dependencies, stakeholder meetings and the risk and decision log.','Head of production','Owns the stories and the sprint','Backlog and sprint plan, weekly status, minutes, risk and decision log'],
+ cd:['Creative director','vision','The game\u2019s vision, design sign-off, and the standard every discipline works to.','Head of production','Signs off design sections','Signed-off design document, creative brief per feature'],
+ arch:['Architect','tech','Runs the architecture workshop each sprint and maps every story to tasks and dependencies.','Project manager','Owns the architecture tasks','High-level architecture, task and dependency map'],
+ an:['Analysts','backlog','Write and refine stories, keep documentation on the backlog, and keep squads aligned on what is done.','Project manager','Write and maintain the stories','User stories with acceptance criteria, backlog documentation'],
+ ux:['UX','screens','Screen flows on features and screens on stories, before anything is built.','Project manager','Attach screens to stories','Screen flows and wireframes'],
+ qa:['QA','testing','Tests on integration and on release candidates, and joins sprint planning.','Project manager','Own the test tasks','Test passes, triaged bugs, release sign-off'],
+ ops:['DevOps','deploy','Deploys what reaches Ready for Demo, from requirements written on the backlog.','Project manager','Own deployment sub-tasks','Deployed builds, release notes'],
+ lp:L('Code','code'),lm:L('Model','model'),la:L('Anim','animation'),lu:L('Art & UI','art and UI'),lsfx:L('Audio','audio'),
+ sq:['Squads','cross-discipline','Each squad owns one system end to end, code and assets together, and picks its own build tasks each sprint. A sprint lead rotates every sprint.','Project manager for delivery, discipline leads for quality','Build tasks and their sub-tasks','A working system each sprint, demoed at review'],
+ sown:['Owner','','Vision, funding and the final call.','Nobody','Approves releases','Vision and budget'],
+ sprod:['Project manager','also producer, architect & analyst','In a small team one person holds several seats: runs the sprint, writes the stories and forms the tasks, with no separate head of production.','Owner','Stories, architecture tasks and the sprint','Backlog, sprint plan, weekly status'],
+ ssq:['One squad','the whole team','Everyone builds together. Each developer is the standard for their own discipline until leads are hired.','Project manager','Build tasks and sub-tasks','A working build each sprint']
 };
 const M={
- full:{rows:[[['own']],[['hop']],[['prod','cd']],[['arch','an','ux','qa','ops'],['lp','lm','la','lu','lsfx']],[['sq']]],compact:3,me:'hop',
-  links:[['own','hop'],['hop','prod'],['hop','cd'],['prod','arch'],['prod','an'],['prod','ux'],['prod','qa'],['prod','ops'],['cd','lp'],['cd','lm'],['cd','la'],['cd','lu'],['cd','lsfx'],['prod','sq'],['lp','sq',1],['lm','sq',1],['la','sq',1],['lu','sq',1],['lsfx','sq',1]],
+ full:{rows:[[['own','con']],[['hop']],[['prod','cd']],[['arch','an','ux','qa','ops'],['lp','lm','la','lu','lsfx']],[['sq']]],me:['con','hop','prod'],compact:3,
+  links:[['own','hop'],['con','hop',1],['hop','prod'],['hop','cd'],['prod','arch'],['prod','an'],['prod','ux'],['prod','qa'],['prod','ops'],['cd','lp'],['cd','lm'],['cd','la'],['cd','lu'],['cd','lsfx'],['prod','sq'],['lp','sq',1],['lm','sq',1],['la','sq',1],['lu','sq',1],['lsfx','sq',1]],
   squads:[['Combat system',['code','model','anim','UI','audio']],['Economy',['code','UI','art']],['Live ops',['code','UI','QA']]]},
- small:{rows:[[['sown']],[['sprod']],[['ssq']]],me:'sprod',links:[['sown','sprod'],['sprod','ssq']],
+ small:{rows:[[['sown','con']],[['sprod']],[['ssq']]],me:['con','sprod'],links:[['sown','sprod'],['con','sprod',1],['sprod','ssq']],
   squads:[['Programmer',['code']],['Modeler',['model']],['Animator',['anim']],['UI artist',['UI']],['QA',['part-time']]]}
 };
 let mode='full',sel='hop';
 const oin=$('oin');
-const node=id=>{const [t,sub]=N[id];return `<button class="onode${M[mode].me===id?' me':''}" data-o="${id}" aria-pressed="${sel===id}">${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</button>`};
+const isMe=id=>M[mode].me.includes(id);
+const node=id=>{const [t,sub]=N[id];return `<button class="onode${isMe(id)?' me':''}" data-o="${id}" aria-pressed="${sel===id}">${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</button>`};
 const band=id=>`<button class="oband" data-o="${id}" aria-pressed="${sel===id}" aria-label="${esc(N[id][0])}">${M[mode].squads.map(([n,c])=>`<span class="sq">${esc(n)}<i>${c.map(x=>`<span>${esc(x)}</span>`).join('')}</i></span>`).join('')}</button>`;
-const lines=()=>{const r=oin.getBoundingClientRect();const pos=id=>{const e=oin.querySelector(`[data-o="${id}"]`).getBoundingClientRect();return e};
+const lines=()=>{const r=oin.getBoundingClientRect();const pos=id=>oin.querySelector(`[data-o="${id}"]`).getBoundingClientRect();
  const on=new Set();M[mode].links.forEach(([a,b])=>{if(a===sel||b===sel)on.add(a+b)});
  oin.querySelector('svg').innerHTML=M[mode].links.map(([a,b,d])=>{const A=pos(a),B=pos(b);const x1=A.left+A.width/2-r.left,y1=A.bottom-r.top,y2=B.top-r.top;
   let x2=B.left+B.width/2-r.left;if(b==='sq'||b==='ssq')x2=Math.min(Math.max(x1,B.left-r.left+12),B.right-r.left-12);
+  if(a==='con')x2=B.right-r.left-14;
   const ym=y1+(y2-y1)/2;return `<path class="${d?'d':''}${on.has(a+b)?' on':''}" d="M${x1} ${y1}V${ym}H${x2}V${y2}"/>`}).join('')};
-const panel=()=>{const [t,sub,own,rep,bl]=N[sel];$('opanel').innerHTML=`<small>${M[mode].me===sel?'my seat':esc(sub||'role')}</small><h3>${esc(t)}</h3><dl><div><dt>Owns</dt><dd>${esc(own)}</dd></div><div><dt>Reports to</dt><dd>${esc(rep)}</dd></div><div><dt>On the backlog</dt><dd>${esc(bl)}</dd></div></dl>`};
-const draw=()=>{oin.innerHTML='<svg aria-hidden="true"></svg>'+M[mode].rows.map((row,ri)=>`<div class="orow${ri===M[mode].compact?' cmp':''}">${row.map(g=>`<div class="grp">${g.map(id=>(id==='sq'||id==='ssq')?band(id):node(id)).join('')}</div>`).join('')}</div>`).join('');panel();requestAnimationFrame(lines)};
-oin.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;sel=b.dataset.o;oin.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.o===sel));panel();lines()});
-const setMode=m=>{mode=m;sel=M[m].me;$('obsFull').setAttribute('aria-pressed',m==='full');$('obsSmall').setAttribute('aria-pressed',m==='small');draw();ctr()};
+const panel=()=>{const [t,sub,own,rep,bl,pr]=N[sel];$('opanel').innerHTML=`<small>${isMe(sel)?'my seat · '+esc(sub||''):esc(sub||'role')}</small><h3>${esc(t)}</h3><dl><div><dt>Owns</dt><dd>${esc(own)}</dd></div><div><dt>Reports to</dt><dd>${esc(rep)}</dd></div><div><dt>On the backlog</dt><dd>${esc(bl)}</dd></div><div><dt>Produces</dt><dd>${esc(pr)}</dd></div></dl>`;
+ document.querySelectorAll('#hats button').forEach(h=>h.setAttribute('aria-pressed',h.dataset.h===sel))};
+const draw=()=>{oin.innerHTML='<svg aria-hidden="true"></svg>'+M[mode].rows.map((row,ri)=>`<div class="orow${ri===M[mode].compact?' cmp':''}">${row.map(g=>`<div class="grp">${g.map(id=>(id==='sq'||id==='ssq')?band(id):node(id)).join('')}</div>`).join('')}</div>`).join('');
+ $('hats').innerHTML='<span>my seats</span>'+M[mode].me.map(id=>`<button data-h="${id}" aria-pressed="${sel===id}">${esc(N[id][0])}</button>`).join('');panel();requestAnimationFrame(lines)};
+const pick=id=>{sel=id;oin.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.o===sel));panel();lines()};
+oin.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)pick(b.dataset.o)});
+$('hats').addEventListener('click',e=>{const b=e.target.closest('button[data-h]');if(b)pick(b.dataset.h)});
+const setMode=m=>{mode=m;sel=m==='full'?'hop':'sprod';$('obsFull').setAttribute('aria-pressed',m==='full');$('obsSmall').setAttribute('aria-pressed',m==='small');draw();ctr()};
 $('obsFull').addEventListener('click',()=>setMode('full'));$('obsSmall').addEventListener('click',()=>setMode('small'));
 const ot=oin.parentElement;const ctr=()=>{ot.scrollLeft=(ot.scrollWidth-ot.clientWidth)/2};addEventListener('resize',lines);document.fonts&&document.fonts.ready.then(lines);
 draw();ctr();
