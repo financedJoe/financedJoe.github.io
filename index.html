@@ -23,13 +23,11 @@ h3{font-size:24px}
 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--acc)}
 p{margin:0 0 14px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
-.guess{text-decoration:underline dotted var(--warm) 2px;text-underline-offset:3px}
 button,.btn{font:inherit;font-weight:600;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .btn.main{background:var(--acc);color:#13110e;border-color:var(--acc)}
 button:hover,.btn:hover{border-color:var(--acc)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:20;background:var(--acc);color:#13110e;padding:8px 12px}
-#note{background:var(--warm);color:#1a0d00;font-size:14px;padding:8px 0;text-align:center}
 #loader{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;place-items:center;transition:opacity .5s}
 #loader div{font-size:22px}#loader b{color:var(--acc);font-weight:600}
 #loader small{display:block;color:var(--soft);font-size:14px;margin-top:6px}
@@ -97,11 +95,16 @@ section{padding:clamp(64px,9vw,110px) 0;border-bottom:1px solid var(--line)}
 .tl div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}
 .tl i{font-style:normal;color:var(--soft);font-size:14.5px}
 .tl p{color:var(--soft);font-size:15.5px;margin:4px 0 0}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:40px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:40px}
 .steps div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px}
 .steps b{display:block;font-size:22px;margin-bottom:8px}
 .steps b span{color:var(--acc)}
 .steps p{color:var(--soft);font-size:15.5px;margin:0}
+.method{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 36px;margin-bottom:44px}
+.method div{padding:20px 0;border-top:1px solid var(--line)}
+.method b{display:block;font-size:19px;margin-bottom:6px}
+.method p{color:var(--soft);font-size:15.5px;margin:0}
+.games b{display:block;color:var(--soft);font-weight:500;font-size:14.5px;margin-bottom:10px}
 .svc{display:flex;flex-wrap:wrap;gap:8px}
 .svc span{border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:14.5px}
 .handles{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:30px}
@@ -114,8 +117,8 @@ section{padding:clamp(64px,9vw,110px) 0;border-bottom:1px solid var(--line)}
 footer{padding:28px 0;color:var(--soft);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{text-decoration:none}
-@media(max-width:900px){header .wrap,.idx,.panel{grid-template-columns:minmax(0,1fr)}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.tl div{grid-template-columns:minmax(0,1fr);gap:2px}nav .logo{display:none}.col{min-height:220px;padding:7px}.card{font-size:12.5px;padding:6px 7px}}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}header .wrap,.idx,.panel{grid-template-columns:minmax(0,1fr)}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)!important}.tl div{grid-template-columns:minmax(0,1fr);gap:2px}nav .logo{display:none}.col{min-height:220px;padding:7px}.card{font-size:12.5px;padding:6px 7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -123,18 +126,16 @@ footer a{text-decoration:none}
 <a class="skip" href="#work">Skip to content</a>
 <div id="loader" aria-hidden="true"><div>portfolio loading. <b id="pct">0%</b><small>Planning sprint…</small></div></div>
 
-<div id="note"><div class="wrap">Preview only. Dotted orange underlines mark wording I guessed; this bar and the underlines come off before the site goes live.</div></div>
-
 <nav><div class="wrap">
 <a class="logo" href="#top">joe<span>.</span></a>
-<div class="links"><a href="#work">Work<sup>04</sup></a><a href="#path">Experience</a><a href="#hire">Work with me</a><a href="#contact">Contact</a></div>
+<div class="links"><a href="#work">Work<sup>04</sup></a><a href="#path">Experience</a><a href="#method">Method</a><a href="#hire">Work with me</a><a href="#contact">Contact</a></div>
 </div></nav>
 
 <header id="top"><div class="wrap">
 <div>
 <div class="label"><b>Portfolio / 2026</b><span>Cairo, Egypt · remote worldwide</span></div>
 <h1>hello, i'm <em>joe</em>.</h1>
-<p class="sub">Yousef Elyan. <strong>I help game studios ship on time without burning out their teams</strong>: production direction, Agile delivery, studio audits and live ops.</p>
+<p class="sub">Yousef Elyan. <strong>I step into game studios, map how they work, fix the bottlenecks and give the team clean ground rules to ship by.</strong> Production, design and project management in one seat.</p>
 <div class="btns"><a class="btn main" href="#work">See the work</a><a class="btn" href="#contact">Say hi</a></div>
 </div>
 <div class="board" aria-label="Interactive sample sprint board">
@@ -170,15 +171,22 @@ footer a{text-decoration:none}
 <div class="tl" id="tl"></div>
 </div></section>
 
+<section id="method"><div class="wrap">
+<div class="head"><h2>how i <em>work</em>.</h2><span class="num">03 / method</span></div>
+<p class="intro">Production, design and project management are usually three separate seats. I cover all three: I own the planning, analysis and design phase and scale it up as the project grows.</p>
+<div class="method" id="mlist"></div>
+<div class="games"><b>Roblox titles I've worked on</b><div class="svc" id="games"></div></div>
+</div></section>
+
 <section id="hire"><div class="wrap">
-<div class="head"><h2>work <em>with me</em>.</h2><span class="num">03 / consulting</span></div>
-<p class="intro">Most studios I meet have the talent and the ideas but no shared rhythm. I set up the structure, run it with your team until it sticks, then hand it over.</p>
+<div class="head"><h2>work <em>with me</em>.</h2><span class="num">04 / consulting</span></div>
+<p class="intro">I work contract or commission based, often with several studios at once. Here's how an engagement runs.</p>
 <div class="steps" id="steps"></div>
 <div class="svc" id="svc"></div>
 </div></section>
 
 <section id="contact"><div class="wrap">
-<div class="head"><h2>say <em>hi</em>.</h2><span class="num">04 / contact</span></div>
+<div class="head"><h2>say <em>hi</em>.</h2><span class="num">05 / contact</span></div>
 <p class="intro">Running a studio and want an audit, a sprint process that sticks or a live ops plan? LinkedIn is the fastest way to reach me.</p>
 <div class="handles" id="handles"></div>
 </div></section>
@@ -189,7 +197,6 @@ footer a{text-decoration:none}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const G=(g,s)=>g?`<span class="guess">${s}</span>`:s;
 
 /* loader */
 const L=$('loader'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -216,7 +223,7 @@ reset();
 
 /* work index */
 const work=[
- {t:'Greenlighting a Roblox game with data',tag:'Clover Systems · research',d:'Market research across the Roblox charts, then three game concepts scored on a 25-point rubric. One was greenlit at 23 of 25, with a 30-day build plan and launch KPIs agreed before any code was written.',spec:[['Role','Director, author'],['Output','13-page research report'],['Method','Chart research, scored rubric'],['Result','Go decision + KPI targets']]},
+ {t:'Greenlighting a Roblox game with data',tag:'Clover Systems · research',d:'Market research across the Roblox charts, then three game concepts scored on a 25-point rubric. The winner was greenlit with a build plan and launch KPIs agreed before any code was written.',spec:[['Role','Director, author'],['Output','13-page research report'],['Method','Chart research, scored rubric'],['Result','Go decision + KPI targets']]},
  {t:'From pitch to sprint-ready backlog',tag:'Clover Systems · production',d:'High-level design with architecture, data flow and module diagrams, a game design document, and a Jira backlog built from them, with every art, animation, sound and UI need routed to an artist as a commission.',spec:[['Backlog','12 features · 31 stories · 29 tasks'],['Commissions','39 asset sub-tasks'],['Planning','3 sprints, dependencies linked'],['Tools','Jira, draw.io, Claude']]},
  {t:'Building a PM department from zero',tag:'Solaria Interactive · governance',d:'Founded Solaria\u2019s project management department: wrote the PM Program Paper and the Development Program & Handbook, trained junior PMs, launched an internship program and built a Discord bot that routes Jira commissions to artists automatically.',spec:[['Scale','60–100+ contributors'],['Docs','2 handbooks, CEO + COO approved'],['Automation','Jira → Discord commission bot'],['Period','Apr 2025 – Dec 2026']]},
  {t:'Running a 50-intern product team',tag:'IBM · summer internship',d:'Project manager for IBM\u2019s 2026 summer internship product. Designed a cross-squad, dependency-based workflow, owned sprint scheduling and reporting lines, ran sprint planning with the BA leads and prototyped an AI-assisted Scrum workflow.',spec:[['Team','50 interns, multiple squads'],['Owned','Sprint schedule, reporting'],['Extra','AI-assisted Scrum prototype'],['Award','Rising Talent certification']]}
@@ -237,9 +244,9 @@ const now=[
  {org:'Clover Systems',t:'Director of Game Production & Design',d:'Owns production direction and delivery: planning, analysis and game design from concept to shippable milestones.',w:'Dec 2026 to now'},
  {org:'Gradeon',t:'Administrative Oversight Council',d:'Audits client studios and Roblox groups for bottlenecks, unclear ownership and delivery risk, then sets out fixes.',w:'Dec 2026 to now'},
  {org:'Smart Construction',t:'Associate Project Manager',d:'Leads the Odoo ERP rollout and the move of operations to digital processes.',w:'Sep 2026 to now'},
- {org:'Willzic Productions',t:'Director of Live Operations',d:'Live operations for Roblox experiences: update cadence, KPIs and launch readiness.',w:'Current',g:1},
- {org:'Aquartz',t:'Project Manager',d:'Plans and tracks delivery across active projects.',w:'Current',g:1},
- {org:'HammerDev',t:'Project Coordinator',d:'Author of the HammerDev Development Program: squads, sprint rhythm, status flow and dependency planning.',w:'Current',g:1}
+ {org:'Willzic Productions',t:'Director of Live Operations',d:'',w:'Current'},
+ {org:'Aquartz',t:'Project Manager',d:'',w:'Current'},
+ {org:'HammerDev',t:'Project Coordinator',d:'Author of the HammerDev Development Program: squads, sprint rhythm, status flow and dependency planning.',w:'Current'}
 ];
 const past=[
  ['Dec 2025 – Dec 2026','Head Project Manager, Solaria Interactive','Founded the PM department and its company-wide workflows, trained junior PMs, launched a full-lifecycle internship program.'],
@@ -250,13 +257,25 @@ const past=[
  ['2024 – 2026','Finance internships, Concrete Plus and Smart Construction','Inventory audits, usage and cost analysis, site logs and cheque tracking.'],
  ['Education','Business Information Systems, Helwan University','']
 ];
-$('now').innerHTML=now.map(r=>`<div><span class="org">${esc(r.org)}</span><b>${esc(r.t)}</b><p>${G(r.g,esc(r.d))}</p><small>${esc(r.w)}</small></div>`).join('');
+$('now').innerHTML=now.map(r=>`<div><span class="org">${esc(r.org)}</span><b>${esc(r.t)}</b>${r.d?`<p>${esc(r.d)}</p>`:''}<small>${esc(r.w)}</small></div>`).join('');
 $('tl').innerHTML=past.map(([a,b,c])=>`<div><i>${esc(a)}</i><span><b>${esc(b)}</b>${c?`<p>${esc(c)}</p>`:''}</span></div>`).join('');
 
+/* method */
+const method=[
+ ['Discovery first','Before I take anything on I ask for the scope, responsibilities, current project status, what the department needs and how many people are in it.'],
+ ['Audit, then ground rules','I map a studio\u2019s hierarchy and pipelines, find the bottlenecks, and give the team clean ground rules to work to. It\u2019s my strongest lane.'],
+ ['Vision down to task','Work Breakdown Structures that take a game from its vision to plain technical tasks, so every developer can branch their work from the backlog.'],
+ ['Cost against impact','When things are on fire, I rank updates by what they cost against what they do for the game, and ship the highest-value ones first.'],
+ ['Technical literacy','I speak modelling, animation, programming and system design without being a hands-on developer, and I build internal tools with AI-assisted coding backed by proper architecture.'],
+ ['Detailed, then simple','I start detailed, sometimes overcomplicated, to find out how the team should really run. Then I simplify until the work feels seamless.']
+];
+$('mlist').innerHTML=method.map(([a,b])=>`<div><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('');
+$('games').innerHTML=['Kaiju Revolution','Titanage REVAMP','CyberNet BETA'].map(g=>`<span>${esc(g)}</span>`).join('');
+
 /* consulting */
-const steps=[['Audit','Two weeks inside your pipeline. You get a written report on where time leaks and a ranked fix list.'],['Set up','Sprint rhythm, roles, a backlog your artists and programmers both use, and a status flow that matches how you ship.'],['Run & hand over','I run it with your team sprint by sprint, then hand over the docs and a trained owner.']];
-$('steps').innerHTML=steps.map(([a,b],i)=>`<div><b><span>${i+1}.</span> ${esc(a)}</b><p class="guess">${esc(b)}</p></div>`).join('');
-$('svc').innerHTML=['Production audits','Agile / Scrum setup','GDD to Jira backlog','Asset commission pipelines','Studio handbooks & SOPs','Live ops & soft launch plans','Interim producer'].map(s=>`<span>${esc(s)}</span>`).join('');
+const steps=[['Discover','A call to go through scope, project status, team and needs. Happy to go deep on technical detail.'],['Audit','I map your hierarchy and pipelines and find the bottlenecks, unclear ownership and delivery risks.'],['Set up','SOPs, a work breakdown structure, operational pipelines, a Jira structure and a sprint cycle that fit how you ship.'],['Train & hand over','I train your PMs and development managers on the program, so it keeps running without me.']];
+$('steps').innerHTML=steps.map(([a,b],i)=>`<div><b><span>${i+1}.</span> ${esc(a)}</b><p>${esc(b)}</p></div>`).join('');
+$('svc').innerHTML=['SOPs & work breakdown structures','Role hierarchies & operational pipelines','Production audits','Agile / Scrum setup','GDD to Jira backlog','Asset commission pipelines','Development programs & internship playbooks','PM training','Live ops & soft launch plans'].map(s=>`<span>${esc(s)}</span>`).join('');
 
 /* contact */
 const handles=[['LinkedIn','linkedin.com/in/yousefelyan','https://www.linkedin.com/in/yousefelyan'],['GitHub','github.com/financedJoe','https://github.com/financedJoe'],['Clover leadership profile','systems.clover-roblox.com','https://systems.clover-roblox.com/person?p=yousef-elyan']];
