@@ -10,10 +10,11 @@ dialog[open]::backdrop{background-color:var(--shade)}
 @starting-style{dialog[open]::backdrop{background-color:rgba(0,0,0,0)}}
 .rv{opacity:0;transform:translateY(calc(var(--rise)*2));transition:opacity .8s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
 .rv.in{opacity:1;transform:none}
-#mailbox{max-width:min(420px,92vw);width:100%;border:1px solid var(--line);border-radius:16px;background:var(--bg2);color:var(--ink);padding:20px;font:16px/1.5 "Inter Tight",system-ui,sans-serif}
+dialog#mailbox{max-width:min(420px,92vw);width:100%;margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.35);border:1px solid var(--line);border-radius:16px;background:var(--bg2);color:var(--ink);padding:20px;font:16px/1.5 "Inter Tight",system-ui,sans-serif}
 #mailbox h3{font-size:22px;margin:0 0 4px;font-weight:600;letter-spacing:-.02em}#mailbox p{color:var(--soft);font-size:14.5px;margin:0 0 14px}
 #mailbox .mopts{display:grid;gap:8px}
 #mailbox .mopts a,#mailbox .mopts button{font:inherit;font-weight:600;display:flex;align-items:center;justify-content:space-between;width:100%;border-radius:12px;min-height:50px;padding:0 16px;border:1px solid var(--line);background:transparent;color:var(--ink);text-decoration:none;cursor:pointer}
 #mailbox .mopts a:hover,#mailbox .mopts button:hover{border-color:var(--acc2)}
 #mailbox .mopts small{color:var(--soft);font-weight:500;font-size:12.5px}
-#mailbox .x{position:absolute;top:12px;right:12px;min-height:36px;width:36px;padding:0;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+dialog:focus,dialog:focus-visible{outline:none}
+dialog#mailbox .x{display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;position:absolute;top:12px;right:12px;min-height:36px;width:36px;padding:0;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}

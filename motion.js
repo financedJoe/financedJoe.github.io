@@ -18,13 +18,13 @@ if(sel&&'IntersectionObserver' in window){
 }
 /* contact chooser: a bare mailto opens a blank page for anyone without a mail app */
 const EM='yousefelyan411@gmail.com';
-const D=document.createElement('dialog');D.id='mailbox';D.setAttribute('data-lenis-prevent','');D.setAttribute('aria-label','Contact Joe');
+const D=document.createElement('dialog');D.id='mailbox';D.setAttribute('data-lenis-prevent','');D.setAttribute('aria-label','Contact Joe');D.tabIndex=-1;
 D.innerHTML='<button class="x" type="button" aria-label="Close">✕</button><h3>Let’s talk</h3><p>Pick how you’d like to reach me. I reply within a day (Cairo, UTC+2).</p><div class="mopts"><a data-k="gm" target="_blank" rel="noopener">Gmail <small>opens in your browser</small></a><a data-k="ol" target="_blank" rel="noopener">Outlook <small>opens in your browser</small></a><a data-k="def">Mail app <small>your default app</small></a><button type="button" data-k="cp">Copy email <small>'+EM+'</small></button><button type="button" data-k="dc">Discord <small>copy @2makaveli</small></button></div>';
 document.body.appendChild(D);
 const q=k=>D.querySelector(`[data-k="${k}"]`);
 const open=href=>{const su=new URL(href).searchParams.get('subject')||'Hello',s=encodeURIComponent(su);
  q('gm').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${EM}&su=${s}`;q('ol').href=`https://outlook.live.com/mail/0/deeplink/compose?to=${EM}&subject=${s}`;q('def').href=`mailto:${EM}?subject=${s}`;
- q('cp').querySelector('small').textContent=EM;q('dc').querySelector('small').textContent='copy @2makaveli';D.showModal()};
+ q('cp').querySelector('small').textContent=EM;q('dc').querySelector('small').textContent='copy @2makaveli';D.showModal();D.focus({preventScroll:true})};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="mailto:"]');if(!a||a===q('def'))return;e.preventDefault();open(a.href)});
 const cp=async(t,el,ok)=>{try{await navigator.clipboard.writeText(t);el.textContent=ok}catch{el.textContent=t}};
 q('cp').addEventListener('click',()=>cp(EM,q('cp').querySelector('small'),'Copied ✓'));

@@ -38,7 +38,7 @@ p{margin:0 0 14px}
 button,.btn{font:inherit;font-weight:600;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .btn.main{background:var(--acc);color:#fff;border-color:var(--acc)}
 button:hover,.btn:hover{border-color:var(--acc2)}
-:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}dialog:focus,dialog:focus-visible{outline:none}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:20;background:var(--acc);color:#fff;padding:8px 12px}
 #loader{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;place-items:center;transition:opacity .5s}
 #loader div{font-size:22px}#loader b{color:var(--acc2);font-weight:600}
@@ -117,9 +117,9 @@ section{padding:clamp(64px,9vw,110px) 0;border-bottom:1px solid var(--line)}
 .now p{color:var(--soft);font-size:15px;margin:10px 0 0}
 .go{display:inline-block;margin-top:10px;color:var(--acc2);font-weight:600;font-size:14.5px;text-decoration:none;padding:4px 0}.go:hover{text-decoration:underline}
 .links2{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px}.letterbtn{min-height:40px;font-size:14px;padding:0 14px;border-color:var(--acc2);color:var(--ink)}
-dialog#letter{max-width:min(760px,94vw);width:100%;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg2);color:var(--ink)}dialog#letter::backdrop{background:var(--shade)}
+dialog#letter{max-width:min(720px,94vw);width:100%;max-height:min(94vh,1100px);padding:0;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35);border:1px solid var(--line);border-radius:16px;background:var(--bg2);color:var(--ink)}dialog#letter::backdrop{background:var(--shade)}
 .dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;position:sticky;top:0;background:var(--bg2);font-size:14px}
-dialog#letter img{display:block;width:100%;height:auto}.quote{padding:14px 18px;margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:20px;color:var(--acc2)}
+dialog#letter img{display:block;width:100%;height:auto}@media(min-width:700px) and (min-height:600px){dialog#letter[open]{display:flex;flex-direction:column}dialog#letter img{flex:1 1 auto;min-height:0;object-fit:contain;background:#fff}}.quote{padding:14px 18px;margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:20px;color:var(--acc2)}
 .now small{display:block;color:var(--soft);margin-top:10px;font-size:13.5px}
 .tl div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}
 .tl i{font-style:normal;color:var(--soft);font-size:14.5px}
@@ -190,8 +190,8 @@ footer a{text-decoration:none}
 #np:not(.playing) .chip2 i{transform:scaleY(.45)}#np:not(.playing) .chip2 i:nth-child(2){transform:scaleY(.8)}
 #np.playing .chip2 i{animation:eq 1s ease-in-out infinite}#np.playing .chip2 i:nth-child(2){animation-delay:-.35s}#np.playing .chip2 i:nth-child(3){animation-delay:-.7s}
 @keyframes eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-#np .pop{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:min(290px,calc(100vw - 36px));box-shadow:0 12px 32px rgba(0,0,0,.25);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s,transform .2s}
-@media(hover:hover){#np:hover .pop{opacity:1;transform:none;pointer-events:auto}}#np:focus-within .pop,#np.show .pop{opacity:1;transform:none;pointer-events:auto}
+#np .pop{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:min(290px,calc(100vw - 36px));box-shadow:0 12px 32px rgba(0,0,0,.25);opacity:0;transform:translateY(8px) scale(.96);transform-origin:100% 100%;pointer-events:none;visibility:hidden;position:relative;transition:opacity .3s var(--ease) .12s,transform .45s var(--ease) .12s,visibility 0s .57s}#np{pointer-events:none}#np>*{pointer-events:auto}#np .pop::after{content:'';position:absolute;left:0;right:0;bottom:-12px;height:12px}
+@media(hover:hover){#np:hover .pop{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition-delay:0s}}#np:focus-within .pop,#np.show .pop{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition-delay:0s}
 #np .pop small{display:block;color:var(--ink);font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
 #np .pop b{display:block;font-size:15.5px;line-height:1.3;margin-top:2px}#np .pop span{display:block;color:var(--soft);font-size:13.5px}
 #np .pop div{display:flex;gap:8px;margin-top:10px}#np .pop button,#np .pop a{min-height:34px;padding:0 12px;font-size:13px}#np .pop a{border:1px solid var(--line);border-radius:999px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
@@ -235,7 +235,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .swipe{display:none;font-weight:500;color:var(--soft)}@media(max-width:900px){.swipe{display:inline}}.hats{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.hats span{color:var(--soft);font-size:13px;margin-right:4px}.hats button{min-height:38px;font-size:13.5px;padding:0 14px}.hats button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.olegend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;color:var(--soft);font-size:13px}.olegend span::before{content:'';display:inline-block;width:22px;height:0;border-top:2px solid var(--line);vertical-align:middle;margin-right:6px}.olegend span.d::before{border-top-style:dashed}
 @media(max-width:900px){.obsg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.board .add,#auto,#reset{display:none}.col{min-height:170px}.board{padding:14px}.offer .btns{width:100%}.offer .btn{flex:1;justify-content:center}.sub{margin:16px 0 22px}}
-dialog#mailbox{max-width:min(420px,92vw);width:100%;border:1px solid var(--line);border-radius:16px;background:var(--bg2);color:var(--ink);padding:20px}dialog#mailbox::backdrop{background:var(--shade)}
+dialog#mailbox{max-width:min(420px,92vw);width:100%;box-shadow:0 30px 80px rgba(0,0,0,.35);border:1px solid var(--line);border-radius:16px;background:var(--bg2);color:var(--ink);padding:20px}dialog#mailbox::backdrop{background:var(--shade)}
 #mailbox h3{font-size:22px;margin-bottom:4px}#mailbox p{color:var(--soft);font-size:14.5px;margin-bottom:14px}#mailbox .mopts{display:grid;gap:8px}#mailbox .mopts a,#mailbox .mopts button{justify-content:space-between;width:100%;border-radius:12px;min-height:50px}#mailbox .mopts small{color:var(--soft);font-weight:500;font-size:12.5px}#mailbox .x{position:absolute;top:12px;right:12px;min-height:36px;width:36px;padding:0;justify-content:center}
 .slogan{font-size:clamp(18px,2vw,22px);font-weight:700;letter-spacing:-.01em;margin:18px 0 0;padding-left:14px;border-left:3px solid var(--acc)}.slogan span{color:var(--acc2)}
 #np .hint{position:absolute;right:30px;bottom:58px;white-space:nowrap;font-family:Caveat,'Segoe Print','Comic Sans MS',cursive;font-size:23px;line-height:1.05;color:var(--ink);text-align:right;transform:rotate(-4deg) translateY(6px);opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;padding-right:40px}
@@ -369,9 +369,9 @@ dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:va
 <div class="handles" id="handles"></div>
 </div></section>
 
-<dialog id="letter" data-lenis-prevent aria-label="Recommendation letter from Solaria Interactive"><div class="dhead"><b>Recommendation · Kerven Wolf Sincere, Founder &amp; CEO, Solaria Interactive</b><button id="closel" type="button">Close</button></div><img src="solaria-recommendation.jpg" alt="Letter of recommendation for Yousef Elyan from the Founder and CEO of Solaria Interactive LLC, dated October 23, 2025"><p class="quote">“Yousef is, without question, the kind of leader who uplifts those around him.”</p></dialog>
+<dialog id="letter" tabindex="-1" data-lenis-prevent aria-label="Recommendation letter from Solaria Interactive"><div class="dhead"><b>Recommendation · Kerven Wolf Sincere, Founder &amp; CEO, Solaria Interactive</b><button id="closel" type="button">Close</button></div><img src="solaria-recommendation.jpg" alt="Letter of recommendation for Yousef Elyan from the Founder and CEO of Solaria Interactive LLC, dated October 23, 2025"><p class="quote">“Yousef is, without question, the kind of leader who uplifts those around him.”</p></dialog>
 <div id="sp" aria-hidden="true"><div id="spi"></div></div><div id="np"><div class="pop" id="pop" role="status"><small id="nps">Press ♪ to play</small><b id="npt">joe’s playlist</b><span id="npa">12 tracks, shuffled</span><div><button id="pp" type="button">Play</button><button id="shuf" type="button">Shuffle</button><a href="https://open.spotify.com/playlist/0P0Rgbv2oksGYXrTlj7VeR" target="_blank" rel="noopener">Spotify ↗</a></div></div><span class="hint" id="nph" aria-hidden="true">click for some music<br>while you explore ♪<svg viewBox="0 0 70 50" width="56" height="40"><path d="M4 8 C 30 4, 52 14, 58 38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M49 31 L58 39 L62 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><button class="chip2" id="npb" type="button" aria-label="Play joe’s playlist" aria-controls="pop"><i></i><i></i><i></i></button></div>
-<dialog id="mailbox" data-lenis-prevent aria-label="Contact Joe"><button class="x" id="mbx" type="button" aria-label="Close">✕</button><h3>Let’s talk</h3><p>Pick how you’d like to reach me. I reply within a day (Cairo, UTC+2).</p><div class="mopts">
+<dialog id="mailbox" tabindex="-1" data-lenis-prevent aria-label="Contact Joe"><button class="x" id="mbx" type="button" aria-label="Close">✕</button><h3>Let’s talk</h3><p>Pick how you’d like to reach me. I reply within a day (Cairo, UTC+2).</p><div class="mopts">
 <a class="btn" id="mgm" target="_blank" rel="noopener">Gmail <small>opens in your browser</small></a>
 <a class="btn" id="mol" target="_blank" rel="noopener">Outlook <small>opens in your browser</small></a>
 <a class="btn" id="mdef">Mail app <small>your default app</small></a>
@@ -507,7 +507,7 @@ const past=[
 ];
 $('now').innerHTML=now.map(r=>`<div><span class="org">${esc(r.org)}</span><b>${esc(r.t)}</b>${r.d?`<p>${esc(r.d)}</p>`:''}<small>${esc(r.w)}</small>${r.u?`<a class="go" href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.l)} ↗</a>`:''}</div>`).join('');
 $('tl').innerHTML=past.map(([a,b,c,u,l,x])=>`<div><i>${esc(a)}</i><span><b>${esc(b)}</b>${c?`<p>${esc(c)}</p>`:''}<span class="links2">${x?`<button class="letterbtn" type="button">Read the CEO’s recommendation letter</button>`:''}${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`:''}</span></span></div>`).join('');
-const dlg=$('letter');document.addEventListener('click',e=>{if(e.target.closest('.letterbtn'))dlg.showModal();if(e.target.closest('#closel')||e.target===dlg)dlg.close()});
+const dlg=$('letter');document.addEventListener('click',e=>{if(e.target.closest('.letterbtn')){dlg.showModal();dlg.focus({preventScroll:true})}if(e.target.closest('#closel')||e.target===dlg)dlg.close()});
 
 
 /* handbook teaser */
@@ -673,7 +673,7 @@ const EM='yousefelyan411@gmail.com',D=$('mailbox');
 const open=href=>{const u=new URL(href);const su=u.searchParams.get('subject')||'Hello';
  $('mgm').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${EM}&su=${encodeURIComponent(su)}`;
  $('mol').href=`https://outlook.live.com/mail/0/deeplink/compose?to=${EM}&subject=${encodeURIComponent(su)}`;
- $('mdef').href=`mailto:${EM}?subject=${encodeURIComponent(su)}`;$('mcps').textContent=EM;$('mdcs').textContent='copy @2makaveli';D.showModal()};
+ $('mdef').href=`mailto:${EM}?subject=${encodeURIComponent(su)}`;$('mcps').textContent=EM;$('mdcs').textContent='copy @2makaveli';D.showModal();D.focus({preventScroll:true})};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="mailto:"]');if(!a||a.id==='mdef')return;e.preventDefault();open(a.href)});
 const cp=async(t,el,ok)=>{try{await navigator.clipboard.writeText(t);el.textContent=ok}catch{el.textContent=t}};
 $('mcp').addEventListener('click',()=>cp(EM,$('mcps'),'Copied ✓'));
