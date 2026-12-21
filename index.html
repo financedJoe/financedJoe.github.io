@@ -229,6 +229,8 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .swipe{display:none;font-weight:500;color:var(--soft)}@media(max-width:900px){.swipe{display:inline}}.hats{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.hats span{color:var(--soft);font-size:13px;margin-right:4px}.hats button{min-height:38px;font-size:13.5px;padding:0 14px}.hats button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.olegend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;color:var(--soft);font-size:13px}.olegend span::before{content:'';display:inline-block;width:22px;height:0;border-top:2px solid var(--line);vertical-align:middle;margin-right:6px}.olegend span.d::before{border-top-style:dashed}
 @media(max-width:900px){.obsg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.board .add,#auto,#reset{display:none}.col{min-height:170px}.board{padding:14px}.offer .btns{width:100%}.offer .btn{flex:1;justify-content:center}.sub{margin:16px 0 22px}}
+dialog#mailbox{max-width:min(420px,92vw);width:100%;border:1px solid var(--line);border-radius:16px;background:var(--bg2);color:var(--ink);padding:20px}dialog#mailbox::backdrop{background:var(--shade)}
+#mailbox h3{font-size:22px;margin-bottom:4px}#mailbox p{color:var(--soft);font-size:14.5px;margin-bottom:14px}#mailbox .mopts{display:grid;gap:8px}#mailbox .mopts a,#mailbox .mopts button{justify-content:space-between;width:100%;border-radius:12px;min-height:50px}#mailbox .mopts small{color:var(--soft);font-weight:500;font-size:12.5px}#mailbox .x{position:absolute;top:12px;right:12px;min-height:36px;width:36px;padding:0;justify-content:center}
 </style>
 </head>
 <body>
@@ -270,7 +272,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <div class="wrap offer"><div><small>Start here</small><h3>A production audit, in 1 to 2 weeks</h3><p>I score how your studio plans, tracks and ships against 40 checks, then hand back the top five risks and a 30-day fix plan your team can run without me. Scope and fee are agreed together on a free intro call.</p></div><div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Intro%20call">Book a free intro call</a><a class="btn" href="#hire">See all six packages</a></div></div>
 
 <section id="work"><div class="wrap">
-<div class="head"><h2>the <em>work</em>.</h2><span class="num">01 / 12 projects</span></div>
+<div class="head"><h2>the <em>work</em>.</h2><span class="num">01 / 12 things I’ve done</span></div>
 <div class="idx">
 <div class="list" role="tablist" id="list"></div>
 <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
@@ -325,6 +327,12 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 <dialog id="letter" aria-label="Recommendation letter from Solaria Interactive"><div class="dhead"><b>Recommendation · Kerven Wolf Sincere, Founder &amp; CEO, Solaria Interactive</b><button id="closel" type="button">Close</button></div><img src="solaria-recommendation.jpg" alt="Letter of recommendation for Yousef Elyan from the Founder and CEO of Solaria Interactive LLC, dated October 23, 2025"><p class="quote">“Yousef is, without question, the kind of leader who uplifts those around him.”</p></dialog>
 <div id="sp" aria-hidden="true"><div id="spi"></div></div><div id="np"><div class="pop" id="pop" role="status"><small id="nps">Press ♪ to play</small><b id="npt">joe’s playlist</b><span id="npa">12 tracks, shuffled</span><div><button id="pp" type="button">Play</button><button id="shuf" type="button">Shuffle</button><a href="https://open.spotify.com/playlist/0P0Rgbv2oksGYXrTlj7VeR" target="_blank" rel="noopener">Spotify ↗</a></div></div><button class="chip2" id="npb" type="button" aria-label="Play joe’s playlist" aria-controls="pop"><i></i><i></i><i></i></button></div>
+<dialog id="mailbox" aria-label="Contact Joe"><button class="x" id="mbx" type="button" aria-label="Close">✕</button><h3>Let’s talk</h3><p>Pick how you’d like to reach me. I reply within a day (Cairo, UTC+2).</p><div class="mopts">
+<a class="btn" id="mgm" target="_blank" rel="noopener">Gmail <small>opens in your browser</small></a>
+<a class="btn" id="mol" target="_blank" rel="noopener">Outlook <small>opens in your browser</small></a>
+<a class="btn" id="mdef">Mail app <small>your default app</small></a>
+<button class="btn" id="mcp" type="button">Copy email <small id="mcps">yousefelyan411@gmail.com</small></button>
+<button class="btn" id="mdc" type="button">Discord <small id="mdcs">copy @2makaveli</small></button></div></dialog>
 <footer><div class="wrap"><span>joe. · © 2026 Yousef Elyan</span><a href="#top">Back to top ↑</a></div></footer>
 
 <script>
@@ -426,7 +434,7 @@ $('capf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 let w=0,open3=false;
 const pad=n=>String(n).padStart(2,'0');
 const showWork=()=>{const x=work[w];
- if(w>=3)open3=true;$('list').innerHTML=work.map((o,i)=>(i<3||open3)?`<button role="tab" aria-selected="${i===w}" data-i="${i}"><span>${esc(o.t)}${o.k?`<span class="key">${esc(o.k)}</span>`:''}</span><span>${pad(i+1)}</span></button>`:'').join('')+(open3?'':`<button class="more" id="more" type="button">+ ${work.length-3} more projects</button>`);
+ if(w>=3)open3=true;$('list').innerHTML=work.map((o,i)=>(i<3||open3)?`<button role="tab" aria-selected="${i===w}" data-i="${i}"><span>${esc(o.t)}${o.k?`<span class="key">${esc(o.k)}</span>`:''}</span><span>${pad(i+1)}</span></button>`:'').join('')+(open3?'':`<button class="more" id="more" type="button">+ ${work.length-3} more things I’ve done</button>`);
  $('panel').innerHTML=`<div><div class="tag">${esc(x.tag)}</div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="pn"><button id="prev">← Prev</button><button id="next">Next →</button><span>${pad(w+1)} / ${pad(work.length)}</span></div></div><div><ul>${x.spec.map(([a,b])=>`<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('')}</ul>${x.u?`<a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.l)} ↗</a>`:''}</div>`;
  $('prev').addEventListener('click',()=>{w=(w+work.length-1)%work.length;showWork()});
  $('next').addEventListener('click',()=>{w=(w+1)%work.length;showWork()})};
@@ -583,6 +591,20 @@ const setMode=m=>{mode=m;sel=m==='full'?'hop':'sprod';$('obsFull').setAttribute(
 $('obsFull').addEventListener('click',()=>setMode('full'));$('obsSmall').addEventListener('click',()=>setMode('small'));
 const ot=oin.parentElement;const ctr=()=>{ot.scrollLeft=(ot.scrollWidth-ot.clientWidth)/2};addEventListener('resize',lines);document.fonts&&document.fonts.ready.then(lines);
 draw();ctr();
+}
+
+/* contact chooser: mailto opens nothing for many visitors, so offer webmail, app, copy and Discord */
+{
+const EM='yousefelyan411@gmail.com',D=$('mailbox');
+const open=href=>{const u=new URL(href);const su=u.searchParams.get('subject')||'Hello';
+ $('mgm').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${EM}&su=${encodeURIComponent(su)}`;
+ $('mol').href=`https://outlook.live.com/mail/0/deeplink/compose?to=${EM}&subject=${encodeURIComponent(su)}`;
+ $('mdef').href=`mailto:${EM}?subject=${encodeURIComponent(su)}`;$('mcps').textContent=EM;$('mdcs').textContent='copy @2makaveli';D.showModal()};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="mailto:"]');if(!a||a.id==='mdef')return;e.preventDefault();open(a.href)});
+const cp=async(t,el,ok)=>{try{await navigator.clipboard.writeText(t);el.textContent=ok}catch{el.textContent=t}};
+$('mcp').addEventListener('click',()=>cp(EM,$('mcps'),'Copied ✓'));
+$('mdc').addEventListener('click',()=>cp('2makaveli',$('mdcs'),'Copied, add me on Discord ✓'));
+$('mbx').addEventListener('click',()=>D.close());D.addEventListener('click',e=>{if(e.target===D)D.close()});
 }
 }
 </script>
