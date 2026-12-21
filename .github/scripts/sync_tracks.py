@@ -5,7 +5,7 @@ import json, re, sys, urllib.request
 PLAYLIST = '0P0Rgbv2oksGYXrTlj7VeR'
 URL = f'https://open.spotify.com/embed/playlist/{PLAYLIST}'
 
-req = urllib.request.Request(URL, headers={'User-Agent': 'Mozilla/5.0 (site track sync)'})
+req = urllib.request.Request(URL, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'Accept-Language': 'en-US,en;q=0.9', 'Accept': 'text/html'})
 page = urllib.request.urlopen(req, timeout=30).read().decode('utf-8')
 m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', page, re.S)
 if not m:
@@ -36,7 +36,8 @@ for t in found:
     artist = t.get('subtitle') or ', '.join(a.get('name', '') for a in t.get('artists', []) if isinstance(a, dict))
     tracks.append([tid, t.get('title') or t.get('name', ''), artist])
 if not tracks:
-    print('page keys:', list(data.get('props', {}).get('pageProps', {}).keys()))
+    pp = data.get('props', {}).get('pageProps', {})
+    print('page keys:', list(pp.keys()), 'status:', pp.get('status'), 'title:', pp.get('title'))
     print('track uris in page:', len(re.findall(r'spotify:track:[A-Za-z0-9]{22}', page)))
 if not tracks:
     sys.exit('playlist came back empty; keeping the current tracks.json')
