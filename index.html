@@ -170,6 +170,10 @@ footer a{text-decoration:none}
 @media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)!important}.tl div{grid-template-columns:minmax(0,1fr);gap:2px}nav .logo{display:none}.col{min-height:220px;padding:7px}.card{font-size:12.5px;padding:6px 7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .snd{min-height:38px;padding:0 14px;font-size:13.5px;font-weight:600;flex:none}.snd[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+#player{position:fixed;right:16px;bottom:16px;z-index:25;width:min(360px,calc(100vw - 32px));background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 12px 32px rgba(26,21,18,.18);display:none}
+#player.open{display:block}#player .pbar{display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:13.5px}#player .pbar b{margin-right:auto}
+#player .pbar button,#player .pbar a{min-height:36px;padding:0 12px;font-size:13px}#player .pbar a{border:1px solid var(--line);border-radius:999px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
+#sp{border-radius:12px;overflow:hidden;min-height:80px}
 </style>
 </head>
 <body>
@@ -178,7 +182,7 @@ footer a{text-decoration:none}
 
 <nav><div class="wrap">
 <a class="logo" href="#top">joe<span>.</span></a>
-<div class="links"><a href="#work">Work<sup>11</sup></a><a href="#path">Experience</a><a href="#method">Method</a><a href="#hire">Work with me</a><a href="#contact">Contact</a></div>
+<div class="links"><a href="#work">Work<sup>11</sup></a><a href="#path">Experience</a><a href="#method">Method</a><a href="#hire">Work with me</a><a href="#contact">Contact</a></div><button class="snd" id="snd" type="button" aria-pressed="false" aria-controls="player">♪ music</button>
 </div></nav>
 
 <header id="top"><div class="glow" id="glow" aria-hidden="true"></div><div class="wrap">
@@ -255,6 +259,7 @@ footer a{text-decoration:none}
 </div></section>
 
 <dialog id="letter" aria-label="Recommendation letter from Solaria Interactive"><div class="dhead"><b>Recommendation · Kerven Wolf Sincere, Founder &amp; CEO, Solaria Interactive</b><button id="closel" type="button">Close</button></div><img src="solaria-recommendation.jpg" alt="Letter of recommendation for Yousef Elyan from the Founder and CEO of Solaria Interactive LLC, dated October 23, 2025"><p class="quote">“Yousef is, without question, the kind of leader who uplifts those around him.”</p></dialog>
+<div id="player" role="region" aria-label="Music player"><div class="pbar"><b>joe’s playlist</b><button id="shuf" type="button">Shuffle</button><a href="https://open.spotify.com/playlist/0P0Rgbv2oksGYXrTlj7VeR" target="_blank" rel="noopener">Spotify ↗</a><button id="pclose" type="button" aria-label="Close player">✕</button></div><div id="sp"><div id="spi"></div></div></div>
 <footer><div class="wrap"><span>joe. · © 2026 Yousef Elyan</span><a href="#top">Back to top ↑</a></div></footer>
 
 <script>
@@ -427,6 +432,25 @@ const handles=[['Email','yousefelyan411@gmail.com','mailto:yousefelyan411@gmail.
 $('handles').innerHTML=handles.map(([a,b,c],i)=>`<div><b>${esc(a)}</b>${c?`<a href="${esc(c)}" target="_blank" rel="noopener">${esc(b)}</a>`:`<span class="h">${esc(b)}</span>`}<div class="row"><button data-c="${i}">${i<2?'Copy':'Copy link'}</button></div></div>`).join('');
 $('handles').addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;try{await navigator.clipboard.writeText(+b.dataset.c<2?handles[+b.dataset.c][1]:handles[+b.dataset.c][2]);b.textContent='Copied'}catch{b.textContent=handles[+b.dataset.c][1]}setTimeout(()=>b.textContent=+b.dataset.c<2?'Copy':'Copy link',1800)});
 
+
+/* music: Joe's Spotify playlist, random track each time */
+{
+const ids=['7eAZT1tIeaVMvljSx0Rgeb','7I2GzEUE2hADoq9uuAvYh7','0BxE4FqsDD1Ot4YuBXwAPp','7xAxfesAmS3AD6bqfBh9GN','0LBdR8Oub0hKQSuW9KEfvt','4hjxVY7QYNDmOclMny7hVY','6urCAbunOQI4bLhmGpX7iS','4h5KB1btt2aZBq9EJHmWF4','2Jz0vpHfPTtwkXa03R6Swg','3BaKLTlA5X7ApOxDMSZtoY','3riRdhyMDfEQz5nKrxfbwv','0hrUkTth28irKp4NrUM7a5'];
+let last=-1,ctl=null,api=null,want=false,ended=false;
+const pick=()=>{let i;do{i=Math.random()*ids.length|0}while(ids.length>1&&i===last);last=i;return 'spotify:track:'+ids[i]};
+const P=$('player'),B=$('snd');
+const make=()=>{api.createController($('spi'),{uri:pick(),width:'100%',height:80},c=>{ctl=c;
+ c.addListener('ready',()=>{if(want)c.play()});
+ c.addListener('playback_update',e=>{const d=e.data;if(!d||!d.duration)return;if(!d.isPaused&&d.position<d.duration-1500)ended=false;
+  if(d.position>=d.duration-1500&&!ended){ended=true;c.loadUri(pick());setTimeout(()=>c.play(),800)}})})};
+window.onSpotifyIframeApiReady=a=>{api=a;if(want)make()};
+const load=()=>{if(document.getElementById('spapi'))return;const sc=document.createElement('script');sc.id='spapi';sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;document.body.appendChild(sc)};
+const open=()=>{P.classList.add('open');B.setAttribute('aria-pressed','true');want=true;if(ctl){ctl.play()}else if(api){make()}else load()};
+const close=()=>{P.classList.remove('open');B.setAttribute('aria-pressed','false');want=false;ctl&&ctl.pause()};
+B.addEventListener('click',()=>P.classList.contains('open')?close():open());
+$('pclose').addEventListener('click',close);
+$('shuf').addEventListener('click',()=>{if(ctl){ctl.loadUri(pick());setTimeout(()=>ctl.play(),800)}});
+}
 }
 </script>
 </body>
