@@ -20,11 +20,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f1e9;--bg2:#fffcf6;--line:#e3d9ca;--ink:#1a1512;--soft:#5f554b;--acc:#760000;--acc2:#760000;--warm:#ff8a4c;--nav:rgba(246,241,233,.9);--col:#efe7db;--card:#fffcf6;--pressed:#f3e4e4;--glow:rgba(118,0,0,.12);--shade:rgba(26,21,18,.6);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0 0 0 -0.077'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E")}
-[data-theme=dark]{--bg:#1e1e20;--bg2:#27272a;--line:#3a3a3f;--ink:#f1efec;--soft:#b3b0ab;--acc:#760000;--acc2:#c4161c;--nav:rgba(30,30,32,.92);--col:#232326;--card:#313135;--pressed:#4a1c1c;--glow:rgba(150,0,0,.3);--shade:rgba(0,0,0,.7);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.2 0 0 0 -0.07'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");color-scheme:dark}
+:root{--bg:#f6f1e9;--bg2:#fffcf6;--line:#e3d9ca;--ink:#1a1512;--soft:#5f554b;--acc:#760000;--acc2:#760000;--warm:#ff8a4c;--nav:rgba(246,241,233,.97);--col:#efe7db;--card:#fffcf6;--pressed:#f3e4e4;--glow:rgba(118,0,0,.12);--shade:rgba(26,21,18,.6);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0 0 0 -0.077'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E")}
+[data-theme=dark]{--bg:#1e1e20;--bg2:#27272a;--line:#3a3a3f;--ink:#f1efec;--soft:#b3b0ab;--acc:#760000;--acc2:#c4161c;--nav:rgba(30,30,32,.97);--col:#232326;--card:#313135;--pressed:#4a1c1c;--glow:rgba(150,0,0,.3);--shade:rgba(0,0,0,.7);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.2 0 0 0 -0.07'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");color-scheme:dark}
 body{transition:background-color .3s,color .3s}.theme{min-height:38px;width:38px;padding:0;justify-content:center;font-size:16px;flex:none}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
+html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto}.lenis.lenis-stopped{overflow:clip}.lenis [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}
 body{margin:0;background-color:var(--bg);color:var(--ink);font:16.5px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.02}
@@ -43,7 +44,7 @@ button:hover,.btn:hover{border-color:var(--acc2)}
 #loader div{font-size:22px}#loader b{color:var(--acc2);font-weight:600}
 #loader small{display:block;color:var(--soft);font-size:14px;margin-top:6px}
 #loader.done{opacity:0;pointer-events:none}
-nav{position:sticky;top:0;z-index:10;background:var(--nav);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:10;background:var(--nav);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:22px;min-height:62px}
 nav .logo{font-weight:700;font-size:22px;text-decoration:none;margin-right:auto;flex:none}
 @media(max-width:640px){nav .wrap{gap:12px}nav .links{gap:14px;font-size:15px}#np{right:12px;bottom:12px}#np .chip2{width:46px;height:46px;min-height:46px}}
@@ -53,7 +54,7 @@ nav .links a{text-decoration:none;color:var(--soft);flex:none;padding:10px 0}
 nav .links a:hover{color:var(--ink)}
 nav sup{color:var(--acc2);font-size:11px;margin-left:2px}
 header{padding:clamp(40px,7vw,90px) 0 60px;position:relative;overflow:hidden}
-.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--x,70%) var(--y,30%),var(--glow),transparent 60%)}
+.glow{position:absolute;left:0;top:0;width:1040px;height:1040px;margin:-520px 0 0 -520px;pointer-events:none;background:radial-gradient(circle,var(--glow),transparent 60%);transform:translate3d(var(--gx,70vw),var(--gy,30%),0);will-change:transform;transition:transform .35s cubic-bezier(.22,1,.36,1)}
 header .wrap{position:relative}
 .roles-line{font-size:clamp(22px,2.6vw,30px);font-weight:600;margin-top:18px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .roles-line button{font:inherit;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.25em;color:var(--acc2);border:0;border-bottom:2px dashed #760000;border-radius:0;padding:0 2px;min-height:44px;background:none}
@@ -197,7 +198,7 @@ footer a{text-decoration:none}
 @media(max-width:640px){#np{right:12px;bottom:12px}#np .chip2{width:46px;height:46px;min-height:46px}}
 @media(prefers-reduced-motion:reduce){#np.playing .chip2 i{animation:none}}
 
-body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--grain)}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--grain);transform:translateZ(0);will-change:transform}
 .hbk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:10px 0 26px}.hbk a{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;min-height:118px;transition:border-color .2s,transform .2s}.hbk a:hover{border-color:var(--acc2);transform:translateY(-2px)}.hbk b{color:var(--acc2);font-size:13px}.hbk span{font-weight:600;line-height:1.2}.hbk small{color:var(--soft);font-size:13.5px;line-height:1.35}
 #handbook .btns{display:flex;flex-wrap:wrap;gap:10px}
 .pitch{flex:none;text-decoration:none;font-weight:600;font-size:14px;color:#fff;background:var(--acc);border-radius:999px;padding:8px 14px}.pitch:hover{filter:brightness(1.15)}
@@ -345,9 +346,9 @@ dialog#mailbox{max-width:min(420px,92vw);width:100%;border:1px solid var(--line)
 <div class="handles" id="handles"></div>
 </div></section>
 
-<dialog id="letter" aria-label="Recommendation letter from Solaria Interactive"><div class="dhead"><b>Recommendation · Kerven Wolf Sincere, Founder &amp; CEO, Solaria Interactive</b><button id="closel" type="button">Close</button></div><img src="solaria-recommendation.jpg" alt="Letter of recommendation for Yousef Elyan from the Founder and CEO of Solaria Interactive LLC, dated October 23, 2025"><p class="quote">“Yousef is, without question, the kind of leader who uplifts those around him.”</p></dialog>
+<dialog id="letter" data-lenis-prevent aria-label="Recommendation letter from Solaria Interactive"><div class="dhead"><b>Recommendation · Kerven Wolf Sincere, Founder &amp; CEO, Solaria Interactive</b><button id="closel" type="button">Close</button></div><img src="solaria-recommendation.jpg" alt="Letter of recommendation for Yousef Elyan from the Founder and CEO of Solaria Interactive LLC, dated October 23, 2025"><p class="quote">“Yousef is, without question, the kind of leader who uplifts those around him.”</p></dialog>
 <div id="sp" aria-hidden="true"><div id="spi"></div></div><div id="np"><div class="pop" id="pop" role="status"><small id="nps">Press ♪ to play</small><b id="npt">joe’s playlist</b><span id="npa">12 tracks, shuffled</span><div><button id="pp" type="button">Play</button><button id="shuf" type="button">Shuffle</button><a href="https://open.spotify.com/playlist/0P0Rgbv2oksGYXrTlj7VeR" target="_blank" rel="noopener">Spotify ↗</a></div></div><span class="hint" id="nph" aria-hidden="true">click for some music<br>while you explore ♪<svg viewBox="0 0 70 50" width="56" height="40"><path d="M4 8 C 30 4, 52 14, 58 38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M49 31 L58 39 L62 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><button class="chip2" id="npb" type="button" aria-label="Play joe’s playlist" aria-controls="pop"><i></i><i></i><i></i></button></div>
-<dialog id="mailbox" aria-label="Contact Joe"><button class="x" id="mbx" type="button" aria-label="Close">✕</button><h3>Let’s talk</h3><p>Pick how you’d like to reach me. I reply within a day (Cairo, UTC+2).</p><div class="mopts">
+<dialog id="mailbox" data-lenis-prevent aria-label="Contact Joe"><button class="x" id="mbx" type="button" aria-label="Close">✕</button><h3>Let’s talk</h3><p>Pick how you’d like to reach me. I reply within a day (Cairo, UTC+2).</p><div class="mopts">
 <a class="btn" id="mgm" target="_blank" rel="noopener">Gmail <small>opens in your browser</small></a>
 <a class="btn" id="mol" target="_blank" rel="noopener">Outlook <small>opens in your browser</small></a>
 <a class="btn" id="mdef">Mail app <small>your default app</small></a>
@@ -396,8 +397,8 @@ reset();
 const words=['production','sprints','studio audits','workflows','org structures','backlogs','live ops','game launches'];let wi=0;
 $('rw').addEventListener('click',()=>{wi=(wi+1)%words.length;$('rw').textContent=words[wi]});
 if(!reduce)setInterval(()=>{if(document.activeElement!==$('rw')){wi=(wi+1)%words.length;$('rw').textContent=words[wi]}},2600);
-const hd=document.getElementById('top');hd.addEventListener('pointermove',e=>{const r=hd.getBoundingClientRect();hd.style.setProperty('--x',(e.clientX-r.left)+'px');hd.style.setProperty('--y',(e.clientY-r.top)+'px')});
-$('glow').style.cssText='';hd.style.setProperty('--x','70%');
+const hd=document.getElementById('top'),gl=document.getElementById('glow');let gq=null;hd.addEventListener('pointermove',e=>{const x=e.clientX,y=e.clientY;if(gq)return;gq=requestAnimationFrame(()=>{gq=null;const r=hd.getBoundingClientRect();gl.style.transform=`translate3d(${x-r.left}px,${y-r.top}px,0)`})},{passive:true});
+$('glow').style.cssText='';
 /* work index */
 const work=[
  {t:'Building a PM department from zero',k:'60–100+ contributors',tag:'Solaria Interactive · governance',d:'Founded Solaria\u2019s project management department and the company-wide workflow it runs on: intake, backlog structure, sprint rhythm, status flow and reporting. I wrote the PM Program Paper and the Development Program & Handbook, set the rules every project followed, and grew the department from me alone to a team of trained PMs.',spec:[['Scale','60–100+ contributors'],['Wrote','PM Program Paper, Development Handbook'],['Built','Department, roles, reporting lines'],['Period','Apr 2025 – Dec 2026']],u:'https://discord.gg/V7r2YbGEKf',l:'Solaria Interactive community'},
@@ -524,7 +525,7 @@ const why=['You can\u2019t fix what you haven\u2019t measured: the audit finds w
 const plan=set=>{const need=new Set([...set].map(i=>prim[i]));if(set.has(5)||need.size>=3)need.add(0);return ORDER.filter(p=>need.has(p))};
 const score=()=>{$('n5').innerHTML=`<b>${on.size}</b> / ${signs.length} signs ticked · ${pk.length} packages`;const seq=plan(on),best=seq[0];
  $('rec').innerHTML=on.size?`<small>Based on ${on.size} sign${on.size>1?'s':''}, start with</small><h3>${esc(pk[best].n)}</h3><p>${esc(pk[best].d)}</p><p class="why"><b>Why first:</b> ${esc(why[best])}</p>${seq.length>1?`<ol class="then">${seq.slice(1).map(p=>`<li><span>then</span>${esc(pk[p].n)}</li>`).join('')}</ol>`:''}${best===0&&on.size>=3?`<p class="why">If the game is already losing players or people, add <b>studio recovery</b> to the audit.</p>`:''}<div class="btns"><button id="see">See what you get</button><a class="btn main" href="#contact">Book an intro call</a></div>`:`<small>Your best starting point</small><h3>Tick a sign on the left</h3><p>Six packages, taken alone or combined. Every one ends with things your studio keeps and can run without me.</p>`;
- if(on.size){$('see').addEventListener('click',()=>{showPk(best);$('pktabs').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});showPk(best)}};
+ if(on.size){$('see').addEventListener('click',()=>{showPk(best);(window.lenis?lenis.scrollTo($('pktabs'),{offset:-innerHeight/3,duration:1}):$('pktabs').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}))});showPk(best)}};
 $('signs').innerHTML=signs.map(([t],i)=>`<button aria-pressed="false" data-s="${i}">${esc(t)}</button>`).join('');
 $('signs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.s;on.has(i)?on.delete(i):on.add(i);b.setAttribute('aria-pressed',on.has(i));score()});
 $('pktabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showPk(+b.dataset.k)});
@@ -654,6 +655,15 @@ const hide=()=>{h.classList.remove('on');try{localStorage.setItem('musicHint','1
 if(!seen){setTimeout(()=>h.classList.add('on'),1500);setTimeout(hide,10000)}
 $('npb').addEventListener('click',hide);
 }
+}
+</script>
+<script src="lenis.min.js"></script>
+<script>
+/* smooth wheel and anchor scrolling (native on touch); off for reduced motion */
+if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const l=new Lenis({lerp:.1,allowNestedScroll:true,autoRaf:true});window.lenis=l;
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const id=a.getAttribute('href');const t=id==='#top'||id==='#'?0:document.querySelector(id);if(t===null)return;e.preventDefault();l.scrollTo(t,{offset:0,duration:1.1,easing:x=>1-Math.pow(1-x,4)});history.replaceState(null,'',id)});
+ document.querySelectorAll('dialog').forEach(d=>new MutationObserver(()=>d.open?l.stop():l.start()).observe(d,{attributes:true,attributeFilter:['open']}));
 }
 </script>
 </body>

@@ -13,13 +13,14 @@
 [data-theme=dark]{--bg:#1e1e20;--bg2:#27272a;--line:#3a3a3f;--ink:#f1efec;--soft:#b3b0ab;--acc:#760000;--acc2:#c4161c;--nav:rgba(30,30,32,.92);--col:#232326;--card:#313135;--pressed:#4a1c1c;--glow:rgba(150,0,0,.3);--shade:rgba(0,0,0,.7);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.2 0 0 0 -0.07'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background-color:var(--bg);color:var(--ink);font:16.5px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;transition:background-color .3s,color .3s}
-body::before{content:"";position:fixed;inset:0;background-image:var(--grain);pointer-events:none;z-index:-1}
+body::before{content:"";position:fixed;inset:0;background-image:var(--grain);pointer-events:none;z-index:-1;transform:translateZ(0);will-change:transform}
+html.lenis,html.lenis body{height:auto}
 a{color:inherit} em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--acc2)}
 .wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
 .btn,button{font:inherit;font-weight:600;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .btn.main{background:var(--acc);color:#fff;border-color:var(--acc)} .btn:hover,button:hover{border-color:var(--acc2)}
 :focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
-nav{position:sticky;top:0;z-index:5;background:var(--nav);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)} nav .wrap{display:flex;align-items:center;gap:16px;height:64px}
+nav{position:sticky;top:0;z-index:5;background:var(--nav);border-bottom:1px solid var(--line)} nav .wrap{display:flex;align-items:center;gap:16px;height:64px}
 .logo{font-weight:700;font-size:24px;letter-spacing:-.04em;text-decoration:none;flex:1} .logo span{color:var(--acc2)}
 nav a.l{font-size:15px;color:var(--soft);text-decoration:none} nav a.l:hover{color:var(--ink)} .theme{width:40px;min-height:40px;padding:0;justify-content:center}
 h1{font-size:clamp(48px,8vw,96px);font-weight:600;letter-spacing:-.03em;line-height:1;margin:0 0 16px}
@@ -67,4 +68,5 @@ const $=id=>document.getElementById(id);
 $('cp').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('tp').textContent).then(()=>{$('cp').textContent='Copied';setTimeout(()=>$('cp').textContent='Copy',1400)})});
 const th=$('theme'),dk=()=>document.documentElement.dataset.theme==='dark';th.textContent=dk()?'☀':'☾';th.addEventListener('click',()=>{const d=!dk();document.documentElement.dataset.theme=d?'dark':'';th.textContent=d?'☀':'☾';try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}});
 }
-</script></body></html>
+</script><script src="../lenis.min.js"></script><script>if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches)window.lenis=new Lenis({lerp:.1,autoRaf:true})</script>
+</body></html>
