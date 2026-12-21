@@ -9,7 +9,8 @@ req = urllib.request.Request(URL, headers={'User-Agent': 'Mozilla/5.0 (Windows N
 page = urllib.request.urlopen(req, timeout=30).read().decode('utf-8')
 m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', page, re.S)
 if not m:
-    sys.exit('no __NEXT_DATA__ on the embed page')
+    print('::warning::no __NEXT_DATA__ on the embed page; keeping the current tracks.json')
+    sys.exit(0)
 data = json.loads(m.group(1))
 
 def walk(o, out):
@@ -40,7 +41,8 @@ if not tracks:
     print('page keys:', list(pp.keys()), 'status:', pp.get('status'), 'title:', pp.get('title'))
     print('track uris in page:', len(re.findall(r'spotify:track:[A-Za-z0-9]{22}', page)))
 if not tracks:
-    sys.exit('playlist came back empty; keeping the current tracks.json')
+    print('::warning::playlist came back empty (private, deleted or renamed?); keeping the current tracks.json')
+    sys.exit(0)
 with open('tracks.json', 'w', encoding='utf-8') as f:
     json.dump(tracks, f, ensure_ascii=False, indent=0)
 print(f'{len(tracks)} tracks')
