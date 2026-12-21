@@ -191,7 +191,7 @@ footer a{text-decoration:none}
 @keyframes eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 #np .pop{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:min(290px,calc(100vw - 36px));box-shadow:0 12px 32px rgba(0,0,0,.25);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s,transform .2s}
 @media(hover:hover){#np:hover .pop{opacity:1;transform:none;pointer-events:auto}}#np:focus-within .pop,#np.show .pop{opacity:1;transform:none;pointer-events:auto}
-#np .pop small{display:block;color:var(--acc2);font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+#np .pop small{display:block;color:var(--ink);font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
 #np .pop b{display:block;font-size:15.5px;line-height:1.3;margin-top:2px}#np .pop span{display:block;color:var(--soft);font-size:13.5px}
 #np .pop div{display:flex;gap:8px;margin-top:10px}#np .pop button,#np .pop a{min-height:34px;padding:0 12px;font-size:13px}#np .pop a{border:1px solid var(--line);border-radius:999px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
 @media(max-width:640px){#np{right:12px;bottom:12px}#np .chip2{width:46px;height:46px;min-height:46px}}
@@ -232,8 +232,8 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 dialog#mailbox{max-width:min(420px,92vw);width:100%;border:1px solid var(--line);border-radius:16px;background:var(--bg2);color:var(--ink);padding:20px}dialog#mailbox::backdrop{background:var(--shade)}
 #mailbox h3{font-size:22px;margin-bottom:4px}#mailbox p{color:var(--soft);font-size:14.5px;margin-bottom:14px}#mailbox .mopts{display:grid;gap:8px}#mailbox .mopts a,#mailbox .mopts button{justify-content:space-between;width:100%;border-radius:12px;min-height:50px}#mailbox .mopts small{color:var(--soft);font-weight:500;font-size:12.5px}#mailbox .x{position:absolute;top:12px;right:12px;min-height:36px;width:36px;padding:0;justify-content:center}
 .slogan{font-size:clamp(18px,2vw,22px);font-weight:700;letter-spacing:-.01em;margin:18px 0 0;padding-left:14px;border-left:3px solid var(--acc)}.slogan span{color:var(--acc2)}
-#np .hint{position:absolute;right:30px;bottom:58px;white-space:nowrap;font-family:Caveat,'Segoe Print','Comic Sans MS',cursive;font-size:23px;line-height:1.05;color:var(--acc2);text-align:right;transform:rotate(-4deg) translateY(6px);opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;padding-right:40px}
-#np .hint svg{position:absolute;right:-4px;bottom:-34px;color:var(--acc2)}#np .hint.on{opacity:1;transform:rotate(-4deg)}
+#np .hint{position:absolute;right:30px;bottom:58px;white-space:nowrap;font-family:Caveat,'Segoe Print','Comic Sans MS',cursive;font-size:23px;line-height:1.05;color:var(--ink);text-align:right;transform:rotate(-4deg) translateY(6px);opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;padding-right:40px}
+#np .hint svg{position:absolute;right:-4px;bottom:-34px;color:var(--ink)}#np:hover .hint,#np.show .hint,#np:focus-within .hint{opacity:0!important}#np .hint.on{opacity:1;transform:rotate(-4deg)}
 @media(max-width:640px){#np .hint{font-size:20px;right:24px;bottom:52px;background:var(--bg2);padding:6px 40px 6px 10px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.12)}}
 </style>
 </head>
