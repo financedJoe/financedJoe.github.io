@@ -247,7 +247,7 @@ dialog#mailbox{max-width:min(420px,92vw);width:100%;border:1px solid var(--line)
 
 <nav><div class="wrap">
 <a class="logo" href="#top">joe<span>.</span></a>
-<div class="links"><a href="#hire">Services</a><a href="#structure">Structure</a><a href="#work">Work<sup>12</sup></a><a href="handbook/">Handbook</a><a href="#path">Experience</a><a href="#contact">Contact</a></div><button class="theme" id="theme" type="button" aria-label="Switch to dark mode">☾</button>
+<div class="links"><a href="#hire">Services</a><a href="#structure">Structure</a><a href="#work">Work<sup>12</sup></a><a href="method/">Method</a><a href="#path">Experience</a><a href="#contact">Contact</a></div><button class="theme" id="theme" type="button" aria-label="Switch to dark mode">☾</button>
 </div></nav>
 
 <header id="top"><div class="glow" id="glow" aria-hidden="true"></div><div class="wrap">
@@ -332,10 +332,10 @@ dialog#mailbox{max-width:min(420px,92vw);width:100%;border:1px solid var(--line)
 
 
 <section id="handbook"><div class="wrap">
-<div class="head"><h2>the <em>handbook</em>.</h2><span class="num"><b>10</b> / 10 chapters</span></div>
-<p class="intro">The operating system I run and audit studios with, open to read. Ten chapters, written to work at any studio size. Clients keep a copy; anyone can browse it.</p>
+<div class="head"><h2>the <em>playbook</em>.</h2><span class="num"><b>10</b> / 10 chapters</span></div>
+<p class="intro">I run and audit studios with one production playbook, written to work at any studio size. These are its chapters. The full playbook, fitted to your studio, comes with every engagement.</p>
 <div class="hbk" id="hbk"></div>
-<div class="btns"><a class="btn main" href="handbook/">Open the handbook</a><a class="btn" href="handbook/#studio-audit-checklist">The 40-check studio audit</a></div>
+<div class="btns"><a class="btn main" href="method/">Read my method</a><a class="btn" href="mailto:yousefelyan411@gmail.com?subject=Intro%20call">Book a free intro call</a></div>
 </div></section>
 
 <section id="contact"><div class="wrap">
@@ -486,7 +486,7 @@ const dlg=$('letter');document.addEventListener('click',e=>{if(e.target.closest(
 
 
 /* handbook teaser */
-$('hbk').innerHTML=[['production-operating-system','Start here','Ten core rules and how to pick your setup'],['backlog-structure','Backlog structure','Levels, naming, fields, statuses'],['sprints-and-ceremonies','Sprints','Both cadences, day by day'],['life-cycle-design-and-launch','Life cycle and launch','Gates, design docs, KPIs, live ops'],['roles-teams-and-communication','Roles and teams','Role map, squads, hiring, pay'],['playbook-when-things-go-wrong','Playbook','When things go wrong'],['templates','Templates','Copy-paste formats for every task'],['consulting-approach','Consulting approach','Discovery, the two lanes, what you get'],['studio-audit-checklist','Studio audit','The 40 checks I score studios on'],['method-review','Method review','How the method compares with common practice']].map(([id,t,d],i)=>`<a href="handbook/#${id}"><b>${String(i+1).padStart(2,'0')}</b><span>${esc(t)}</span><small>${esc(d)}</small></a>`).join('');
+$('hbk').innerHTML=[['production-operating-system','Start here','Ten core rules and how to pick your setup'],['backlog-structure','Backlog structure','Levels, naming, fields, statuses'],['sprints-and-ceremonies','Sprints','Both cadences, day by day'],['life-cycle-design-and-launch','Life cycle and launch','Gates, design docs, KPIs, live ops'],['roles-teams-and-communication','Roles and teams','Role map, squads, hiring, pay'],['playbook-when-things-go-wrong','Playbook','When things go wrong'],['templates','Templates','Copy-paste formats for every task'],['consulting-approach','Consulting approach','Discovery, the two lanes, what you get'],['studio-audit-checklist','Studio audit','The 40 checks I score studios on'],['method-review','Method review','How the method compares with common practice']].map(([id,t,d],i)=>`<a href="method/"><b>${String(i+1).padStart(2,'0')}</b><span>${esc(t)}</span><small>${esc(d)}</small></a>`).join('');
 /* method */
 const method=[
  ['Discovery first','Before I take anything on I ask for the scope, responsibilities, current project status, what the department needs and how many people are in it.'],

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>joe. · My method</title>
+<meta name="description" content="How Yousef Elyan (Joe) runs game production: ten core principles, the chapters of his production playbook and a sample task template.">
+<meta name="theme-color" content="#f6f1e9">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="../favicon-180.png">
+<meta property="og:title" content="joe. · My method"><meta property="og:image" content="https://y-elyan.github.io/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e9;--bg2:#fffcf6;--line:#e3d9ca;--ink:#1a1512;--soft:#5f554b;--acc:#760000;--acc2:#760000;--warm:#ff8a4c;--nav:rgba(246,241,233,.9);--col:#efe7db;--card:#fffcf6;--pressed:#f3e4e4;--glow:rgba(118,0,0,.12);--shade:rgba(26,21,18,.6);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0 0 0 -0.077'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E")}
+[data-theme=dark]{--bg:#1e1e20;--bg2:#27272a;--line:#3a3a3f;--ink:#f1efec;--soft:#b3b0ab;--acc:#760000;--acc2:#c4161c;--nav:rgba(30,30,32,.92);--col:#232326;--card:#313135;--pressed:#4a1c1c;--glow:rgba(150,0,0,.3);--shade:rgba(0,0,0,.7);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.2 0 0 0 -0.07'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:16.5px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;transition:background-color .3s,color .3s}
+body::before{content:"";position:fixed;inset:0;background-image:var(--grain);pointer-events:none;z-index:-1}
+a{color:inherit} em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--acc2)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+.btn,button{font:inherit;font-weight:600;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.main{background:var(--acc);color:#fff;border-color:var(--acc)} .btn:hover,button:hover{border-color:var(--acc2)}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+nav{position:sticky;top:0;z-index:5;background:var(--nav);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)} nav .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{font-weight:700;font-size:24px;letter-spacing:-.04em;text-decoration:none;flex:1} .logo span{color:var(--acc2)}
+nav a.l{font-size:15px;color:var(--soft);text-decoration:none} nav a.l:hover{color:var(--ink)} .theme{width:40px;min-height:40px;padding:0;justify-content:center}
+h1{font-size:clamp(48px,8vw,96px);font-weight:600;letter-spacing:-.03em;line-height:1;margin:0 0 16px}
+h2{font-size:clamp(30px,4vw,44px);font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0 0 8px}
+header{padding:64px 0 36px} header p{color:var(--soft);font-size:19px;max-width:700px;margin:0 0 22px}
+section{padding:48px 0;border-top:1px solid var(--line)} .lead{color:var(--soft);max-width:680px;margin:0 0 22px}
+ol.pr{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ol.pr li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 16px 58px;position:relative;color:var(--soft);font-size:15.5px}
+ol.pr li::before{content:counter(p,decimal-leading-zero);position:absolute;left:18px;top:16px;color:var(--acc2);font-weight:700;font-size:14px}
+ol.pr b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+.ch{display:grid;grid-template-columns:repeat(5,1fr);gap:12px} .ch div{border:1px dashed var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px} .ch b{color:var(--acc2);font-size:13px} .ch span{font-weight:600;line-height:1.2} .ch small{color:var(--soft);font-size:13.5px;line-height:1.35}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);margin-bottom:8px}
+.pre{position:relative} pre{background:var(--col);border:1px solid var(--line);border-radius:16px;padding:20px 22px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;margin:0} .cp{position:absolute;top:10px;right:10px;min-height:34px;font-size:13px;background:var(--card)}
+.cta{background:var(--acc);color:#fff;border-radius:24px;padding:clamp(26px,4vw,44px);display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;margin:20px 0 60px} .cta h2{color:#fff} .cta h2 em{color:#fff} .cta p{margin:0;opacity:.85;max-width:560px} .cta .btn{background:#fff;color:#760000;border-color:#fff} .cta .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--soft);font-size:14px} footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){.ch{grid-template-columns:1fr 1fr}ol.pr{grid-template-columns:1fr}} @media(max-width:560px){nav a.l{display:none}}
+</style></head><body>
+<nav><div class="wrap"><a class="logo" href="../">joe<span>.</span></a><a class="l" href="../#hire">Services</a><a class="l" href="../#work">Work</a><a class="l" href="../#contact">Contact</a><button class="theme" id="theme" type="button" aria-label="Switch theme">☾</button></div></nav>
+<header><div class="wrap"><span class="tag">My method</span><h1>how i <em>run production</em>.</h1><p>I run and audit studios with one production playbook, written to work at any size, from a five-person team to a full studio with leads in every discipline. Here are its rules and what it covers. The full playbook comes with an engagement.</p><div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Intro%20call">Book a free intro call</a><a class="btn" href="../studio-self-check.pdf" target="_blank" rel="noopener">Studio self-check (PDF)</a></div></div></header>
+<section><div class="wrap"><h2>Ten <em>core principles</em>.</h2><p class="lead">These hold in every setup, whatever the team size or tool.</p><ol class="pr"><li><b>The backlog is the source of truth.</b> Every requirement, task, dependency, report and decision lives in the backlog tool (Jira or Trello). If it is not in the backlog, it is not planned.</li><li><b>Design before code.</b> No system is built without a design section and a system diagram. Missing design stops the task until it is written.</li><li><b>Plan by dependency.</b> Every system is broken into everything needed to finish it: code, models, animation, SFX, VFX, UI. Dependencies are raised before the sprint that needs them.</li><li><b>Zero blocked time.</b> Nobody waits on an asset. Build against a greybox placeholder, raise the request, swap in the final asset when it lands.</li><li><b>No brief without material.</b> Every task and commission carries references: wireframes, sketches, videos, design notes. A verbal brief never stands alone.</li><li><b>No task without acceptance criteria.</b> Criteria are checkable from outside the code and agreed between the people involved. One unmet criterion means the task is not done.</li><li><b>Cross-discipline squads own whole systems.</b> The scripter and the artists on a system sit in the same squad, so dependencies stay inside one team.</li><li><b>Write it down.</b> Meetings are recorded with minutes; work sessions end in a written report; handoffs follow a template.</li><li><b>Escalate early, not punitively.</b> Silence for 48 hours on an active task triggers a check-in. Escalation is an early warning, not a penalty.</li><li><b>Scope changes stop the line.</b> New requirements are documented, costed in dependencies and approved before anyone builds them.</li></ol></div></section>
+<section><div class="wrap"><h2>What the <em>playbook</em> covers.</h2><p class="lead">Ten chapters. Each studio gets the playbook fitted to its own setup, and keeps it after I hand over.</p><div class="ch"><div><b>01</b><span>Start here</span><small>The core rules, and how to pick a small-team or full-studio setup</small></div><div><b>02</b><span>Backlog structure</span><small>Levels, naming, required fields and statuses</small></div><div><b>03</b><span>Sprints</span><small>Both sprint cadences day by day, release rhythm, ceremonies</small></div><div><b>04</b><span>Life cycle and launch</span><small>Stages and gates, design documents, greybox, asset pipeline, launch KPIs, live ops</small></div><div><b>05</b><span>Roles and teams</span><small>Role map, squads, communication, hiring, paying contributors</small></div><div><b>06</b><span>Playbook</span><small>Fixed procedures for scope creep, asset blockers, silent developers, failed reviews</small></div><div><b>07</b><span>Templates</span><small>Copy-paste formats for every task, request, report and meeting</small></div><div><b>08</b><span>Consulting approach</span><small>Discovery, the two lanes, what a studio gets, prioritising</small></div><div><b>09</b><span>Studio audit</span><small>The 40 checks I score a studio on, with the report format</small></div><div><b>10</b><span>Method review</span><small>How the planning chain compares with common practice</small></div></div></div></section>
+<section><div class="wrap"><span class="tag">Sample from chapter 07</span><h2>The task <em>template</em>.</h2><p class="lead">Every task in the backlog carries this block before it enters a sprint. Copy it into your own tool.</p><div class="pre"><button class="cp" id="cp" type="button">Copy</button><pre id="tp">What needs to be done?
+
+What does it need to get done?
+
+Who do I talk to for assistance? (guidance)
+
+Who can help me get it done? (hands-on)
+
+Acceptance criteria
+- [ ] (checkable by looking at the result, not the code)
+
+References: wireframes / sketches / videos / design section links
+
+Dependencies: UI: ... | Modeling: ... | Animation: ... | SFX: ... | VFX: ...
+
+Assignee: ...
+Deadline: DD/MM/YYYY</pre></div></div></section>
+<div class="wrap"><div class="cta"><div><h2>The full <em>playbook</em> comes with an engagement.</h2><p>Every package ends with the playbook, templates and audit fitted to your studio, plus training for your leads.</p></div><div class="btns"><a class="btn" href="mailto:yousefelyan411@gmail.com?subject=Intro%20call">Book a free intro call</a><a class="btn o" href="../#hire">See the services</a></div></div></div>
+<footer><div class="wrap"><span>joe. · © 2026 Yousef Elyan</span><a href="../">Back to the site ↑</a></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+$('cp').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('tp').textContent).then(()=>{$('cp').textContent='Copied';setTimeout(()=>$('cp').textContent='Copy',1400)})});
+const th=$('theme'),dk=()=>document.documentElement.dataset.theme==='dark';th.textContent=dk()?'☀':'☾';th.addEventListener('click',()=>{const d=!dk();document.documentElement.dataset.theme=d?'dark':'';th.textContent=d?'☀':'☾';try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}});
+}
+</script></body></html>
