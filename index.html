@@ -4,259 +4,264 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yousef Elyan, game production and PM</title>
-<meta name="claude:search" content="A one-page personal portfolio website for a game production director and project management consultant. Visitors read a short bio, current and past roles, the services offered to game studios, selected work samples and contact links. Bright sky-blue header band with an illustrated sprint board and a stacking tower, white sections below. Also called a resume site, CV page or personal homepage.">
-<meta name="description" content="Yousef Elyan (Joe): game production and project management for game studios. Agile delivery, studio governance and live operations.">
+<meta name="claude:search" content="A dark, minimal one-page personal portfolio for a game production director and project management consultant. Visitors read a playful lowercase intro, click through an interactive sprint board, browse case studies one at a time with a spec panel, scan a dated experience timeline, see a three-step way to work together and copy contact links. Warm near-black background, off-white text, lime accent. Also called a resume site, CV page or personal homepage.">
+<meta name="description" content="Yousef Elyan (Joe): game production and project management for game studios. Agile delivery, studio audits and live operations.">
+<meta name="theme-color" content="#13110e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1f8);--soft:light-dark(#4a5d75,#a9bdd0);
---sky:#4fb3e8;--skyd:light-dark(#4fb3e8,#123552);--band:light-dark(#eef7fd,#102236);--line:light-dark(#d7e6f1,#22405e);
---acc:#ff7a1a;--card:light-dark(#ffffff,#0f2033)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#13110e;--bg2:#1c1915;--line:#2f2a23;--ink:#efe8dc;--soft:#a39a8c;--acc:#d4ff5a;--warm:#ff8a4c}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0}
-h1{font-size:clamp(38px,6vw,56px);font-weight:700}
-h2{font-size:clamp(30px,4vw,42px);font-weight:600;margin-bottom:12px}
-h3{font-size:21px;font-weight:600}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.02}
+h1{font-size:clamp(48px,9vw,112px)}
+h2{font-size:clamp(40px,6vw,72px);margin-bottom:10px}
+h3{font-size:24px}
+em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--acc)}
 p{margin:0 0 14px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-.guess{text-decoration:underline dotted var(--acc) 2px;text-underline-offset:3px}
-#note{background:var(--acc);color:#1a0d00;font-size:14px;padding:8px 0;text-align:center}
-nav{position:sticky;top:0;z-index:5;background:var(--skyd);color:light-dark(#0b1726,#e8f1f8)}
-nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
-nav b{font-family:Outfit;font-size:20px;margin-right:auto}
-nav .links{display:flex;gap:18px;overflow-x:auto}
-nav .links a{text-decoration:none;font-weight:500;padding:10px 0;flex:none}
-nav .links a:hover{text-decoration:underline}
-header{background:var(--skyd);color:light-dark(#0b1726,#e8f1f8);padding:28px 0 0}
-header .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
-.hero-text{padding-bottom:48px}
-.kicker{font-weight:600;font-size:17px;margin-bottom:14px}
-.lede{font-size:clamp(17px,2vw,20px);max-width:36em;margin:18px 0 26px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+.guess{text-decoration:underline dotted var(--warm) 2px;text-underline-offset:3px}
+button,.btn{font:inherit;font-weight:600;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.main{background:var(--acc);color:#13110e;border-color:var(--acc)}
+button:hover,.btn:hover{border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:20;background:var(--acc);color:#13110e;padding:8px 12px}
+#note{background:var(--warm);color:#1a0d00;font-size:14px;padding:8px 0;text-align:center}
+#loader{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;place-items:center;transition:opacity .5s}
+#loader div{font-size:22px}#loader b{color:var(--acc);font-weight:600}
+#loader small{display:block;color:var(--soft);font-size:14px;margin-top:6px}
+#loader.done{opacity:0;pointer-events:none}
+nav{position:sticky;top:0;z-index:10;background:rgba(19,17,14,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;min-height:62px}
+nav .logo{font-weight:700;font-size:22px;text-decoration:none;margin-right:auto}
+nav .logo span{color:var(--acc)}
+nav .links{display:flex;gap:20px;overflow-x:auto}
+nav .links a{text-decoration:none;color:var(--soft);flex:none;padding:10px 0}
+nav .links a:hover{color:var(--ink)}
+nav sup{color:var(--acc);font-size:11px;margin-left:2px}
+header{padding:clamp(40px,7vw,90px) 0 60px}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.label{color:var(--soft);font-size:14.5px;margin-bottom:18px;display:flex;gap:14px;flex-wrap:wrap}
+.label b{color:var(--ink);font-weight:500}
+.sub{font-size:clamp(19px,2.2vw,24px);color:var(--soft);margin:22px 0 30px;max-width:30em}
+.sub strong{color:var(--ink);font-weight:500}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;background:#10223a;color:#fff}
-.btn.alt{background:transparent;border:2px solid currentColor;color:inherit}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.hero-art svg{display:block;width:100%;height:auto}
-.figs{background:#10223a;color:#fff}
-.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:26px}
-.figs strong{display:block;font-family:Outfit;font-size:clamp(30px,4vw,44px);color:var(--sky);line-height:1}
-.figs span{font-size:14.5px;color:#c9dbea}
-section{padding:72px 0;border-top:1px solid var(--line)}
-section.tint{background:var(--band)}
-.intro{color:var(--soft);max-width:46em;margin-bottom:34px;font-size:17px}
-.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px}
-.about ul{margin:0;padding:0;list-style:none}
-.about li{padding:12px 0;border-bottom:1px solid var(--line)}
-.about li b{display:block;font-family:Outfit;font-size:18px}
-.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
-.role{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-.role .org{color:var(--acc);font-weight:600;font-size:15px;margin-bottom:6px}
-.role p{color:var(--soft);font-size:15.5px;margin:10px 0 0}
-.role .when{font-size:13.5px;color:var(--soft);margin-top:12px}
-.past{margin-top:40px}
-.past h3{margin-bottom:12px}
-.tl{display:grid;gap:10px}
-.tl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.board{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px}
+.board .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.board .bar b{font-size:15px}
+.board .bar span{color:var(--soft);font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.col{background:#16130f;border-radius:12px;padding:10px;min-height:260px}
+.col h4{margin:0 0 8px;font-size:13px;font-weight:500;color:var(--soft)}
+.card{background:#25211b;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:8px;font-size:13.5px;line-height:1.35}
+.card i{display:block;font-style:normal;color:var(--soft);font-size:12.5px;margin-top:3px}
+.col.done .card{background:#202a12;border-color:#3d5220}
+.col.done .card i{color:var(--acc)}
+.meter{height:6px;border-radius:9px;background:var(--line);margin-top:14px;overflow:hidden}
+.meter div{height:100%;width:0;background:var(--acc);transition:width .4s}
+.board .ctrl{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.board .ctrl button{min-height:44px;font-size:14.5px;padding:0 16px}
+.strip{border-block:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:28px}
+.strip strong{display:block;font-size:clamp(32px,4.5vw,48px);font-weight:600;color:var(--acc);line-height:1}
+.strip span{color:var(--soft);font-size:14.5px}
+section{padding:clamp(64px,9vw,110px) 0;border-bottom:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.head .num{color:var(--soft);font-size:14.5px}
+.intro{color:var(--soft);max-width:40em;font-size:18px}
+.idx{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px}
+.list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.list button{border:0;border-bottom:1px solid var(--line);border-radius:0;justify-content:space-between;padding:16px 4px;min-height:60px;text-align:left;color:var(--soft);font-weight:500}
+.list button[aria-selected=true]{color:var(--ink)}
+.list button[aria-selected=true] span:last-child{color:var(--acc)}
+.list button span:last-child{font-size:13px}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+.panel .tag{color:var(--acc);font-size:14px;margin-bottom:10px}
+.panel h3{font-size:clamp(26px,3vw,36px);margin-bottom:14px}
+.panel p{color:var(--soft)}
+.panel ul{margin:0;padding:0;list-style:none}
+.panel li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.panel li span:first-child{color:var(--soft)}
+.panel li span:last-child{text-align:right}
+.pn{display:flex;gap:10px;margin-top:18px;align-items:center;flex-wrap:wrap}
+.pn span{color:var(--soft);font-size:14px;margin-left:auto}
+.now{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:48px}
+.now div{border:1px solid var(--line);border-radius:14px;padding:20px}
+.now b{display:block;font-size:18px;margin-bottom:4px}
+.now .org{color:var(--acc);font-size:14px}
+.now p{color:var(--soft);font-size:15px;margin:10px 0 0}
+.now small{display:block;color:var(--soft);margin-top:10px;font-size:13.5px}
+.tl div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}
 .tl i{font-style:normal;color:var(--soft);font-size:14.5px}
-.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 36px}
-.svc div{padding:20px 0;border-top:3px solid var(--sky)}
-.svc div:first-child{border-top-color:var(--acc)}
-.svc p{color:var(--soft);font-size:15.5px;margin:8px 0 0}
-.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
-.steps span{flex:1 1 140px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-weight:600;font-size:15px}
-.steps span em{display:block;font-style:normal;font-weight:400;color:var(--soft);font-size:13.5px}
-.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.case{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.case .top{height:10px;background:var(--sky)}
-.case:nth-child(2) .top{background:var(--acc)}
-.case:nth-child(3) .top{background:#10223a}
-.case .in{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.case .tag{font-size:13.5px;color:var(--soft);font-weight:500}
-.case p{color:var(--soft);font-size:15.5px;margin:0}
-.case .out{margin-top:auto;padding-top:10px;font-size:15px}
-.case .out b{color:var(--ink)}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
-.tools span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14.5px}
-#contact{background:#10223a;color:#fff;border:0}
-#contact .intro{color:#c9dbea}
-.contacts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.contacts a{display:block;text-decoration:none;border:1px solid #2c4766;border-radius:14px;padding:20px;min-height:44px}
-.contacts a:hover{border-color:var(--sky)}
-.contacts b{display:block;font-family:Outfit;font-size:19px;margin-bottom:4px}
-.contacts span{color:#c9dbea;font-size:14.5px;overflow-wrap:anywhere}
-footer{background:#0b1726;color:#a9bdd0;font-size:14px;padding:22px 0}
+.tl p{color:var(--soft);font-size:15.5px;margin:4px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:40px}
+.steps div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px}
+.steps b{display:block;font-size:22px;margin-bottom:8px}
+.steps b span{color:var(--acc)}
+.steps p{color:var(--soft);font-size:15.5px;margin:0}
+.svc{display:flex;flex-wrap:wrap;gap:8px}
+.svc span{border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:14.5px}
+.handles{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:30px}
+.handles div{border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.handles b{font-size:14px;color:var(--soft);font-weight:500}
+.handles a{font-size:19px;text-decoration:none;overflow-wrap:anywhere}
+.handles a:hover{color:var(--acc)}
+.handles .row{display:flex;gap:8px;flex-wrap:wrap}
+.handles button{min-height:44px;font-size:14px;padding:0 14px}
+footer{padding:28px 0;color:var(--soft);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:860px){header .wrap,.about{grid-template-columns:minmax(0,1fr)}.hero-text{padding-bottom:8px}.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.tl div{grid-template-columns:minmax(0,1fr);gap:2px}nav .links{width:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sway{animation:none!important}}
-.sway{transform-origin:330px 330px;animation:sway 6s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+footer a{text-decoration:none}
+@media(max-width:900px){header .wrap,.idx,.panel{grid-template-columns:minmax(0,1fr)}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.tl div{grid-template-columns:minmax(0,1fr);gap:2px}nav .logo{display:none}.col{min-height:220px;padding:7px}.card{font-size:12.5px;padding:6px 7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#work">Skip to content</a>
+<div id="loader" aria-hidden="true"><div>portfolio loading. <b id="pct">0%</b><small>Planning sprint…</small></div></div>
 
 <div id="note"><div class="wrap">Preview only. Dotted orange underlines mark wording I guessed; this bar and the underlines come off before the site goes live.</div></div>
 
 <nav><div class="wrap">
-<b>Yousef Elyan</b>
-<div class="links"><a href="#about">About</a><a href="#roles">Roles</a><a href="#services">For studios</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+<a class="logo" href="#top">joe<span>.</span></a>
+<div class="links"><a href="#work">Work<sup>04</sup></a><a href="#path">Experience</a><a href="#hire">Work with me</a><a href="#contact">Contact</a></div>
 </div></nav>
 
-<header><div class="wrap">
-<div class="hero-text">
-<div class="kicker">Yousef Elyan, also known as Joe · Cairo, Egypt · remote worldwide</div>
-<h1>I help game studios ship on time without burning out their teams.</h1>
-<p class="lede">Technical project manager and production leader. I run Agile delivery, studio governance and live operations for Roblox and indie game teams, and I now consult for studios that want the same structure.</p>
-<div class="btns"><a class="btn" href="#contact">Work with me</a><a class="btn alt" href="#work">See my work</a></div>
+<header id="top"><div class="wrap">
+<div>
+<div class="label"><b>Portfolio / 2026</b><span>Cairo, Egypt · remote worldwide</span></div>
+<h1>hello, i'm <em>joe</em>.</h1>
+<p class="sub">Yousef Elyan. <strong>I help game studios ship on time without burning out their teams</strong>: production direction, Agile delivery, studio audits and live ops.</p>
+<div class="btns"><a class="btn main" href="#work">See the work</a><a class="btn" href="#contact">Say hi</a></div>
 </div>
-<div class="hero-art" aria-hidden="true">
-<svg viewBox="0 0 560 400" role="img">
-<!-- board -->
-<rect x="20" y="40" width="330" height="330" rx="16" fill="#ffffff" opacity=".95"/>
-<text x="40" y="74" font-family="Outfit,sans-serif" font-size="17" font-weight="600" fill="#10223a">Sprint 3 board</text>
-<g font-family="Inter,sans-serif" font-size="11.5" fill="#4a5d75">
-<text x="40" y="102">To do</text><text x="146" y="102">In dev</text><text x="252" y="102">Done</text></g>
-<g>
-<rect x="38" y="112" width="92" height="44" rx="7" fill="#e6f3fc"/><rect x="46" y="122" width="60" height="7" rx="3" fill="#4fb3e8"/><rect x="46" y="136" width="42" height="7" rx="3" fill="#c3dcee"/>
-<rect x="38" y="164" width="92" height="44" rx="7" fill="#e6f3fc"/><rect x="46" y="174" width="70" height="7" rx="3" fill="#4fb3e8"/><rect x="46" y="188" width="36" height="7" rx="3" fill="#c3dcee"/>
-<rect x="38" y="216" width="92" height="44" rx="7" fill="#e6f3fc"/><rect x="46" y="226" width="54" height="7" rx="3" fill="#4fb3e8"/><rect x="46" y="240" width="48" height="7" rx="3" fill="#c3dcee"/>
-<rect x="144" y="112" width="92" height="44" rx="7" fill="#fff0e5"/><rect x="152" y="122" width="66" height="7" rx="3" fill="#ff7a1a"/><rect x="152" y="136" width="40" height="7" rx="3" fill="#ffd2b3"/>
-<rect x="144" y="164" width="92" height="44" rx="7" fill="#fff0e5"/><rect x="152" y="174" width="56" height="7" rx="3" fill="#ff7a1a"/><rect x="152" y="188" width="46" height="7" rx="3" fill="#ffd2b3"/>
-<rect x="250" y="112" width="84" height="44" rx="7" fill="#e7eef5"/><rect x="258" y="122" width="58" height="7" rx="3" fill="#10223a"/><rect x="258" y="136" width="40" height="7" rx="3" fill="#b8c7d6"/>
-<rect x="250" y="164" width="84" height="44" rx="7" fill="#e7eef5"/><rect x="258" y="174" width="50" height="7" rx="3" fill="#10223a"/><rect x="258" y="188" width="44" height="7" rx="3" fill="#b8c7d6"/>
-<rect x="250" y="216" width="84" height="44" rx="7" fill="#e7eef5"/><rect x="258" y="226" width="62" height="7" rx="3" fill="#10223a"/><rect x="258" y="240" width="34" height="7" rx="3" fill="#b8c7d6"/>
-<rect x="250" y="268" width="84" height="44" rx="7" fill="#e7eef5"/><rect x="258" y="278" width="46" height="7" rx="3" fill="#10223a"/><rect x="258" y="292" width="40" height="7" rx="3" fill="#b8c7d6"/>
-</g>
-<!-- burndown -->
-<polyline points="40,345 90,335 140,322 190,318 240,300 290,292 330,280" fill="none" stroke="#ff7a1a" stroke-width="3" stroke-linecap="round"/>
-<line x1="40" y1="345" x2="330" y2="280" stroke="#c3dcee" stroke-width="2" stroke-dasharray="5 5"/>
-<!-- tower -->
-<rect x="360" y="368" width="180" height="14" rx="4" fill="#10223a"/>
-<g class="sway">
-<rect x="390" y="326" width="120" height="42" rx="6" fill="#ff7a1a"/>
-<rect x="402" y="284" width="96" height="42" rx="6" fill="#10223a"/>
-<rect x="384" y="242" width="112" height="42" rx="6" fill="#ffffff"/>
-<rect x="408" y="200" width="88" height="42" rx="6" fill="#ff7a1a"/>
-<rect x="396" y="158" width="100" height="42" rx="6" fill="#10223a"/>
-<rect x="414" y="116" width="72" height="42" rx="6" fill="#ffffff"/>
-<rect x="424" y="80" width="54" height="36" rx="6" fill="#ff7a1a"/>
-<circle cx="451" cy="58" r="14" fill="#ffffff"/><rect x="439" y="58" width="24" height="22" rx="8" fill="#ffffff"/>
-</g>
-<text x="372" y="398" font-family="Inter,sans-serif" font-size="11.5" fill="#10223a">Ship it, then keep it standing</text>
-</svg>
+<div class="board" aria-label="Interactive sample sprint board">
+<div class="bar"><b>sprint 3 · sample board</b><span id="day">Day 1 of 5</span></div>
+<div class="cols">
+<div class="col" id="c0"><h4>To do</h4></div>
+<div class="col" id="c1"><h4>In dev</h4></div>
+<div class="col done" id="c2"><h4>Done</h4></div>
+</div>
+<div class="meter"><div id="m"></div></div>
+<div class="ctrl"><button id="step">Next day</button><button id="auto" aria-pressed="false">Autoplay</button><button id="reset">Reset</button></div>
 </div>
 </div></header>
 
-<div class="figs"><div class="wrap">
-<div><strong>60–100+</strong><span>contributors coordinated across concurrent projects</span></div>
-<div><strong>50</strong><span>interns run as one squad-based delivery team at IBM</span></div>
+<div class="strip"><div class="wrap">
+<div><strong>60–100+</strong><span>contributors coordinated across concurrent titles</span></div>
+<div><strong>50</strong><span>interns run as one squad-based team at IBM</span></div>
 <div><strong>1</strong><span>project management department built from zero</span></div>
 <div><strong>2</strong><span>foundational handbooks approved by a CEO and COO</span></div>
 </div></div>
 
-<section id="about"><div class="wrap about">
-<div>
-<h2>About</h2>
-<p>I'm a technical project manager and production leader specializing in Agile and Scrum delivery, studio governance and cross-functional game operations.</p>
-<p>At Solaria Interactive I went from Project Manager to Head of Development and Head Project Manager in under two years. I founded the studio's project management department, wrote the two handbooks it runs on, trained junior PMs, launched an internship program, and built a Discord bot wired to Jira that routes every commission to the right artist or developer automatically. Across those projects I coordinated 60 to 100+ contributors.</p>
-<p>In IBM's 2026 summer internship I was the project manager for a 50-intern product team. I designed the cross-squad workflow, owned sprint scheduling and reporting lines, ran sprint planning with the business analyst leads, and prototyped an AI-assisted Scrum workflow.</p>
-<p>Today I direct game production and design at Clover Systems, audit studios on Gradeon's Administrative Oversight Council, and lead an Odoo ERP rollout as Associate PM at Smart Construction. I'm taking on project management consulting for game studios that need a production backbone without hiring a full PMO. I studied Business Information Systems at Helwan University.</p>
-</div>
-<ul>
-<li><b>Agile delivery</b>Scrum, sprint planning, backlog design, Jira and Trello</li>
-<li><b>Studio governance</b>Handbooks, SOPs, decision registers, audits</li>
-<li><b>Game production</b>Greenlight research, design docs, architecture-first planning</li>
-<li><b>Live operations</b>Launch plans, KPIs, update cadence, player support</li>
-<li><b>Automation</b>Jira-to-Discord commissions, AI agents working the backlog</li>
-</ul>
-</div></section>
-
-<section id="roles" class="tint"><div class="wrap">
-<h2>Current roles</h2>
-<p class="intro">Different teams, one way of working: clear backlogs, design before code, and acceptance criteria everyone agrees on.</p>
-<div class="roles" id="rolelist"></div>
-<div class="past">
-<h3>Before</h3>
-<div class="tl" id="pastlist"></div>
+<section id="work"><div class="wrap">
+<div class="head"><h2>the <em>work</em>.</h2><span class="num">01 / selected projects</span></div>
+<div class="idx">
+<div class="list" role="tablist" id="list"></div>
+<div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
 </div>
 </div></section>
 
-<section id="services"><div class="wrap">
-<h2>What I do for studios</h2>
-<!-- service list is a proposal for Joe to edit -->
-<p class="intro">Most studios I meet have talent and ideas but no shared rhythm. I set up the structure, run it with your team until it sticks, then hand it over.</p>
-<div class="svc" id="svclist"></div>
+<section id="path"><div class="wrap">
+<div class="head"><h2>the <em>path</em>.</h2><span class="num">02 / experience</span></div>
+<div class="now" id="now"></div>
+<div class="tl" id="tl"></div>
+</div></section>
+
+<section id="hire"><div class="wrap">
+<div class="head"><h2>work <em>with me</em>.</h2><span class="num">03 / consulting</span></div>
+<p class="intro">Most studios I meet have the talent and the ideas but no shared rhythm. I set up the structure, run it with your team until it sticks, then hand it over.</p>
 <div class="steps" id="steps"></div>
-</div></section>
-
-<section id="work" class="tint"><div class="wrap">
-<h2>Selected work</h2>
-<p class="intro">Samples from current projects. <span class="guess">Full documents are available on request.</span></p>
-<div class="work" id="worklist"></div>
-<div class="tools" id="tools"></div>
+<div class="svc" id="svc"></div>
 </div></section>
 
 <section id="contact"><div class="wrap">
-<h2>Let's talk</h2>
-<p class="intro">Running a game studio and want a production audit, a sprint process that sticks, or a live ops plan? Reach out on LinkedIn.</p>
-<div class="contacts" id="contactlist"></div>
+<div class="head"><h2>say <em>hi</em>.</h2><span class="num">04 / contact</span></div>
+<p class="intro">Running a studio and want an audit, a sprint process that sticks or a live ops plan? LinkedIn is the fastest way to reach me.</p>
+<div class="handles" id="handles"></div>
 </div></section>
 
-<footer><div class="wrap"><span>© 2026 Yousef Elyan</span><span>Built as a single static page</span></div></footer>
+<footer><div class="wrap"><span>joe. · © 2026 Yousef Elyan</span><a href="#top">Back to top ↑</a></div></footer>
 
 <script>
 {
+const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const roles=[
- {org:'Clover Systems',t:'Director of Game Production & Design',d:'Leads the department end to end: planning, analysis and game design from concept to shippable milestones, with requirements, GDDs and sprint cadences across design, engineering, art and QA.',w:'Dec 2026 to now · remote'},
- {org:'Gradeon',t:'Administrative Oversight Council',d:'Audits client studios and Roblox groups for workflow bottlenecks, unclear ownership and delivery risk, then sets out fixes across project management, pipelines and day-to-day operations.',w:'Dec 2026 to now · remote'},
- {org:'Smart Construction',t:'Associate Project Manager',d:'Leads the Odoo ERP implementation and the move of company operations to digital processes.',w:'Sep 2026 to now · Cairo'},
- {org:'Willzic Productions',t:'Director of Live Operations',d:'Owns live operations for Roblox experiences: update cadence, KPIs and launch readiness.',w:'Current',g:1},
- {org:'Aquartz',t:'Project Manager',d:'Plans and tracks delivery across the team\u2019s active projects.',w:'Current',g:1},
- {org:'HammerDev',t:'Project Coordinator',d:'Wrote the HammerDev Development Program handbook: squads, sprint rhythm, status flow and dependency planning.',w:'Current',g:1}
+const G=(g,s)=>g?`<span class="guess">${s}</span>`:s;
+
+/* loader */
+const L=$('loader'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce)L.classList.add('done');else{let p=0;const t=setInterval(()=>{p=Math.min(100,p+7+(Math.random()*12|0));$('pct').textContent=p+'%';if(p>=100){clearInterval(t);setTimeout(()=>L.classList.add('done'),150)}},60)}
+
+/* sprint board */
+const tasks=[['Greenlight report','research'],['Game design doc','design'],['Backlog in Jira','pm'],['Asset commissions','art'],['Architecture workshop','tech'],['Soft launch plan','live ops']];
+let st,day,timer=null;
+const draw=()=>{for(let c=0;c<3;c++){const col=$('c'+c);col.querySelectorAll('.card').forEach(e=>e.remove());tasks.forEach((t,i)=>{if(st[i]===c)col.insertAdjacentHTML('beforeend',`<div class="card">${t[0]}<i>${t[1]}</i></div>`)})}
+ const done=st.filter(x=>x===2).length;$('m').style.width=(done/tasks.length*100)+'%';$('day').textContent=done===tasks.length?'Sprint done, demo ready':`Day ${day} of 5`};
+const reset=()=>{st=[1,1,0,0,0,0];day=1;draw()};
+const step=()=>{if(st.every(x=>x===2)){reset();return}
+ day++;
+ if(day>5){st=st.map(()=>2);draw();return}
+ const d=st.indexOf(1);if(d>-1)st[d]=2;
+ const n=st.indexOf(0);if(n>-1)st[n]=1;
+ if(day===5){const r=st.indexOf(1);if(r>-1)st[r]=2}
+ draw()};
+const stopAuto=()=>{clearInterval(timer);timer=null;$('auto').setAttribute('aria-pressed','false');$('auto').textContent='Autoplay'};
+$('step').addEventListener('click',()=>{stopAuto();step()});
+$('reset').addEventListener('click',()=>{stopAuto();reset()});
+$('auto').addEventListener('click',()=>{if(timer){stopAuto();return}timer=setInterval(step,1100);$('auto').setAttribute('aria-pressed','true');$('auto').textContent='Pause'});
+reset();
+
+/* work index */
+const work=[
+ {t:'Greenlighting a Roblox game with data',tag:'Clover Systems · research',d:'Market research across the Roblox charts, then three game concepts scored on a 25-point rubric. One was greenlit at 23 of 25, with a 30-day build plan and launch KPIs agreed before any code was written.',spec:[['Role','Director, author'],['Output','13-page research report'],['Method','Chart research, scored rubric'],['Result','Go decision + KPI targets']]},
+ {t:'From pitch to sprint-ready backlog',tag:'Clover Systems · production',d:'High-level design with architecture, data flow and module diagrams, a game design document, and a Jira backlog built from them, with every art, animation, sound and UI need routed to an artist as a commission.',spec:[['Backlog','12 features · 31 stories · 29 tasks'],['Commissions','39 asset sub-tasks'],['Planning','3 sprints, dependencies linked'],['Tools','Jira, draw.io, Claude']]},
+ {t:'Building a PM department from zero',tag:'Solaria Interactive · governance',d:'Founded Solaria\u2019s project management department: wrote the PM Program Paper and the Development Program & Handbook, trained junior PMs, launched an internship program and built a Discord bot that routes Jira commissions to artists automatically.',spec:[['Scale','60–100+ contributors'],['Docs','2 handbooks, CEO + COO approved'],['Automation','Jira → Discord commission bot'],['Period','Apr 2025 – Dec 2026']]},
+ {t:'Running a 50-intern product team',tag:'IBM · summer internship',d:'Project manager for IBM\u2019s 2026 summer internship product. Designed a cross-squad, dependency-based workflow, owned sprint scheduling and reporting lines, ran sprint planning with the BA leads and prototyped an AI-assisted Scrum workflow.',spec:[['Team','50 interns, multiple squads'],['Owned','Sprint schedule, reporting'],['Extra','AI-assisted Scrum prototype'],['Award','Rising Talent certification']]}
+];
+let w=0;
+const pad=n=>String(n).padStart(2,'0');
+const showWork=()=>{const x=work[w];
+ $('list').innerHTML=work.map((o,i)=>`<button role="tab" aria-selected="${i===w}" data-i="${i}"><span>${esc(o.t)}</span><span>${pad(i+1)}</span></button>`).join('');
+ $('panel').innerHTML=`<div><div class="tag">${esc(x.tag)}</div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="pn"><button id="prev">← Prev</button><button id="next">Next →</button><span>${pad(w+1)} / ${pad(work.length)}</span></div></div><ul>${x.spec.map(([a,b])=>`<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('')}</ul>`;
+ $('prev').addEventListener('click',()=>{w=(w+work.length-1)%work.length;showWork()});
+ $('next').addEventListener('click',()=>{w=(w+1)%work.length;showWork()})};
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b){w=+b.dataset.i;showWork()}});
+$('list').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();w=(w+(e.key==='ArrowDown'?1:work.length-1))%work.length;showWork();$('list').children[w].focus()}});
+showWork();
+
+/* experience */
+const now=[
+ {org:'Clover Systems',t:'Director of Game Production & Design',d:'Owns production direction and delivery: planning, analysis and game design from concept to shippable milestones.',w:'Dec 2026 to now'},
+ {org:'Gradeon',t:'Administrative Oversight Council',d:'Audits client studios and Roblox groups for bottlenecks, unclear ownership and delivery risk, then sets out fixes.',w:'Dec 2026 to now'},
+ {org:'Smart Construction',t:'Associate Project Manager',d:'Leads the Odoo ERP rollout and the move of operations to digital processes.',w:'Sep 2026 to now'},
+ {org:'Willzic Productions',t:'Director of Live Operations',d:'Live operations for Roblox experiences: update cadence, KPIs and launch readiness.',w:'Current',g:1},
+ {org:'Aquartz',t:'Project Manager',d:'Plans and tracks delivery across active projects.',w:'Current',g:1},
+ {org:'HammerDev',t:'Project Coordinator',d:'Author of the HammerDev Development Program: squads, sprint rhythm, status flow and dependency planning.',w:'Current',g:1}
 ];
 const past=[
- {w:'Dec 2025 to Dec 2026',t:'Head Project Manager, Solaria Interactive',d:'Founded the PM department and its company-wide workflows and templates, trained junior PMs, launched a full-lifecycle internship program.'},
- {w:'Jul 2025 to Dec 2026',t:'Head of Development Department, Solaria Interactive',d:'Ran multiple titles, built the Jira-integrated Discord commission bot, centralised tracking in Jira, wrote the PM Program Paper and the Development Program & Handbook.'},
- {w:'Apr 2025 to Dec 2025',t:'Project Manager, Solaria Interactive',d:'Concept design delivery, staff directives, documentation and cost tracking.'},
- {w:'Jul 2026 to Aug 2026',t:'Project Manager (intern), IBM',d:'PM for a 50-intern product team; Rising Talent certification.'},
- {w:'Jan 2026 to Feb 2026',t:'Texas Regional Judge, Business Professionals of America',d:'Scored and gave feedback on visual design teams\u2019 branding packages.'},
- {w:'2024 to 2026',t:'Finance and accounting internships, Concrete Plus and Smart Construction',d:'Inventory audits, usage and cost analysis, site logs and cheque tracking.'}
+ ['Dec 2025 – Dec 2026','Head Project Manager, Solaria Interactive','Founded the PM department and its company-wide workflows, trained junior PMs, launched a full-lifecycle internship program.'],
+ ['Jul 2025 – Dec 2026','Head of Development, Solaria Interactive','Ran multiple titles, built the Jira-integrated Discord commission bot, wrote the PM Program Paper and the Development Handbook.'],
+ ['Apr 2025 – Dec 2025','Project Manager, Solaria Interactive','Concept design delivery, staff directives, documentation and cost tracking.'],
+ ['Jul – Aug 2026','Project Manager (intern), IBM','PM for a 50-intern product team. Rising Talent certification.'],
+ ['Jan – Feb 2026','Texas Regional Judge, Business Professionals of America','Scored and coached visual design teams on their branding packages.'],
+ ['2024 – 2026','Finance internships, Concrete Plus and Smart Construction','Inventory audits, usage and cost analysis, site logs and cheque tracking.'],
+ ['Education','Business Information Systems, Helwan University','']
 ];
-const svc=[
- {t:'Production audit',d:'Two weeks inside your pipeline. You get a written report on where time leaks, what blocks releases, and a ranked fix list.'},
- {t:'Agile setup that fits games',d:'Sprint rhythm, roles, backlog hierarchy (feature, story, task, dependency) and a status flow your artists and programmers both use.'},
- {t:'Backlog from your design doc',d:'I turn a pitch, GDD or meeting notes into a sprint-ready Jira backlog with acceptance criteria and asset commissions.'},
- {t:'Studio governance',d:'Handbooks, onboarding, decision registers and reporting standards, written so new hires can follow them on day one.'},
- {t:'Live ops planning',d:'Soft launch plan, go/no-go metrics, update cadence and player support routing for Roblox and mobile titles.'},
- {t:'Interim producer',d:'I run your production for a set period while you hire, then hand over a working system.'}
-];
-const steps=[['Listen','a call and a look at your tools'],['Audit','where work stalls today'],['Design','process, roles, backlog'],['Run it','with your team, sprint by sprint'],['Hand over','docs and a trained owner']];
-const work=[
- {tag:'Clover · research report',t:'Greenlighting a Roblox game with data',d:'Market research across the Roblox charts and three game concepts scored on a 25-point rubric. One concept was greenlit at 23 of 25 with a 30-day build and launch plan.',o:'Outcome: a clear go decision and launch KPIs set before any code was written.'},
- {tag:'Clover · design and architecture',t:'From pitch to sprint-ready backlog',d:'High-level design with system architecture, data flow and module diagrams, a game design document, and a Jira backlog of 12 features, 31 stories and 29 tasks with 39 asset commission sub-tasks.',o:'Outcome: three sprints planned with dependencies linked and every asset routed to an artist.'},
- {tag:'HammerDev · handbook',t:'A development program people can follow',d:'The HammerDev Development Program: cross-discipline squads, a five-day sprint rhythm, an eight-step status flow from To Do to Ready for Demo, and rules for dependency planning and acceptance criteria.',o:'Outcome: one shared playbook for developers, architects, testers and producers.'}
-];
-const tools=['Jira','Trello','Confluence','Discord automation','draw.io','Roblox Studio','Google Workspace','AI agents via MCP'];
-const contacts=[
- {t:'LinkedIn',s:'linkedin.com/in/yousefelyan',h:'https://www.linkedin.com/in/yousefelyan'},
- {t:'Clover leadership profile',s:'systems.clover-roblox.com',h:'https://systems.clover-roblox.com/person?p=yousef-elyan'},
- {t:'GitHub',s:'github.com/financedJoe',h:'https://github.com/financedJoe'}
-];
-const G=(x,s)=>x?`<span class="guess">${s}</span>`:s;
-document.getElementById('rolelist').innerHTML=roles.map(r=>`<div class="role"><div class="org">${esc(r.org)}</div><h3>${esc(r.t)}</h3><p>${G(r.g,esc(r.d))}</p><div class="when">${esc(r.w)}</div></div>`).join('');
-document.getElementById('pastlist').innerHTML=past.map(r=>`<div><i>${G(r.g,esc(r.w))}</i><span><b>${esc(r.t)}</b><br>${esc(r.d)}</span></div>`).join('');
-document.getElementById('svclist').innerHTML=svc.map(s=>`<div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join('');
-document.getElementById('steps').innerHTML=steps.map(([a,b])=>`<span>${esc(a)}<em>${esc(b)}</em></span>`).join('');
-document.getElementById('worklist').innerHTML=work.map(w=>`<div class="case"><div class="top"></div><div class="in"><div class="tag">${esc(w.tag)}</div><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p><div class="out"><b>${esc(w.o)}</b></div></div></div>`).join('');
-document.getElementById('tools').innerHTML=tools.map(t=>`<span>${esc(t)}</span>`).join('');
-document.getElementById('contactlist').innerHTML=contacts.map(c=>`<a href="${esc(c.h)}" target="_blank" rel="noopener"><b>${esc(c.t)}</b><span>${esc(c.s)}</span></a>`).join('');
+$('now').innerHTML=now.map(r=>`<div><span class="org">${esc(r.org)}</span><b>${esc(r.t)}</b><p>${G(r.g,esc(r.d))}</p><small>${esc(r.w)}</small></div>`).join('');
+$('tl').innerHTML=past.map(([a,b,c])=>`<div><i>${esc(a)}</i><span><b>${esc(b)}</b>${c?`<p>${esc(c)}</p>`:''}</span></div>`).join('');
+
+/* consulting */
+const steps=[['Audit','Two weeks inside your pipeline. You get a written report on where time leaks and a ranked fix list.'],['Set up','Sprint rhythm, roles, a backlog your artists and programmers both use, and a status flow that matches how you ship.'],['Run & hand over','I run it with your team sprint by sprint, then hand over the docs and a trained owner.']];
+$('steps').innerHTML=steps.map(([a,b],i)=>`<div><b><span>${i+1}.</span> ${esc(a)}</b><p class="guess">${esc(b)}</p></div>`).join('');
+$('svc').innerHTML=['Production audits','Agile / Scrum setup','GDD to Jira backlog','Asset commission pipelines','Studio handbooks & SOPs','Live ops & soft launch plans','Interim producer'].map(s=>`<span>${esc(s)}</span>`).join('');
+
+/* contact */
+const handles=[['LinkedIn','linkedin.com/in/yousefelyan','https://www.linkedin.com/in/yousefelyan'],['GitHub','github.com/financedJoe','https://github.com/financedJoe'],['Clover leadership profile','systems.clover-roblox.com','https://systems.clover-roblox.com/person?p=yousef-elyan']];
+$('handles').innerHTML=handles.map(([a,b,c],i)=>`<div><b>${esc(a)}</b><a href="${esc(c)}" target="_blank" rel="noopener">${esc(b)}</a><div class="row"><button data-c="${i}">Copy link</button></div></div>`).join('');
+$('handles').addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;try{await navigator.clipboard.writeText(handles[+b.dataset.c][2]);b.textContent='Copied'}catch{b.textContent='Copy blocked, use the link'}setTimeout(()=>b.textContent='Copy link',1600)});
 }
 </script>
 </body>
