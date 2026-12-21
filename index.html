@@ -22,7 +22,7 @@
 <style>
 :root{--bg:#f6f1e9;--bg2:#fffcf6;--line:#e3d9ca;--ink:#1a1512;--soft:#5f554b;--acc:#760000;--acc2:#760000;--warm:#ff8a4c;--nav:rgba(246,241,233,.9);--col:#efe7db;--card:#fffcf6;--pressed:#f3e4e4;--glow:rgba(118,0,0,.12);--shade:rgba(26,21,18,.6);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0 0 0 -0.077'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E")}
 [data-theme=dark]{--bg:#1e1e20;--bg2:#27272a;--line:#3a3a3f;--ink:#f1efec;--soft:#b3b0ab;--acc:#760000;--acc2:#c4161c;--nav:rgba(30,30,32,.92);--col:#232326;--card:#313135;--pressed:#4a1c1c;--glow:rgba(150,0,0,.3);--shade:rgba(0,0,0,.7);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.2 0 0 0 -0.07'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");color-scheme:dark}
-body{transition:background-color .3s,color .3s;background-image:var(--grain);background-attachment:fixed}.theme{min-height:38px;width:38px;padding:0;justify-content:center;font-size:16px;flex:none}
+body{transition:background-color .3s,color .3s}.theme{min-height:38px;width:38px;padding:0;justify-content:center;font-size:16px;flex:none}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background-color:var(--bg);color:var(--ink);font:16.5px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
@@ -196,6 +196,39 @@ footer a{text-decoration:none}
 #np .pop div{display:flex;gap:8px;margin-top:10px}#np .pop button,#np .pop a{min-height:34px;padding:0 12px;font-size:13px}#np .pop a{border:1px solid var(--line);border-radius:999px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
 @media(max-width:640px){#np{right:12px;bottom:12px}#np .chip2{width:46px;height:46px;min-height:46px}}
 @media(prefers-reduced-motion:reduce){#np.playing .chip2 i{animation:none}}
+
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--grain)}
+.offer{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-block:26px;border-bottom:1px solid var(--line)}
+.offer small{display:block;color:var(--acc2);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.offer h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}.offer p{color:var(--soft);margin:0;max-width:44em}
+.list .key{display:block;font-size:12.5px;color:var(--acc2);font-weight:600;margin-top:2px}.list button span:first-child{display:block}
+.more{border:0;border-bottom:1px solid var(--line);border-radius:0;justify-content:flex-start;color:var(--acc2);min-height:52px;padding:0 4px;font-size:14.5px}
+.qband{padding:clamp(56px,8vw,96px) 0;border-bottom:1px solid var(--line)}
+.qband blockquote{margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(30px,4.6vw,56px);line-height:1.1;max-width:20em}
+.qband blockquote::before{content:'“';color:var(--acc2)}.qband blockquote::after{content:'”';color:var(--acc2)}
+.qband .who{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:22px;color:var(--soft);font-size:15px}.qband .who b{color:var(--ink);font-weight:600}
+.obs{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px}
+.obs .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.obs .bar b{font-size:15px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}.seg button{min-height:38px;border:0;font-size:13.5px;padding:0 14px}.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.obsg{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.opanel dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}@media(max-width:700px){.opanel dl{grid-template-columns:minmax(0,1fr)}}
+.otree{position:relative;overflow-x:auto;background:var(--col);border-radius:12px;padding:14px 10px}
+.oin{position:relative;min-width:900px}
+.oin svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.oin path{fill:none;stroke:var(--line);stroke-width:1.5;transition:stroke .2s}.oin path.d{stroke-dasharray:4 4}.oin path.on{stroke:var(--acc2);stroke-width:2.2}
+.orow{position:relative;display:flex;justify-content:center;gap:8px;margin-bottom:34px}.orow:last-child{margin-bottom:0}.orow.cmp .onode small{display:none}.orow.cmp .onode{padding:8px 9px}.orow .grp{display:flex;gap:6px;flex:1;justify-content:center}
+.onode{flex-direction:column;gap:0;position:relative;z-index:1;flex:0 1 auto;min-width:0;min-height:44px;max-width:150px;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;line-height:1.25;text-align:center;justify-content:center;color:var(--ink)}
+.onode small{display:block;font-weight:500;color:var(--soft);font-size:11.5px;margin-top:2px}
+.onode.me{border-color:var(--acc2)}.onode.me::after{content:'my seat';position:absolute;top:-9px;right:-6px;background:var(--acc);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px}
+.onode[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.onode[aria-pressed=true] small{color:#f0d6d6}
+.oband{position:relative;z-index:1;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;width:100%;padding:10px;border:1.5px dashed var(--line);border-radius:12px;background:transparent;min-height:0;font:inherit;cursor:pointer;color:var(--ink)}
+.oband[aria-pressed=true]{border-color:var(--acc2)}
+.sq{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:left;font-size:13px;font-weight:600}
+.sq i{display:flex;gap:4px;flex-wrap:wrap;font-style:normal;margin-top:6px}.sq i span{font-size:11px;font-weight:600;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--soft)}
+.opanel{border:1px solid var(--line);border-radius:12px;padding:18px}.opanel small{color:var(--acc2);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.opanel h3{font-size:22px;margin:4px 0 10px}.opanel dl{margin:0}.opanel dt{color:var(--soft);font-size:13px;margin-top:10px}.opanel dd{margin:2px 0 0;font-size:15px}
+.swipe{display:none;font-weight:500;color:var(--soft)}@media(max-width:900px){.swipe{display:inline}}.olegend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;color:var(--soft);font-size:13px}.olegend span::before{content:'';display:inline-block;width:22px;height:0;border-top:2px solid var(--line);vertical-align:middle;margin-right:6px}.olegend span.d::before{border-top-style:dashed}
+@media(max-width:900px){.obsg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.board .add,#auto,#reset{display:none}.col{min-height:170px}.board{padding:14px}.offer .btns{width:100%}.offer .btn{flex:1;justify-content:center}.sub{margin:16px 0 22px}}
 </style>
 </head>
 <body>
@@ -204,7 +237,7 @@ footer a{text-decoration:none}
 
 <nav><div class="wrap">
 <a class="logo" href="#top">joe<span>.</span></a>
-<div class="links"><a href="#work">Work<sup>12</sup></a><a href="#path">Experience</a><a href="#method">Method</a><a href="#hire">Work with me</a><a href="#contact">Contact</a></div><button class="theme" id="theme" type="button" aria-label="Switch to dark mode">☾</button>
+<div class="links"><a href="#work">Work<sup>12</sup></a><a href="#structure">Structure</a><a href="#path">Experience</a><a href="#method">Method</a><a href="#hire">Work with me</a><a href="#contact">Contact</a></div><button class="theme" id="theme" type="button" aria-label="Switch to dark mode">☾</button>
 </div></nav>
 
 <header id="top"><div class="glow" id="glow" aria-hidden="true"></div><div class="wrap">
@@ -213,7 +246,7 @@ footer a{text-decoration:none}
 <h1>hello, i'm <em>joe</em>.</h1>
 <div class="roles-line">i run <button id="rw" aria-live="polite">production</button><small>tap to change</small></div>
 <p class="sub">Yousef Elyan. <strong>I step into game studios, map how they work, fix the bottlenecks and give the team clean ground rules to ship by.</strong> Production, design and project management in one seat.</p>
-<div class="btns"><a class="btn main" href="#work">See the work</a><a class="btn" href="#contact">Say hi</a></div>
+<div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Intro%20call">Book a free intro call</a><a class="btn" href="#work">See the work</a></div>
 </div>
 <div class="board" aria-label="Interactive sample sprint board">
 <div class="bar"><b>sprint 3 · try it: drag or tap cards</b><span id="day">Day 1 of 5</span></div>
@@ -234,6 +267,7 @@ footer a{text-decoration:none}
 <div><strong>15+</strong><span>projects delivered at Solaria Interactive</span></div>
 <div><strong>110+</strong><span>people who have worked under me, from IBM to the studios I run</span></div>
 </div></div>
+<div class="wrap offer"><div><small>Start here</small><h3>A production audit, in 1 to 2 weeks</h3><p>I score how your studio plans, tracks and ships against 40 checks, then hand back the top five risks and a 30-day fix plan your team can run without me. Scope and fee are agreed together on a free intro call.</p></div><div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Intro%20call">Book a free intro call</a><a class="btn" href="#hire">See all six packages</a></div></div>
 
 <section id="work"><div class="wrap">
 <div class="head"><h2>the <em>work</em>.</h2><span class="num">01 / 12 projects</span></div>
@@ -247,21 +281,30 @@ footer a{text-decoration:none}
 </div>
 </div></section>
 
+<div class="qband"><div class="wrap"><blockquote>Yousef is, without question, the kind of leader who uplifts those around him.</blockquote><div class="who"><span><b>Founder &amp; CEO, Solaria Interactive</b> · recommendation letter, Oct 2025</span><button class="letterbtn" type="button">Read the full letter</button></div></div></div>
+<section id="structure"><div class="wrap">
+<div class="head"><h2>the <em>structure</em>.</h2><span class="num">02 / how I build a studio</span></div>
+<p class="intro">My organisation breakdown structure. Every role has one named owner, squads own whole systems, and discipline leads set the quality bar. Tap any role to see what it owns.</p>
+<div class="obs"><div class="bar"><b>studio OBS · tap a role<span class="swipe"> · swipe sideways</span></b><div class="seg" role="group" aria-label="Studio size"><button id="obsFull" aria-pressed="true">Full studio</button><button id="obsSmall" aria-pressed="false">Small team</button></div></div>
+<div class="obsg"><div class="otree"><div class="oin" id="oin"></div></div><div class="opanel" id="opanel" aria-live="polite"></div></div>
+<div class="olegend"><span>delivery and reporting</span><span class="d">sets the quality bar</span></div></div>
+</div></section>
+
 <section id="path"><div class="wrap">
-<div class="head"><h2>the <em>path</em>.</h2><span class="num">02 / experience</span></div>
+<div class="head"><h2>the <em>path</em>.</h2><span class="num">03 / experience</span></div>
 <div class="now" id="now"></div>
 <div class="tl" id="tl"></div>
 </div></section>
 
 <section id="method"><div class="wrap">
-<div class="head"><h2>how i <em>work</em>.</h2><span class="num">03 / method</span></div>
+<div class="head"><h2>how i <em>work</em>.</h2><span class="num">04 / method</span></div>
 <p class="intro">Production, design and project management are usually three separate seats. I cover all three: I own the planning, analysis and design phase and scale it up as the project grows.</p>
 <div class="method" id="mlist"></div>
 <div class="games"><b>See the work for yourself</b><div class="svc" id="games"></div></div>
 </div></section>
 
 <section id="hire"><div class="wrap">
-<div class="head"><h2>work <em>with me</em>.</h2><span class="num">04 / consulting</span></div>
+<div class="head"><h2>work <em>with me</em>.</h2><span class="num">05 / consulting</span></div>
 <p class="intro">I help game studios ship on time by running, fixing or setting up their production, mostly for teams of about 5 to 60 people on Roblox, mobile or PC. Tick what sounds like your studio and I'll show you where to start.</p>
 <div class="fit">
 <div class="signs" id="signs" role="group" aria-label="Signs your studio needs help"></div>
@@ -275,7 +318,7 @@ footer a{text-decoration:none}
 <div class="docs" id="docs"></div></div></section>
 
 <section id="contact"><div class="wrap">
-<div class="head"><h2>say <em>hi</em>.</h2><span class="num">05 / contact</span></div>
+<div class="head"><h2>say <em>hi</em>.</h2><span class="num">06 / contact</span></div>
 <p class="intro">Want an intro call? Email or message me on Discord with your studio, your game and what's slowing you down. I reply within a day (Cairo time, UTC+2).</p>
 <div class="handles" id="handles"></div>
 </div></section>
@@ -329,9 +372,9 @@ const hd=document.getElementById('top');hd.addEventListener('pointermove',e=>{co
 $('glow').style.cssText='';hd.style.setProperty('--x','70%');
 /* work index */
 const work=[
- {t:'Building a PM department from zero',tag:'Solaria Interactive · governance',d:'Founded Solaria\u2019s project management department and the company-wide workflow it runs on: intake, backlog structure, sprint rhythm, status flow and reporting. I wrote the PM Program Paper and the Development Program & Handbook, set the rules every project followed, and grew the department from me alone to a team of trained PMs.',spec:[['Scale','60–100+ contributors'],['Wrote','PM Program Paper, Development Handbook'],['Built','Department, roles, reporting lines'],['Period','Apr 2025 – Dec 2026']],u:'https://discord.gg/V7r2YbGEKf',l:'Solaria Interactive community'},
- {t:'Running 15+ Roblox projects at once',tag:'Solaria Interactive · head of development',d:'As Head of Development I ran several titles in parallel, including Kaiju Revolution, CyberNet BETA and Titanage REVAMP. I held the roadmap for each, issued staff directives, tracked cost against progress, and moved developers between projects when one fell behind, so no title stalled while another shipped.',spec:[['Projects','15+ delivered'],['Titles','Kaiju Revolution, CyberNet BETA, Titanage'],['Owned','Roadmaps, staffing, cost tracking'],['Period','Jul 2025 – Dec 2026']],u:'https://www.roblox.com/games/17253714789',l:'Play Kaiju Revolution'},
- {t:'Leading a 50-person product team at IBM',tag:'IBM · product delivery',d:'Project manager for a 50-person, multi-squad product build. I designed a dependency-based workflow so squads could work in parallel, owned the sprint schedule and reporting lines, ran sprint planning with the business analyst leads, and hosted architecture workshops to surface dependencies early.',spec:[['Team','50 people across squads'],['Owned','Sprint schedule, reporting lines'],['Built','Cross-squad workflow, AI-assisted Scrum prototype'],['Recognition','IBM Rising Talent certification']]},
+ {t:'Building a PM department from zero',k:'60–100+ contributors',tag:'Solaria Interactive · governance',d:'Founded Solaria\u2019s project management department and the company-wide workflow it runs on: intake, backlog structure, sprint rhythm, status flow and reporting. I wrote the PM Program Paper and the Development Program & Handbook, set the rules every project followed, and grew the department from me alone to a team of trained PMs.',spec:[['Scale','60–100+ contributors'],['Wrote','PM Program Paper, Development Handbook'],['Built','Department, roles, reporting lines'],['Period','Apr 2025 – Dec 2026']],u:'https://discord.gg/V7r2YbGEKf',l:'Solaria Interactive community'},
+ {t:'Running 15+ Roblox projects at once',k:'15+ projects delivered',tag:'Solaria Interactive · head of development',d:'As Head of Development I ran several titles in parallel, including Kaiju Revolution, CyberNet BETA and Titanage REVAMP. I held the roadmap for each, issued staff directives, tracked cost against progress, and moved developers between projects when one fell behind, so no title stalled while another shipped.',spec:[['Projects','15+ delivered'],['Titles','Kaiju Revolution, CyberNet BETA, Titanage'],['Owned','Roadmaps, staffing, cost tracking'],['Period','Jul 2025 – Dec 2026']],u:'https://www.roblox.com/games/17253714789',l:'Play Kaiju Revolution'},
+ {t:'Leading a 50-person product team at IBM',k:'50 people, multi-squad',tag:'IBM · product delivery',d:'Project manager for a 50-person, multi-squad product build. I designed a dependency-based workflow so squads could work in parallel, owned the sprint schedule and reporting lines, ran sprint planning with the business analyst leads, and hosted architecture workshops to surface dependencies early.',spec:[['Team','50 people across squads'],['Owned','Sprint schedule, reporting lines'],['Built','Cross-squad workflow, AI-assisted Scrum prototype'],['Recognition','IBM Rising Talent certification']]},
  {t:'From pitch to sprint-ready backlog',tag:'Clover Systems · production',d:'Took a greenlit Roblox concept and turned it into work a team can start on Monday: a high-level design with architecture, data flow and module diagrams, a game design document, and a Jira backlog built from them. Every art, animation, sound and UI need is routed to its artist as a commission with a deadline a sprint ahead.',spec:[['Backlog','12 features · 31 stories · 29 tasks'],['Commissions','39 asset sub-tasks'],['Planning','3 sprints, dependencies linked'],['Tools','Jira, draw.io, Claude']],u:'https://systems.clover-roblox.com/person?p=yousef-elyan',l:'My Clover profile'},
  {t:'Leading an auditing team from the ground up',tag:'Gradeon · studio audits',d:'Gradeon audits game studios and Roblox groups. As the Administrative Oversight Council member in charge of the auditing team, I established its basics: the audit method, the checklist, how findings are reported and how fixes are followed up. On an audit we step into a studio, map its hierarchy and pipelines, find where work stalls or nobody owns a decision, and hand back clean ground rules, with fixes ranked by cost against impact on the game.',spec:[['Role','Administrative Oversight Council, head of audits'],['Built','Audit method, checklist, reporting'],['Checks','40 across 10 areas'],['Output','Findings, fix plan, ground rules']],u:'https://systems.clover-roblox.com/gradeon',l:'Gradeon'},
  {t:'A development program studios can run on',tag:'HammerDev · operating model',d:'Wrote the development program that squads, leads and PMs work to: cross-discipline squads that own a system end to end, a five-day sprint with fixed demo and planning days, a seven-step status flow from To Do to Ready for Demo, and dependencies planned a sprint ahead. I trained project and development managers to run it.',spec:[['Sprint','5 days, Sunday to Thursday'],['Status flow','7 steps to Ready for Demo'],['Teams','Cross-discipline squads'],['Trained','PMs and development managers']],u:'https://www.roblox.com/communities/318915049',l:'HammerDev on Roblox'},
@@ -380,15 +423,15 @@ const cats=['All',...new Set(caps.map(c=>c[0]))];let cf='All';
 const drawCaps=()=>{$('capf').innerHTML=cats.map(c=>`<button aria-pressed="${c===cf}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
  $('capgrid').innerHTML=caps.filter(c=>cf==='All'||c[0]===cf).map(([a,b,d])=>`<div class="cap"><span>${esc(a)}</span><b>${esc(b)}</b><p>${esc(d)}</p></div>`).join('')};
 $('capf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cf=b.dataset.c;drawCaps()}});drawCaps();
-let w=0;
+let w=0,open3=false;
 const pad=n=>String(n).padStart(2,'0');
 const showWork=()=>{const x=work[w];
- $('list').innerHTML=work.map((o,i)=>`<button role="tab" aria-selected="${i===w}" data-i="${i}"><span>${esc(o.t)}</span><span>${pad(i+1)}</span></button>`).join('');
+ if(w>=3)open3=true;$('list').innerHTML=work.map((o,i)=>(i<3||open3)?`<button role="tab" aria-selected="${i===w}" data-i="${i}"><span>${esc(o.t)}${o.k?`<span class="key">${esc(o.k)}</span>`:''}</span><span>${pad(i+1)}</span></button>`:'').join('')+(open3?'':`<button class="more" id="more" type="button">+ ${work.length-3} more projects</button>`);
  $('panel').innerHTML=`<div><div class="tag">${esc(x.tag)}</div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="pn"><button id="prev">← Prev</button><button id="next">Next →</button><span>${pad(w+1)} / ${pad(work.length)}</span></div></div><div><ul>${x.spec.map(([a,b])=>`<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('')}</ul>${x.u?`<a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.l)} ↗</a>`:''}</div>`;
  $('prev').addEventListener('click',()=>{w=(w+work.length-1)%work.length;showWork()});
  $('next').addEventListener('click',()=>{w=(w+1)%work.length;showWork()})};
-$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b){w=+b.dataset.i;showWork()}});
-$('list').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();w=(w+(e.key==='ArrowDown'?1:work.length-1))%work.length;showWork();$('list').children[w].focus()}});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='more'){open3=true;showWork();return}w=+b.dataset.i;showWork()});
+$('list').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();w=(w+(e.key==='ArrowDown'?1:work.length-1))%work.length;showWork();$('list').querySelector(`[data-i="${w}"]`).focus()}});
 showWork();
 
 /* experience */
@@ -441,7 +484,7 @@ const showPk=i=>{cur=i;const x=pk[i];
  $('pktabs').innerHTML=pk.map((o,j)=>`<button role="tab" aria-selected="${j===i}" data-k="${j}">${esc(o.n)}</button>`).join('');
  $('pkpanel').innerHTML=`<div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><p><b style="color:var(--ink)">Best when:</b> ${esc(x.best)}</p><div class="meta"><span>Typical length: ${esc(x.len)}</span></div></div><div><b>You keep</b><ul>${x.keep.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>`};
 const score=()=>{const sc=pk.map(()=>0);on.forEach(i=>signs[i][1].forEach((p,r)=>sc[p]+=r?1:2));const best=sc.indexOf(Math.max(...sc));
- $('rec').innerHTML=on.size?`<small>Based on ${on.size} sign${on.size>1?'s':''}, start with</small><h3>${esc(pk[best].n)}</h3><p>${esc(pk[best].d)}</p><div class="btns"><button id="see">See what you get</button><a class="btn main" href="#contact">Book an intro call</a></div>`:`<small>Your best starting point</small><h3>Tick a sign on the left</h3><p>Five packages, taken alone or combined. Every one ends with things your studio keeps and can run without me.</p>`;
+ $('rec').innerHTML=on.size?`<small>Based on ${on.size} sign${on.size>1?'s':''}, start with</small><h3>${esc(pk[best].n)}</h3><p>${esc(pk[best].d)}</p><div class="btns"><button id="see">See what you get</button><a class="btn main" href="#contact">Book an intro call</a></div>`:`<small>Your best starting point</small><h3>Tick a sign on the left</h3><p>Six packages, taken alone or combined. Every one ends with things your studio keeps and can run without me.</p>`;
  if(on.size){$('see').addEventListener('click',()=>{showPk(best);$('pktabs').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});showPk(best)}};
 $('signs').innerHTML=signs.map(([t],i)=>`<button aria-pressed="false" data-s="${i}">${esc(t)}</button>`).join('');
 $('signs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.s;on.has(i)?on.delete(i):on.add(i);b.setAttribute('aria-pressed',on.has(i));score()});
@@ -488,6 +531,54 @@ const T=$('theme'),H=document.documentElement,mc=document.querySelector('meta[na
 const sync=()=>{const d=H.dataset.theme==='dark';T.textContent=d?'☀':'☾';T.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');mc.content=d?'#1e1e20':'#f6f1e9'};
 T.addEventListener('click',()=>{if(H.dataset.theme==='dark')delete H.dataset.theme;else H.dataset.theme='dark';try{localStorage.setItem('theme',H.dataset.theme||'light')}catch(e){}sync()});
 sync();
+}
+
+/* OBS: how Joe structures a studio */
+{
+const N={
+ own:['Owners','','Vision, funding and the final call at each go/no-go gate.','Nobody','Approve releases and big scope changes'],
+ hop:['Head of production','','Product goals, backlog priority, alignment with the owners, and escalations.','Owners','Sets priority across every feature'],
+ prod:['Producer / PM','delivery','Milestones, squads, stakeholder meetings, sprint planning, and the risk and decision log.','Head of production','Owns the stories'],
+ cd:['Creative director','vision','The game\u2019s vision, design sign-off, and the standard every discipline works to.','Head of production','Signs off design sections'],
+ arch:['Architect','tech','Runs the architecture workshop each sprint and maps every story to tasks and dependencies.','Producer','Owns the architecture tasks'],
+ an:['Analysts','backlog','Write and refine stories, keep the documentation on the backlog, and keep squads aligned on what is done.','Producer','Write and maintain the stories'],
+ ux:['UX','screens','Screen flows on features and screens on stories, before anything is built.','Producer','Attach screens to stories'],
+ qa:['QA','testing','Tests on integration and on release candidates, and joins sprint planning.','Producer','Own the test tasks'],
+ ops:['DevOps','deploy','Deploys what reaches Ready for Demo, from requirements written on the backlog.','Producer','Own deployment sub-tasks'],
+ lp:['Code lead','head of discipline','Sets the bar for code: turns business requirements into technical work and reviews it.','Creative director','Reviews build tasks'],
+ lm:['Model lead','head of discipline','Sets the bar for models and reviews every model commission.','Creative director','Reviews model sub-tasks'],
+ la:['Anim lead','head of discipline','Sets the bar for animation and reviews every animation commission.','Creative director','Reviews animation sub-tasks'],
+ lu:['Art & UI lead','head of discipline','Sets the bar for art, GFX and UI and reviews every art commission.','Creative director','Reviews art and UI sub-tasks'],
+ lsfx:['Audio lead','head of discipline','Sets the bar for sound and music and reviews every audio commission.','Creative director','Reviews audio sub-tasks'],
+ sq:['Squads','cross-discipline','Each squad owns one system end to end, code and assets together, and picks its own build tasks each sprint. A sprint lead rotates every sprint.','Producer for delivery, discipline leads for quality','Build tasks and their sub-tasks'],
+ sown:['Owner','','Vision, funding and the final call.','Nobody','Approves releases'],
+ sprod:['Producer','also architect & analyst','In a small team one person holds several roles: runs the sprint, writes the stories and forms the tasks.','Owner','Stories and architecture tasks'],
+ sqa:['QA','part-time','Tests each build before it goes out; often a developer on rotation.','Producer','Test tasks'],
+ ssq:['One squad','the whole team','Everyone builds together. Each developer is the standard for their own discipline until leads are hired.','Producer','Build tasks and sub-tasks']
+};
+const M={
+ full:{rows:[[['own']],[['hop']],[['prod','cd']],[['arch','an','ux','qa','ops'],['lp','lm','la','lu','lsfx']],[['sq']]],compact:3,me:'hop',
+  links:[['own','hop'],['hop','prod'],['hop','cd'],['prod','arch'],['prod','an'],['prod','ux'],['prod','qa'],['prod','ops'],['cd','lp'],['cd','lm'],['cd','la'],['cd','lu'],['cd','lsfx'],['prod','sq'],['lp','sq',1],['lm','sq',1],['la','sq',1],['lu','sq',1],['lsfx','sq',1]],
+  squads:[['Combat system',['code','model','anim','UI','audio']],['Economy',['code','UI','art']],['Live ops',['code','UI','QA']]]},
+ small:{rows:[[['sown']],[['sprod']],[['ssq']]],me:'sprod',links:[['sown','sprod'],['sprod','ssq']],
+  squads:[['Programmer',['code']],['Modeler',['model']],['Animator',['anim']],['UI artist',['UI']],['QA',['part-time']]]}
+};
+let mode='full',sel='hop';
+const oin=$('oin');
+const node=id=>{const [t,sub]=N[id];return `<button class="onode${M[mode].me===id?' me':''}" data-o="${id}" aria-pressed="${sel===id}">${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</button>`};
+const band=id=>`<button class="oband" data-o="${id}" aria-pressed="${sel===id}" aria-label="${esc(N[id][0])}">${M[mode].squads.map(([n,c])=>`<span class="sq">${esc(n)}<i>${c.map(x=>`<span>${esc(x)}</span>`).join('')}</i></span>`).join('')}</button>`;
+const lines=()=>{const r=oin.getBoundingClientRect();const pos=id=>{const e=oin.querySelector(`[data-o="${id}"]`).getBoundingClientRect();return e};
+ const on=new Set();M[mode].links.forEach(([a,b])=>{if(a===sel||b===sel)on.add(a+b)});
+ oin.querySelector('svg').innerHTML=M[mode].links.map(([a,b,d])=>{const A=pos(a),B=pos(b);const x1=A.left+A.width/2-r.left,y1=A.bottom-r.top,y2=B.top-r.top;
+  let x2=B.left+B.width/2-r.left;if(b==='sq'||b==='ssq')x2=Math.min(Math.max(x1,B.left-r.left+12),B.right-r.left-12);
+  const ym=y1+(y2-y1)/2;return `<path class="${d?'d':''}${on.has(a+b)?' on':''}" d="M${x1} ${y1}V${ym}H${x2}V${y2}"/>`}).join('')};
+const panel=()=>{const [t,sub,own,rep,bl]=N[sel];$('opanel').innerHTML=`<small>${M[mode].me===sel?'my seat':esc(sub||'role')}</small><h3>${esc(t)}</h3><dl><div><dt>Owns</dt><dd>${esc(own)}</dd></div><div><dt>Reports to</dt><dd>${esc(rep)}</dd></div><div><dt>On the backlog</dt><dd>${esc(bl)}</dd></div></dl>`};
+const draw=()=>{oin.innerHTML='<svg aria-hidden="true"></svg>'+M[mode].rows.map((row,ri)=>`<div class="orow${ri===M[mode].compact?' cmp':''}">${row.map(g=>`<div class="grp">${g.map(id=>(id==='sq'||id==='ssq')?band(id):node(id)).join('')}</div>`).join('')}</div>`).join('');panel();requestAnimationFrame(lines)};
+oin.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;sel=b.dataset.o;oin.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.o===sel));panel();lines()});
+const setMode=m=>{mode=m;sel=M[m].me;$('obsFull').setAttribute('aria-pressed',m==='full');$('obsSmall').setAttribute('aria-pressed',m==='small');draw();ctr()};
+$('obsFull').addEventListener('click',()=>setMode('full'));$('obsSmall').addEventListener('click',()=>setMode('small'));
+const ot=oin.parentElement;const ctr=()=>{ot.scrollLeft=(ot.scrollWidth-ot.clientWidth)/2};addEventListener('resize',lines);document.fonts&&document.fonts.ready.then(lines);
+draw();ctr();
 }
 }
 </script>
