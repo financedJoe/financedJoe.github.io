@@ -68,5 +68,5 @@ const $=id=>document.getElementById(id);
 $('cp').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('tp').textContent).then(()=>{$('cp').textContent='Copied';setTimeout(()=>$('cp').textContent='Copy',1400)})});
 const th=$('theme'),dk=()=>document.documentElement.dataset.theme==='dark';th.textContent=dk()?'☀':'☾';th.addEventListener('click',()=>{const d=!dk();document.documentElement.dataset.theme=d?'dark':'';th.textContent=d?'☀':'☾';try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}});
 }
-</script><script src="../lenis.min.js"></script><script>if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches)window.lenis=new Lenis({lerp:.1,autoRaf:true})</script>
+</script><script src="../lenis.min.js"></script><script>if(window.Lenis)window.lenis=new Lenis({lerp:matchMedia('(prefers-reduced-motion: reduce)').matches?.16:.06,autoRaf:true})</script>
 </body></html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>joe. · Yousef Elyan</title>
 <meta name="claude:search" content="A light, minimal one-page personal portfolio for a game production director and project management consultant. Visitors read a playful lowercase intro, click through an interactive sprint board, browse case studies one at a time with a spec panel, scan a dated experience timeline, see a three-step way to work together and copy contact links. Warm cream background, near-black text, deep crimson (#760000) accent. Also called a resume site, CV page or personal homepage.">
-<meta name="description" content="Enterprise-grade production. Indie-speed delivery. Yousef Elyan (Joe): game production and project management for game studios. Agile delivery, studio audits and live operations.">
+<meta name="description" content="Enterprise-grade production. Indie-speed delivery. Yousef Elyan (Joe): game production and project management consulting for game studios. Studio audits, production setup, pre-production planning, structure and workflows, fractional producer, launch and live ops.">
 <meta name="theme-color" content="#f6f1e9">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -181,7 +181,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{text-decoration:none}
 @media(max-width:900px){.docs{grid-template-columns:minmax(0,1fr)}.fit,.pkpanel,.models{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}header .wrap,.idx,.panel{grid-template-columns:minmax(0,1fr)}.list{flex-direction:row;overflow-x:auto;border-top:0;gap:8px;padding-bottom:6px}.list button{flex:none;max-width:250px;border:1px solid var(--line);border-radius:12px;gap:10px}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)!important}.tl div{grid-template-columns:minmax(0,1fr);gap:2px}.col{min-height:220px;padding:7px}.card{font-size:12.5px;padding:6px 7px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .snd{min-height:38px;padding:0 14px;font-size:13.5px;font-weight:600;flex:none}.snd[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 #sp{position:fixed;left:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}#sp iframe,#spi{width:300px;height:80px}
 #np{position:fixed;right:18px;bottom:18px;z-index:25;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
@@ -241,6 +241,25 @@ dialog#mailbox{max-width:min(420px,92vw);width:100%;border:1px solid var(--line)
 #np .hint{position:absolute;right:30px;bottom:58px;white-space:nowrap;font-family:Caveat,'Segoe Print','Comic Sans MS',cursive;font-size:23px;line-height:1.05;color:var(--ink);text-align:right;transform:rotate(-4deg) translateY(6px);opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;padding-right:40px}
 #np .hint svg{position:absolute;right:-4px;bottom:-34px;color:var(--ink)}#np:hover .hint,#np.show .hint,#np:focus-within .hint{opacity:0!important}#np .hint.on{opacity:1;transform:rotate(-4deg)}
 @media(max-width:640px){#np .hint{font-size:20px;right:24px;bottom:52px;background:var(--bg2);padding:6px 40px 6px 10px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.12)}}
+
+/* motion system: one easing everywhere; reduced motion keeps the fades but drops the movement */
+:root{--ease:cubic-bezier(.22,1,.36,1);--rise:14px;--sc:.96}
+@media(prefers-reduced-motion:reduce){:root{--rise:0px;--sc:1}}
+dialog{opacity:0;transform:translateY(var(--rise)) scale(var(--sc));transition:opacity .38s var(--ease),transform .5s var(--ease),overlay .5s allow-discrete,display .5s allow-discrete}
+dialog[open]{opacity:1;transform:none}
+@starting-style{dialog[open]{opacity:0;transform:translateY(var(--rise)) scale(var(--sc))}}
+dialog#letter::backdrop,dialog#mailbox::backdrop{background-color:rgba(0,0,0,0);transition:background-color .4s var(--ease),overlay .5s allow-discrete,display .5s allow-discrete}
+dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:var(--shade)}
+@starting-style{dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:rgba(0,0,0,0)}}
+#np .pop{transform:translateY(var(--rise)) scale(var(--sc));transform-origin:100% 100%;transition:opacity .3s var(--ease),transform .45s var(--ease)}
+#np .hint{transition:opacity .6s var(--ease),transform .6s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(var(--rise))}}
+.opanel>*,.rec>*,#panel>div,.pkpanel>div{animation:rise .55s var(--ease) both}
+.opanel>:nth-child(2),.rec>:nth-child(2),#panel>div:nth-child(2),.pkpanel>div:nth-child(2){animation-delay:.05s}
+.opanel>:nth-child(3),.rec>:nth-child(3),.pkpanel>div:nth-child(3){animation-delay:.1s}
+.rec>:nth-child(n+4){animation-delay:.15s}
+.rv{opacity:0;transform:translateY(calc(var(--rise)*2));transition:opacity .8s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+.rv.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
@@ -254,7 +273,7 @@ dialog#mailbox{max-width:min(420px,92vw);width:100%;border:1px solid var(--line)
 
 <header id="top"><div class="glow" id="glow" aria-hidden="true"></div><div class="wrap">
 <div>
-<div class="label"><b>Game production consulting</b><span>Cairo, Egypt · remote worldwide</span></div>
+<div class="label"><b>Game production &amp; project management consulting</b><span>Cairo, Egypt · remote worldwide</span></div>
 <h1>hello, i'm <em>joe</em>.</h1>
 <div class="roles-line">i run <button id="rw" aria-live="polite">production</button><small>tap to change</small></div>
 <p class="slogan">Enterprise-grade production. <span>Indie-speed delivery.</span></p>
@@ -568,6 +587,15 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#np'))N.classL
 ui();
 }
 
+
+/* scroll reveal */
+{
+const sel='section .head,section .intro,.strip .wrap>div,.offer>div,.qband blockquote,.qband .who,.idx,.caps-head,.capgrid,.method>div,.games,.obs,.now>div,.tl>div,.fit,.pk,.note,.sub3,.steps>div,.models,.docs>*,.hbk,#handbook .btns,.handles>div';
+const els=[...document.querySelectorAll(sel)].filter(e=>e.getBoundingClientRect().top>innerHeight*.9);
+const sib=new Map();els.forEach(e=>{const p=e.parentElement,n=sib.get(p)||0;sib.set(p,n+1);e.style.setProperty('--d',Math.min(n,6)*0.07+'s');e.classList.add('rv')});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+els.forEach(e=>io.observe(e));
+}
 /* light / dark toggle, remembered */
 {
 const T=$('theme'),H=document.documentElement,mc=document.querySelector('meta[name=theme-color]');
@@ -660,9 +688,10 @@ $('npb').addEventListener('click',hide);
 <script src="lenis.min.js"></script>
 <script>
 /* smooth wheel and anchor scrolling (native on touch); off for reduced motion */
-if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const l=new Lenis({lerp:.1,allowNestedScroll:true,autoRaf:true});window.lenis=l;
- document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const id=a.getAttribute('href');const t=id==='#top'||id==='#'?0:document.querySelector(id);if(t===null)return;e.preventDefault();l.scrollTo(t,{offset:0,duration:1.1,easing:x=>1-Math.pow(1-x,4)});history.replaceState(null,'',id)});
+if(window.Lenis){
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const l=new Lenis({lerp:rm?.16:.06,wheelMultiplier:rm?1:.9,smoothWheel:true,allowNestedScroll:true,autoRaf:true});window.lenis=l;
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const id=a.getAttribute('href');const t=id==='#top'||id==='#'?0:document.querySelector(id);if(t===null)return;e.preventDefault();l.scrollTo(t,{offset:0,duration:rm?.6:1.4,easing:x=>1-Math.pow(1-x,4)});history.replaceState(null,'',id)});
  document.querySelectorAll('dialog').forEach(d=>new MutationObserver(()=>d.open?l.stop():l.start()).observe(d,{attributes:true,attributeFilter:['open']}));
 }
 </script>
