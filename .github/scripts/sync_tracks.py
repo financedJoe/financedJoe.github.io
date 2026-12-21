@@ -12,28 +12,32 @@ if not m:
     sys.exit('no __NEXT_DATA__ on the embed page')
 data = json.loads(m.group(1))
 
-def find_tracklist(o):
+def walk(o, out):
+    """Collect every track object (a dict whose uri is spotify:track:...) in page order."""
     if isinstance(o, dict):
-        if isinstance(o.get('trackList'), list):
-            return o['trackList']
+        uri = o.get('uri')
+        if isinstance(uri, str) and uri.startswith('spotify:track:') and (o.get('title') or o.get('name')):
+            out.append(o)
+            return
         for v in o.values():
-            r = find_tracklist(v)
-            if r is not None:
-                return r
+            walk(v, out)
     elif isinstance(o, list):
         for v in o:
-            r = find_tracklist(v)
-            if r is not None:
-                return r
-    return None
+            walk(v, out)
 
-tl = find_tracklist(data) or []
-tracks = []
-for t in tl:
-    uri = t.get('uri', '')
-    if not uri.startswith('spotify:track:') or t.get('isPlayable') is False:
+found = []
+walk(data, found)
+tracks, seen = [], set()
+for t in found:
+    tid = t['uri'].split(':')[-1]
+    if tid in seen or t.get('isPlayable') is False:
         continue
-    tracks.append([uri.split(':')[-1], t.get('title', ''), t.get('subtitle', '')])
+    seen.add(tid)
+    artist = t.get('subtitle') or ', '.join(a.get('name', '') for a in t.get('artists', []) if isinstance(a, dict))
+    tracks.append([tid, t.get('title') or t.get('name', ''), artist])
+if not tracks:
+    print('page keys:', list(data.get('props', {}).get('pageProps', {}).keys()))
+    print('track uris in page:', len(re.findall(r'spotify:track:[A-Za-z0-9]{22}', page)))
 if not tracks:
     sys.exit('playlist came back empty; keeping the current tracks.json')
 with open('tracks.json', 'w', encoding='utf-8') as f:
