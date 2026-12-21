@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#13110e;--bg2:#1c1915;--line:#2f2a23;--ink:#efe8dc;--soft:#a39a8c;--acc:#d4ff5a;--warm:#ff8a4c}
+:root{--bg:#13110e;--bg2:#1c1915;--line:#2f2a23;--ink:#efe8dc;--soft:#a39a8c;--acc:#e0213f;--acc2:#ff4d6a;--warm:#ff8a4c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
@@ -20,27 +20,32 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.02}
 h1{font-size:clamp(48px,9vw,112px)}
 h2{font-size:clamp(40px,6vw,72px);margin-bottom:10px}
 h3{font-size:24px}
-em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--acc)}
+em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--acc2)}
 p{margin:0 0 14px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
 button,.btn{font:inherit;font-weight:600;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-.btn.main{background:var(--acc);color:#13110e;border-color:var(--acc)}
-button:hover,.btn:hover{border-color:var(--acc)}
+.btn.main{background:var(--acc);color:#fff;border-color:var(--acc2)}
+button:hover,.btn:hover{border-color:var(--acc2)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:20;background:var(--acc);color:#13110e;padding:8px 12px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:20;background:var(--acc);color:#fff;padding:8px 12px}
 #loader{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;place-items:center;transition:opacity .5s}
-#loader div{font-size:22px}#loader b{color:var(--acc);font-weight:600}
+#loader div{font-size:22px}#loader b{color:var(--acc2);font-weight:600}
 #loader small{display:block;color:var(--soft);font-size:14px;margin-top:6px}
 #loader.done{opacity:0;pointer-events:none}
 nav{position:sticky;top:0;z-index:10;background:rgba(19,17,14,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:22px;min-height:62px}
 nav .logo{font-weight:700;font-size:22px;text-decoration:none;margin-right:auto}
-nav .logo span{color:var(--acc)}
+nav .logo span{color:var(--acc2)}
 nav .links{display:flex;gap:20px;overflow-x:auto}
 nav .links a{text-decoration:none;color:var(--soft);flex:none;padding:10px 0}
 nav .links a:hover{color:var(--ink)}
-nav sup{color:var(--acc);font-size:11px;margin-left:2px}
-header{padding:clamp(40px,7vw,90px) 0 60px}
+nav sup{color:var(--acc2);font-size:11px;margin-left:2px}
+header{padding:clamp(40px,7vw,90px) 0 60px;position:relative;overflow:hidden}
+.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--x,70%) var(--y,30%),rgba(224,33,63,.18),transparent 60%)}
+header .wrap{position:relative}
+.roles-line{font-size:clamp(22px,2.6vw,30px);font-weight:600;margin-top:18px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.roles-line button{font:inherit;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.25em;color:var(--acc2);border:0;border-bottom:2px dashed #5c1a28;border-radius:0;padding:0 2px;min-height:44px;background:none}
+.roles-line small{font-size:13px;color:var(--soft);font-weight:400}
 header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .label{color:var(--soft);font-size:14.5px;margin-bottom:18px;display:flex;gap:14px;flex-wrap:wrap}
 .label b{color:var(--ink);font-weight:500}
@@ -56,15 +61,17 @@ header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);ga
 .col h4{margin:0 0 8px;font-size:13px;font-weight:500;color:var(--soft)}
 .card{background:#25211b;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:8px;font-size:13.5px;line-height:1.35}
 .card i{display:block;font-style:normal;color:var(--soft);font-size:12.5px;margin-top:3px}
-.col.done .card{background:#202a12;border-color:#3d5220}
-.col.done .card i{color:var(--acc)}
+.col.done .card{background:#2a1016;border-color:#5c1a28}
+.col.done .card i{color:var(--acc2)}
 .meter{height:6px;border-radius:9px;background:var(--line);margin-top:14px;overflow:hidden}
 .meter div{height:100%;width:0;background:var(--acc);transition:width .4s}
+.add{display:flex;gap:8px;margin-top:12px}.add input{flex:1;font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#16130f;color:var(--ink);padding:0 12px}.add button{min-height:44px}
+.card{cursor:grab;user-select:none;touch-action:none}.card:hover{border-color:var(--acc)}.card.drag{opacity:.4}.col.over{outline:2px dashed var(--acc);outline-offset:-4px}
 .board .ctrl{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .board .ctrl button{min-height:44px;font-size:14.5px;padding:0 16px}
 .strip{border-block:1px solid var(--line)}
-.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:28px}
-.strip strong{display:block;font-size:clamp(32px,4.5vw,48px);font-weight:600;color:var(--acc);line-height:1}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:28px}
+.strip strong{display:block;font-size:clamp(32px,4.5vw,48px);font-weight:600;color:var(--acc2);line-height:1}
 .strip span{color:var(--soft);font-size:14.5px}
 section{padding:clamp(64px,9vw,110px) 0;border-bottom:1px solid var(--line)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
@@ -74,10 +81,10 @@ section{padding:clamp(64px,9vw,110px) 0;border-bottom:1px solid var(--line)}
 .list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .list button{border:0;border-bottom:1px solid var(--line);border-radius:0;justify-content:space-between;padding:16px 4px;min-height:60px;text-align:left;color:var(--soft);font-weight:500}
 .list button[aria-selected=true]{color:var(--ink)}
-.list button[aria-selected=true] span:last-child{color:var(--acc)}
+.list button[aria-selected=true] span:last-child{color:var(--acc2)}
 .list button span:last-child{font-size:13px}
 .panel{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
-.panel .tag{color:var(--acc);font-size:14px;margin-bottom:10px}
+.panel .tag{color:var(--acc2);font-size:14px;margin-bottom:10px}
 .panel h3{font-size:clamp(26px,3vw,36px);margin-bottom:14px}
 .panel p{color:var(--soft)}
 .panel ul{margin:0;padding:0;list-style:none}
@@ -89,16 +96,20 @@ section{padding:clamp(64px,9vw,110px) 0;border-bottom:1px solid var(--line)}
 .now{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:48px}
 .now div{border:1px solid var(--line);border-radius:14px;padding:20px}
 .now b{display:block;font-size:18px;margin-bottom:4px}
-.now .org{color:var(--acc);font-size:14px}
+.now .org{color:var(--acc2);font-size:14px}
 .now p{color:var(--soft);font-size:15px;margin:10px 0 0}
-.go{display:inline-block;margin-top:10px;color:var(--acc);font-size:14.5px;text-decoration:none;padding:4px 0}.go:hover{text-decoration:underline}
+.go{display:inline-block;margin-top:10px;color:var(--acc2);font-size:14.5px;text-decoration:none;padding:4px 0}.go:hover{text-decoration:underline}
+.links2{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px}.letterbtn{min-height:40px;font-size:14px;padding:0 14px;border-color:var(--acc);color:var(--ink)}
+dialog#letter{max-width:min(760px,94vw);width:100%;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg2);color:var(--ink)}dialog#letter::backdrop{background:rgba(0,0,0,.7)}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;position:sticky;top:0;background:var(--bg2);font-size:14px}
+dialog#letter img{display:block;width:100%;height:auto}.quote{padding:14px 18px;margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:20px;color:var(--acc2)}
 .now small{display:block;color:var(--soft);margin-top:10px;font-size:13.5px}
 .tl div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}
 .tl i{font-style:normal;color:var(--soft);font-size:14.5px}
 .tl p{color:var(--soft);font-size:15.5px;margin:4px 0 0}
 .steps div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px}
 .steps b{display:block;font-size:18px;margin-bottom:6px}
-.steps b span{color:var(--acc)}
+.steps b span{color:var(--acc2)}
 .steps p{color:var(--soft);font-size:15.5px;margin:0}
 .method{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 36px;margin-bottom:44px}
 .method div{padding:20px 0;border-top:1px solid var(--line)}
@@ -108,16 +119,16 @@ section{padding:clamp(64px,9vw,110px) 0;border-bottom:1px solid var(--line)}
 .fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-bottom:34px}
 .signs{display:flex;flex-direction:column;gap:8px}
 .signs button{justify-content:flex-start;text-align:left;border-radius:12px;padding:12px 16px;font-weight:500;color:var(--soft);min-height:52px}
-.signs button[aria-pressed=true]{color:var(--ink);border-color:var(--acc);background:#1f2414}
+.signs button[aria-pressed=true]{color:var(--ink);border-color:var(--acc2);background:#2a1016}
 .signs button::before{content:'';flex:none;width:18px;height:18px;border-radius:5px;border:1.5px solid var(--soft)}
-.signs button[aria-pressed=true]::before{background:var(--acc);border-color:var(--acc)}
+.signs button[aria-pressed=true]::before{background:var(--acc);border-color:var(--acc2)}
 .rec{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px}
 .rec small{color:var(--soft);font-size:14px;display:block;margin-bottom:6px}
 .rec h3{margin-bottom:8px}.rec p{color:var(--soft);font-size:15.5px}
 .pk{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:22px}
 .pktabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line)}
 .pktabs button{border:0;border-radius:0;flex:none;padding:0 18px;min-height:54px;color:var(--soft);border-bottom:2px solid transparent}
-.pktabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.pktabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc2)}
 .pkpanel{padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
 .pkpanel p{color:var(--soft)}.pkpanel h3{margin-bottom:10px}
 .pkpanel ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}.pkpanel li{margin-bottom:6px}
@@ -128,23 +139,30 @@ section{padding:clamp(64px,9vw,110px) 0;border-bottom:1px solid var(--line)}
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:30px}
 .models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:30px}
 .models div{border-top:2px solid var(--acc);padding-top:12px}.models b{display:block}.models p{color:var(--soft);font-size:15px;margin:4px 0 0}
-.dl{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--acc);color:#13110e;border-radius:18px;padding:22px 26px}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.doc{border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;background:var(--bg2)}
+.doc.hero{background:var(--acc);border-color:var(--acc);color:#fff}.doc.hero p{color:#ffe3e8}
+.doc b{font-size:19px}.doc p{color:var(--soft);font-size:15px;margin:0;flex:1}
+.doc .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.doc .row a,.doc .row button{min-height:44px;font-size:14px;padding:0 14px}
+.doc.hero .btn.main{background:#13110e;border-color:#13110e}.doc.hero button{border-color:#ffb3c0;color:#fff}
+.dl{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--acc);color:#fff;border-radius:18px;padding:22px 26px}
 .dl b{display:block;font-size:20px}.dl span{font-size:15px}
-.dl .btn.main{background:#13110e;color:var(--acc);border-color:#13110e}
+.dl .btn.main{background:#13110e;color:#fff;border-color:#13110e}
 .svc{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14.5px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.chip:hover{border-color:var(--acc);color:var(--acc)}
+.chip{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14.5px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.chip:hover{border-color:var(--acc2);color:var(--acc2)}
 .svc span{border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:14.5px}
 .handles{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:30px}
 .handles div{border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
 .handles b{font-size:14px;color:var(--soft);font-weight:500}
 .handles a{font-size:19px;text-decoration:none;overflow-wrap:anywhere}
-.handles a:hover{color:var(--acc)}
+.handles .h{font-size:19px}
+.handles a:hover{color:var(--acc2)}
 .handles .row{display:flex;gap:8px;flex-wrap:wrap}
 .handles button{min-height:44px;font-size:14px;padding:0 14px}
 footer{padding:28px 0;color:var(--soft);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{text-decoration:none}
-@media(max-width:900px){.fit,.pkpanel,.models{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}header .wrap,.idx,.panel{grid-template-columns:minmax(0,1fr)}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.docs{grid-template-columns:minmax(0,1fr)}.fit,.pkpanel,.models{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}header .wrap,.idx,.panel{grid-template-columns:minmax(0,1fr)}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)!important}.tl div{grid-template-columns:minmax(0,1fr);gap:2px}nav .logo{display:none}.col{min-height:220px;padding:7px}.card{font-size:12.5px;padding:6px 7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -155,33 +173,34 @@ footer a{text-decoration:none}
 
 <nav><div class="wrap">
 <a class="logo" href="#top">joe<span>.</span></a>
-<div class="links"><a href="#work">Work<sup>04</sup></a><a href="#path">Experience</a><a href="#method">Method</a><a href="#hire">Work with me</a><a href="#contact">Contact</a></div>
+<div class="links"><a href="#work">Work<sup>03</sup></a><a href="#path">Experience</a><a href="#method">Method</a><a href="#hire">Work with me</a><a href="#contact">Contact</a></div>
 </div></nav>
 
-<header id="top"><div class="wrap">
+<header id="top"><div class="glow" id="glow" aria-hidden="true"></div><div class="wrap">
 <div>
 <div class="label"><b>Portfolio / 2026</b><span>Cairo, Egypt · remote worldwide</span></div>
 <h1>hello, i'm <em>joe</em>.</h1>
+<div class="roles-line">i run <button id="rw" aria-live="polite">production</button><small>tap to change</small></div>
 <p class="sub">Yousef Elyan. <strong>I step into game studios, map how they work, fix the bottlenecks and give the team clean ground rules to ship by.</strong> Production, design and project management in one seat.</p>
 <div class="btns"><a class="btn main" href="#work">See the work</a><a class="btn" href="#contact">Say hi</a></div>
 </div>
 <div class="board" aria-label="Interactive sample sprint board">
-<div class="bar"><b>sprint 3 · sample board</b><span id="day">Day 1 of 5</span></div>
+<div class="bar"><b>sprint 3 · try it: drag or tap cards</b><span id="day">Day 1 of 5</span></div>
 <div class="cols">
 <div class="col" id="c0"><h4>To do</h4></div>
 <div class="col" id="c1"><h4>In dev</h4></div>
 <div class="col done" id="c2"><h4>Done</h4></div>
 </div>
 <div class="meter"><div id="m"></div></div>
+<form class="add" id="addf"><input id="newt" maxlength="28" placeholder="Add your own task" aria-label="New task name"><button>Add</button></form>
 <div class="ctrl"><button id="step">Next day</button><button id="auto" aria-pressed="false">Autoplay</button><button id="reset">Reset</button></div>
 </div>
 </div></header>
 
 <div class="strip"><div class="wrap">
 <div><strong>60–100+</strong><span>contributors coordinated across concurrent titles</span></div>
-<div><strong>50</strong><span>interns run as one squad-based team at IBM</span></div>
-<div><strong>12+</strong><span>projects delivered at Solaria Interactive</span></div>
-<div><strong>2</strong><span>foundational handbooks approved by a CEO and COO</span></div>
+<div><strong>15+</strong><span>projects delivered at Solaria Interactive</span></div>
+<div><strong>50</strong><span>people led on a product team at IBM</span></div>
 </div></div>
 
 <section id="work"><div class="wrap">
@@ -217,15 +236,15 @@ footer a{text-decoration:none}
 <h3 class="sub3">How an engagement starts</h3>
 <div class="steps" id="steps"></div>
 <div class="models" id="models"></div>
-<div class="dl"><div><b>Take the full services sheet with you</b><span>Packages, deliverables, how I run production and how we start. PDF, 2 pages.</span></div><a class="btn main" href="services.pdf" download="Yousef-Elyan-consulting-services.pdf">Download PDF</a></div>
-</div></section>
+<div class="docs" id="docs"></div></div></section>
 
 <section id="contact"><div class="wrap">
 <div class="head"><h2>say <em>hi</em>.</h2><span class="num">05 / contact</span></div>
-<p class="intro">Want an intro call? Message me on LinkedIn with your studio, your game and what's slowing you down. I reply fastest there.</p>
+<p class="intro">Want an intro call? Email or message me on Discord with your studio, your game and what's slowing you down. I reply within a day (Cairo time, UTC+2).</p>
 <div class="handles" id="handles"></div>
 </div></section>
 
+<dialog id="letter" aria-label="Recommendation letter from Solaria Interactive"><div class="dhead"><b>Recommendation · Kerven Wolf Sincere, Founder &amp; CEO, Solaria Interactive</b><button id="closel" type="button">Close</button></div><img src="solaria-recommendation.jpg" alt="Letter of recommendation for Yousef Elyan from the Founder and CEO of Solaria Interactive LLC, dated October 23, 2025"><p class="quote">“Yousef is, without question, the kind of leader who uplifts those around him.”</p></dialog>
 <footer><div class="wrap"><span>joe. · © 2026 Yousef Elyan</span><a href="#top">Back to top ↑</a></div></footer>
 
 <script>
@@ -237,31 +256,45 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const L=$('loader'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(reduce)L.classList.add('done');else{let p=0;const t=setInterval(()=>{p=Math.min(100,p+7+(Math.random()*12|0));$('pct').textContent=p+'%';if(p>=100){clearInterval(t);setTimeout(()=>L.classList.add('done'),150)}},60)}
 
-/* sprint board */
-const tasks=[['Greenlight report','research'],['Game design doc','design'],['Backlog in Jira','pm'],['Asset commissions','art'],['Architecture workshop','tech'],['Soft launch plan','live ops']];
-let st,day,timer=null;
-const draw=()=>{for(let c=0;c<3;c++){const col=$('c'+c);col.querySelectorAll('.card').forEach(e=>e.remove());tasks.forEach((t,i)=>{if(st[i]===c)col.insertAdjacentHTML('beforeend',`<div class="card">${t[0]}<i>${t[1]}</i></div>`)})}
- const done=st.filter(x=>x===2).length;$('m').style.width=(done/tasks.length*100)+'%';$('day').textContent=done===tasks.length?'Sprint done, demo ready':`Day ${day} of 5`};
-const reset=()=>{st=[1,1,0,0,0,0];day=1;draw()};
+/* sprint board: drag between columns, tap to advance, add tasks */
+const base=[['Backlog in Jira','pm'],['Game design doc','design'],['Asset commissions','art'],['Architecture workshop','tech'],['Sprint demo','team'],['Soft launch plan','live ops']];
+let tasks,st,day,timer=null,dragI=null;
+const draw=()=>{for(let c=0;c<3;c++){const col=$('c'+c);col.querySelectorAll('.card').forEach(e=>e.remove());tasks.forEach((t,i)=>{if(st[i]===c)col.insertAdjacentHTML('beforeend',`<div class="card" draggable="true" tabindex="0" role="button" data-i="${i}" aria-label="${esc(t[0])}, move to next column">${esc(t[0])}<i>${esc(t[1])}</i></div>`)})}
+ const done=st.filter(x=>x===2).length;$('m').style.width=(done/tasks.length*100)+'%';$('day').textContent=done===tasks.length?'Sprint done, demo ready 🎉'.replace(' 🎉',''):`Day ${day} of 5 · ${done}/${tasks.length} done`};
+const reset=()=>{tasks=base.map(x=>x.slice());st=[1,1,0,0,0,0];day=1;draw()};
 const step=()=>{if(st.every(x=>x===2)){reset();return}
- day++;
- if(day>5){st=st.map(()=>2);draw();return}
- const d=st.indexOf(1);if(d>-1)st[d]=2;
- const n=st.indexOf(0);if(n>-1)st[n]=1;
- if(day===5){const r=st.indexOf(1);if(r>-1)st[r]=2}
- draw()};
+ day++;if(day>5){st=st.map(()=>2);draw();return}
+ const d=st.indexOf(1);if(d>-1)st[d]=2;const n=st.indexOf(0);if(n>-1)st[n]=1;
+ if(day===5){const r=st.indexOf(1);if(r>-1)st[r]=2}draw()};
 const stopAuto=()=>{clearInterval(timer);timer=null;$('auto').setAttribute('aria-pressed','false');$('auto').textContent='Autoplay'};
+const cols=$('c0').parentElement;
+cols.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;stopAuto();const i=+c.dataset.i;st[i]=(st[i]+1)%3;draw()});
+cols.addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click();const n=cols.querySelector(`.card[data-i="${c.dataset.i}"]`);n&&n.focus()}});
+cols.addEventListener('dragstart',e=>{const c=e.target.closest('.card');if(!c)return;dragI=+c.dataset.i;c.classList.add('drag');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',c.dataset.i)});
+cols.addEventListener('dragend',()=>{dragI=null;cols.querySelectorAll('.over,.drag').forEach(x=>x.classList.remove('over','drag'))});
+cols.addEventListener('dragover',e=>{const col=e.target.closest('.col');if(col&&dragI!==null){e.preventDefault();cols.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));col.classList.add('over')}});
+cols.addEventListener('drop',e=>{const col=e.target.closest('.col');if(!col||dragI===null)return;e.preventDefault();stopAuto();st[dragI]=+col.id.slice(1);dragI=null;draw()});
+/* touch drag */
+let tI=null,ghost=null;
+cols.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const c=e.target.closest('.card');if(!c)return;tI=+c.dataset.i;ghost={x:e.clientX,y:e.clientY,moved:false}});
+addEventListener('pointermove',e=>{if(tI===null||!ghost)return;if(Math.hypot(e.clientX-ghost.x,e.clientY-ghost.y)>12)ghost.moved=true;if(ghost.moved){const col=document.elementFromPoint(e.clientX,e.clientY)?.closest('.col');cols.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));col&&col.classList.add('over')}});
+addEventListener('pointerup',e=>{if(tI===null)return;if(ghost?.moved){const col=document.elementFromPoint(e.clientX,e.clientY)?.closest('.col');if(col){stopAuto();st[tI]=+col.id.slice(1);draw();cols.addEventListener('click',ev=>ev.stopPropagation(),{capture:true,once:true})}}cols.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));tI=null;ghost=null});
+$('addf').addEventListener('submit',e=>{e.preventDefault();const v=$('newt').value.trim();if(!v)return;if(tasks.length>=10){tasks.shift();st.shift()}tasks.push([v,'yours']);st.push(0);$('newt').value='';draw()});
 $('step').addEventListener('click',()=>{stopAuto();step()});
 $('reset').addEventListener('click',()=>{stopAuto();reset()});
 $('auto').addEventListener('click',()=>{if(timer){stopAuto();return}timer=setInterval(step,1100);$('auto').setAttribute('aria-pressed','true');$('auto').textContent='Pause'});
 reset();
-
+/* hero */
+const words=['production','sprints','studio audits','backlogs','live ops','game launches'];let wi=0;
+$('rw').addEventListener('click',()=>{wi=(wi+1)%words.length;$('rw').textContent=words[wi]});
+if(!reduce)setInterval(()=>{if(document.activeElement!==$('rw')){wi=(wi+1)%words.length;$('rw').textContent=words[wi]}},2600);
+const hd=document.getElementById('top');hd.addEventListener('pointermove',e=>{const r=hd.getBoundingClientRect();hd.style.setProperty('--x',(e.clientX-r.left)+'px');hd.style.setProperty('--y',(e.clientY-r.top)+'px')});
+$('glow').style.cssText='';hd.style.setProperty('--x','70%');
 /* work index */
 const work=[
- {t:'Greenlighting a Roblox game with data',tag:'Clover Systems · research',d:'Market research across the Roblox charts, then three game concepts scored on a 25-point rubric. The winner was greenlit with a build plan and launch KPIs agreed before any code was written.',spec:[['Role','Director, author'],['Output','13-page research report'],['Method','Chart research, scored rubric'],['Result','Go decision + KPI targets']]},
  {t:'From pitch to sprint-ready backlog',tag:'Clover Systems · production',d:'High-level design with architecture, data flow and module diagrams, a game design document, and a Jira backlog built from them, with every art, animation, sound and UI need routed to an artist as a commission.',spec:[['Backlog','12 features · 31 stories · 29 tasks'],['Commissions','39 asset sub-tasks'],['Planning','3 sprints, dependencies linked'],['Tools','Jira, draw.io, Claude']]},
- {t:'Building a PM department from zero',tag:'Solaria Interactive · governance',d:'Founded Solaria\u2019s project management department: wrote the PM Program Paper and the Development Program & Handbook, trained junior PMs, launched an internship program and built a Discord bot that routes Jira commissions to artists automatically.',spec:[['Scale','60–100+ contributors, 12+ projects'],['Docs','2 handbooks, CEO + COO approved'],['Automation','Jira → Discord commission bot'],['Period','Apr 2025 – Dec 2026']]},
- {t:'Running a 50-intern product team',tag:'IBM · summer internship',d:'Project manager for IBM\u2019s 2026 summer internship product. Designed a cross-squad, dependency-based workflow, owned sprint scheduling and reporting lines, ran sprint planning with the BA leads and prototyped an AI-assisted Scrum workflow.',spec:[['Team','50 interns, multiple squads'],['Owned','Sprint schedule, reporting'],['Extra','AI-assisted Scrum prototype'],['Award','Rising Talent certification']]}
+ {t:'Building a PM department from zero',tag:'Solaria Interactive · governance',d:'Founded Solaria\u2019s project management department: wrote the PM Program Paper and the Development Program & Handbook, trained junior PMs, launched an internship program and built a Discord bot that routes Jira commissions to artists automatically.',spec:[['Scale','60–100+ contributors, 15+ projects'],['Docs','PM Program Paper, Dev Handbook'],['Automation','Jira → Discord commission bot'],['Period','Apr 2025 – Dec 2026']]},
+ {t:'Leading a 50-person product team at IBM',tag:'IBM · product delivery',d:'Project manager for a 50-person, multi-squad product build. I designed a dependency-based workflow so squads could work in parallel, owned the sprint schedule and reporting lines, ran sprint planning with the business analyst leads, and hosted architecture workshops to surface dependencies early.',spec:[['Team','50 people across squads'],['Owned','Sprint schedule, reporting lines'],['Built','Cross-squad workflow, AI-assisted Scrum prototype'],['Recognition','IBM Rising Talent certification']]}
 ];
 let w=0;
 const pad=n=>String(n).padStart(2,'0');
@@ -278,22 +311,22 @@ showWork();
 const now=[
  {org:'Clover Systems',t:'Director of Game Production & Design',d:'Owns production direction and delivery: planning, analysis and game design from concept to shippable milestones.',w:'Dec 2026 to now',u:'https://systems.clover-roblox.com/leadership',l:'Listed on Clover\u2019s leadership team'},
  {org:'Gradeon',t:'Administrative Oversight Council',d:'Audits client studios and Roblox groups for bottlenecks, unclear ownership and delivery risk, then sets out fixes.',w:'Dec 2026 to now',u:'https://systems.clover-roblox.com/gradeon',l:'Gradeon, a Clover subsidiary'},
- {org:'Willzic Productions',t:'Director of Live Operations',d:'',w:'Current',u:'https://www.roblox.com/communities/35798719',l:'Willzic Productions on Roblox'},
- {org:'Aquartz Studios',t:'Project Manager',d:'',w:'Current',u:'https://www.roblox.com/communities/1010047894',l:'Aquartz Studios on Roblox'},
+ {org:'Willzic Productions',t:'Director of Live Operations',d:'',w:'Current'},
+ {org:'Aquartz Studios',t:'Project Manager',d:'',w:'Current'},
  {org:'HammerDev',t:'Project Coordinator',d:'Author of the HammerDev Development Program: squads, sprint rhythm, status flow and dependency planning.',w:'Current',u:'https://www.roblox.com/communities/318915049',l:'HammerDev on Roblox'},
  {org:'Smart Construction',t:'Associate Project Manager',d:'Leads the Odoo ERP rollout and the move of operations to digital processes.',w:'Sep 2026 to now'}
 ];
 const past=[
- ['Dec 2025 – Dec 2026','Head Project Manager, Solaria Interactive','Founded the PM department and its company-wide workflows, trained junior PMs, launched a full-lifecycle internship program. 12+ projects delivered across the studio.','https://discord.gg/hA9SPgmTZ','Solaria Interactive community'],
+ ['Dec 2025 – Dec 2026','Head Project Manager, Solaria Interactive','Founded the PM department and its company-wide workflows, trained junior PMs, launched a full-lifecycle internship program. 15+ projects delivered across the studio.','https://discord.gg/hA9SPgmTZ','Solaria Interactive community','letter'],
  ['Jul 2025 – Dec 2026','Head of Development, Solaria Interactive','Ran multiple titles, built the Jira-integrated Discord commission bot, wrote the PM Program Paper and the Development Handbook.'],
  ['Apr 2025 – Dec 2025','Project Manager, Solaria Interactive','Concept design delivery, staff directives, documentation and cost tracking.'],
  ['Jul – Aug 2026','Project Manager (intern), IBM','PM for a 50-intern product team. Rising Talent certification.'],
  ['Jan – Feb 2026','Texas Regional Judge, Business Professionals of America','Scored and coached visual design teams on their branding packages.'],
- ['2024 – 2026','Finance internships, Concrete Plus and Smart Construction','Inventory audits, usage and cost analysis, site logs and cheque tracking.'],
- ['Education','Business Information Systems, Helwan University','']
+ ['2024 – 2026','Finance internships, Concrete Plus and Smart Construction','Inventory audits, usage and cost analysis, site logs and cheque tracking.']
 ];
 $('now').innerHTML=now.map(r=>`<div><span class="org">${esc(r.org)}</span><b>${esc(r.t)}</b>${r.d?`<p>${esc(r.d)}</p>`:''}<small>${esc(r.w)}</small>${r.u?`<a class="go" href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.l)} ↗</a>`:''}</div>`).join('');
-$('tl').innerHTML=past.map(([a,b,c,u,l])=>`<div><i>${esc(a)}</i><span><b>${esc(b)}</b>${c?`<p>${esc(c)}</p>`:''}${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`:''}</span></div>`).join('');
+$('tl').innerHTML=past.map(([a,b,c,u,l,x])=>`<div><i>${esc(a)}</i><span><b>${esc(b)}</b>${c?`<p>${esc(c)}</p>`:''}<span class="links2">${x?`<button class="letterbtn" type="button">Read the CEO’s recommendation letter</button>`:''}${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`:''}</span></span></div>`).join('');
+const dlg=$('letter');document.addEventListener('click',e=>{if(e.target.closest('.letterbtn'))dlg.showModal();if(e.target.closest('#closel')||e.target===dlg)dlg.close()});
 
 /* method */
 const method=[
@@ -305,7 +338,7 @@ const method=[
  ['Detailed, then simple','I start detailed, sometimes overcomplicated, to find out how the team should really run. Then I simplify until the work feels seamless.']
 ];
 $('mlist').innerHTML=method.map(([a,b])=>`<div><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('');
-const proof=[['Kaiju Revolution','https://www.roblox.com/games/17253714789/Kaiju-Revolution'],['CyberNet BETA','https://www.roblox.com/games/94098365156148/CyberNet-BETA'],['Titanage REVAMP (developer)','https://www.roblox.com/communities/672765555/Titanage-REVAMP'],['Nocturnal Studios (head of staff)','https://www.roblox.com/communities/7421064'],['Clover Systems group','https://www.roblox.com/communities/431571165'],['My Roblox profile','https://www.roblox.com/users/47711570/profile']];
+const proof=[['Kaiju Revolution','https://www.roblox.com/games/17253714789/Kaiju-Revolution'],['CyberNet BETA','https://www.roblox.com/games/94098365156148/CyberNet-BETA'],['Titanage REVAMP','https://www.roblox.com/communities/672765555/Titanage-REVAMP'],['Nocturnal Studios','https://www.roblox.com/communities/7421064']];
 $('games').innerHTML=proof.map(([a,b])=>`<a class="chip" href="${esc(b)}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join('');
 
 /* consulting */
@@ -330,12 +363,15 @@ $('pktabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 showPk(0);score();
 const steps=[['Intro call','30 minutes, free. Scope, availability, payment, where the project stands, team size and leads.'],['Read-only access','A few days with viewer access to your backlog, design docs and team channels.'],['Quick read','A one-page view: what works, the top 3 risks, and which package fits.'],['Proposal','Scope, deliverables, dates and engagement model in writing.'],['Kick-off','Agreed contacts on your side and a weekly check-in slot.']];
 $('steps').innerHTML=steps.map(([a,b],i)=>`<div><b><span>${i+1}.</span> ${esc(a)}</b><p>${esc(b)}</p></div>`).join('');
+const docs=[['Services sheet','Packages, deliverables, how I run production and how we start. 2 pages.','services.pdf','Yousef-Elyan-consulting-services.pdf',1],['Client guide','What happens from the first call to hand-over, the intake questions, and what you keep.','client-guide.pdf','Yousef-Elyan-client-guide.pdf'],['Studio self-check','Score your own studio on 40 production checks in 15 minutes.','studio-self-check.pdf','Studio-production-self-check.pdf']];
+$('docs').innerHTML=docs.map(([t,d,f,n,h])=>`<div class="doc${h?' hero':''}"><b>${esc(t)}</b><p>${esc(d)}</p><div class="row"><a class="btn main" href="${f}" download="${n}">Download PDF</a><a class="btn" href="${f}" target="_blank" rel="noopener">Open</a><button type="button" data-copy="${f}">Copy link</button></div></div>`).join('');
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const u=new URL(b.dataset.copy,location.href).href;try{await navigator.clipboard.writeText(u);b.textContent='Link copied'}catch{b.textContent=u}setTimeout(()=>b.textContent='Copy link',2200)});
 $('models').innerHTML=[['Fixed fee','One price per package: audit, setup or planning.'],['Monthly retainer','Set hours a week for fractional production.'],['Revenue share','For a strong game with little cash: a defined share for a set term, in a written contract.']].map(([a,b])=>`<div><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('');
 
 /* contact */
-const handles=[['LinkedIn','linkedin.com/in/yousefelyan','https://www.linkedin.com/in/yousefelyan'],['GitHub','github.com/financedJoe','https://github.com/financedJoe'],['Clover leadership profile','systems.clover-roblox.com','https://systems.clover-roblox.com/person?p=yousef-elyan'],['Services sheet (PDF)','Yousef-Elyan-consulting-services.pdf','services.pdf']];
-$('handles').innerHTML=handles.map(([a,b,c],i)=>`<div><b>${esc(a)}</b><a href="${esc(c)}" target="_blank" rel="noopener">${esc(b)}</a><div class="row"><button data-c="${i}">Copy link</button></div></div>`).join('');
-$('handles').addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;try{await navigator.clipboard.writeText(handles[+b.dataset.c][2]);b.textContent='Copied'}catch{b.textContent='Copy blocked, use the link'}setTimeout(()=>b.textContent='Copy link',1600)});
+const handles=[['Email','yousefelyan411@gmail.com','mailto:yousefelyan411@gmail.com'],['Discord','@2makaveli',''],['LinkedIn','linkedin.com/in/yousefelyan','https://www.linkedin.com/in/yousefelyan'],['Clover leadership profile','systems.clover-roblox.com','https://systems.clover-roblox.com/person?p=yousef-elyan']];
+$('handles').innerHTML=handles.map(([a,b,c],i)=>`<div><b>${esc(a)}</b>${c?`<a href="${esc(c)}" target="_blank" rel="noopener">${esc(b)}</a>`:`<span class="h">${esc(b)}</span>`}<div class="row"><button data-c="${i}">${i<2?'Copy':'Copy link'}</button></div></div>`).join('');
+$('handles').addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;try{await navigator.clipboard.writeText(+b.dataset.c<2?handles[+b.dataset.c][1]:handles[+b.dataset.c][2]);b.textContent='Copied'}catch{b.textContent=handles[+b.dataset.c][1]}setTimeout(()=>b.textContent=+b.dataset.c<2?'Copy':'Copy link',1800)});
 }
 </script>
 </body>
