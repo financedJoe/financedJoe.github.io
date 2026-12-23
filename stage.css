@@ -73,3 +73,17 @@ html.theming::view-transition-new(root){z-index:1}
 @media(max-width:640px){#np .hint{font-size:20px;right:24px;bottom:52px;background:var(--bg2);padding:6px 40px 6px 10px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.12)}}
 #np .pop{transform:translateY(var(--rise)) scale(var(--sc));transform-origin:100% 100%;transition:opacity .3s var(--ease),transform .45s var(--ease)}
 #np .hint{transition:opacity .6s var(--ease),transform .6s var(--ease)}
+/* short version first: detail sits behind + */
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;color:var(--acc2);font-size:22px;line-height:1;font-weight:400;transition:transform .35s var(--ease)}details[open]>summary::after{transform:rotate(45deg)}
+.folds{border-bottom:1px solid var(--line);margin-top:34px}.fold{border-top:1px solid var(--line)}
+.fold>summary{min-height:68px;padding:12px 4px}.fold>summary b{font-size:clamp(18px,2vw,21px);font-weight:600;margin-right:auto;transition:color .25s}.fold>summary span{white-space:nowrap;color:var(--soft);font-size:14.5px;text-align:right}.fold>summary i{font-style:normal}.fold>summary:hover b{color:var(--acc2)}
+.fb{padding:8px 0 30px}.fb>*{margin-bottom:0!important;margin-top:0}
+.mini>summary{color:var(--soft);font-size:15px;font-weight:500;min-height:44px;width:fit-content;max-width:100%}.mini>summary:hover{color:var(--ink)}.mini>summary b{color:var(--ink);margin:0!important}
+.beyo .mini>summary,.method .mini>summary{width:100%;justify-content:space-between}
+.mini>p{color:var(--soft);max-width:44em}.intro+.mini{margin:-8px 0 26px}.sub{margin-bottom:6px!important}.sub+.mini{margin-bottom:22px}
+.now .mini{margin-top:6px}.now .mini p{margin:0 0 10px}.opanel .own{margin:0;max-width:52em}
+.method div{padding:8px 0!important}.folds+.btns{margin-top:26px}
+.allbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-block:18px;color:var(--soft);font-size:15px}.allbar i{font-style:normal;color:var(--acc2);font-weight:600}
+@supports(interpolate-size:allow-keywords){@media(prefers-reduced-motion:no-preference){details{interpolate-size:allow-keywords}details::details-content{height:0;overflow:clip;opacity:0;transition:height .45s var(--ease),opacity .35s,content-visibility .45s allow-discrete}details[open]::details-content{height:auto;opacity:1}}}
+.pr .mini>summary{width:100%;justify-content:space-between;min-height:0}.pr .mini>summary b{font-size:17px}.pr .mini>p{margin:8px 0 0;font-size:15.5px}

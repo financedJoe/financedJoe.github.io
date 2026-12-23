@@ -116,7 +116,10 @@ const ui=()=>{const t=tr[cur];if((used||resume)&&t){$('npt').textContent=t[1];$(
  N.classList.toggle('playing',playing);D.setAttribute('aria-label',playing?'Pause music':'Play joe’s playlist')};
 /* a refresh does reload the player: remember the song and the second it was on */
 addEventListener('pagehide',()=>{try{if(used&&cur>-1)sessionStorage.setItem('music',JSON.stringify([tr[cur][0],pos]))}catch(e){}});
-window.onSpotifyIframeApiReady=api=>{api.createController($('spi'),{uri:resume?uri():pick(),width:300,height:80},c=>{ctl=c;if(pend){pend=false;c.play()}
+window.onSpotifyIframeApiReady=api=>{api.createController($('spi'),{uri:resume?uri():pick(),width:300,height:80},c=>{ctl=c;
+ /* a new song normally adds a browser-history step, which makes Back look stuck: swap songs in place instead */
+ const f=$('sp').querySelector('iframe');if(f){let v=f.src;Object.defineProperty(f,'src',{configurable:true,get:()=>v,set:x=>{v=x;f.contentWindow.location.replace(x)}})}
+ if(pend){pend=false;c.play()}
  c.addListener('playback_update',e=>{const d=e.data;if(!d)return;playing=!d.isPaused;
   if(resume&&playing&&d.duration){const p=resume;resume=null;if(p<d.duration-5000)c.seek(p/1000)}else if(!resume)pos=d.position||0;
   if(d.duration&&!d.isPaused&&d.position<d.duration-1500)ended=false;
