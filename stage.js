@@ -65,6 +65,15 @@ if('IntersectionObserver' in window){
  if(nav.length){const n=new IntersectionObserver(es=>es.forEach(x=>{const a=nav.find(y=>y[1]===x.target)[0];if(x.isIntersecting)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}),{rootMargin:'-45% 0px -54% 0px'});nav.forEach(x=>n.observe(x[1]))}
 }
 
+/* ---------- slow light behind the page, numbers that count up ---------- */
+{const a=document.createElement('div');a.className='amb';a.setAttribute('aria-hidden','true');document.body.prepend(a)}
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;io.unobserve(x.target);
+  const el=x.target,full=el.textContent,t0=performance.now();el.style.fontVariantNumeric='tabular-nums';
+  const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/900)),e=1-Math.pow(1-k,4);el.textContent=k<1?full.replace(/\d+/g,n=>Math.round(n*e)):full;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
+ document.querySelectorAll('.strip strong').forEach(e=>io.observe(e));
+}
+
 if(host)return; /* a page inside the layer leaves the player and the curtain to the page below */
 
 /* ---------- page to page ---------- */
@@ -79,7 +88,7 @@ const stage=window.joeStage={async go(href,push=true){
  if(busy){next=[href,push];return}busy=true;
  try{
   C.querySelector('b').textContent=label(u);C.className='';C.getBoundingClientRect();C.className='in';
-  const closed=wait(rm?260:850);
+  const closed=wait(rm?260:600);
   if(clean(u)===HOME){
    await closed;if(push)history.pushState(null,'',u.href);
    if(layer){layer.remove();layer=null}below(false);document.title=TITLE;
@@ -94,7 +103,7 @@ const stage=window.joeStage={async go(href,push=true){
    if(layer)layer.remove();layer=f;f.title=title;document.title=title;below(true);f.classList.add('on');f.contentWindow.focus();
   }
   at=clean(u);
-  C.className='out';await wait(rm?300:700);C.className='';
+  C.className='out';await wait(rm?300:530);C.className='';
  }catch(e){location.href=u.href;return}
  busy=false;if(next){const n=next;next=null;stage.go(...n)}
 }};

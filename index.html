@@ -145,9 +145,9 @@ dialog#letter img{display:block;width:100%;height:auto}@media(min-width:700px) a
 .rec small{color:var(--soft);font-size:14px;display:block;margin-bottom:6px}
 .rec h3{margin-bottom:8px}.rec p{color:var(--soft);font-size:15.5px}
 .pk{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:22px}
-.pktabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line)}
+.pktabs{position:relative;display:flex;overflow-x:auto;border-bottom:1px solid var(--line)}
 .pktabs button{border:0;border-radius:0;flex:none;padding:0 18px;min-height:54px;color:var(--soft);border-bottom:2px solid transparent}
-.pktabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc2)}
+.pktabs button[aria-selected=true]{color:var(--ink)}.pktabs .ind{position:absolute;left:0;bottom:0;width:100px;height:2px;background:var(--acc2);transform-origin:0 50%;transition:transform .35s var(--ease)}
 .pkpanel{padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
 .pkpanel p{color:var(--soft)}.pkpanel h3{margin-bottom:10px}
 .pkpanel ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}.pkpanel li{margin-bottom:6px}
@@ -250,18 +250,18 @@ dialog#letter::backdrop,dialog#mailbox::backdrop{background-color:rgba(0,0,0,0);
 dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:var(--shade)}
 @starting-style{dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:rgba(0,0,0,0)}}
 @keyframes rise{from{opacity:0;transform:translateY(var(--rise))}}
-.opanel>*,.rec>*,#panel>div,.pkpanel>div{animation:rise .55s var(--ease) both}
+.opanel>*,.rec>*,#panel>div,.pkpanel>div{animation:rise .38s var(--ease) both}
 .opanel>:nth-child(2),.rec>:nth-child(2),#panel>div:nth-child(2),.pkpanel>div:nth-child(2){animation-delay:.05s}
 .opanel>:nth-child(3),.rec>:nth-child(3),.pkpanel>div:nth-child(3){animation-delay:.1s}
 .rec>:nth-child(n+4){animation-delay:.15s}
-.rv{opacity:0;transform:translateY(calc(var(--rise)*2));transition:opacity .8s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+.rv{opacity:0;transform:translateY(calc(var(--rise)*1.4));transition:opacity .45s var(--ease) var(--d,0s),transform .6s var(--ease) var(--d,0s),translate .3s var(--ease),border-color .25s,box-shadow .3s}
 .rv.in{opacity:1;transform:none}
 .oin path.run{stroke:var(--acc2);stroke-width:2.4;stroke-linecap:round}.oin path.run.rd{stroke-dasharray:4 4;stroke-linecap:butt}
-.osel{position:absolute;left:0;top:0;z-index:2;pointer-events:none;border-radius:11px;box-shadow:0 0 0 2px var(--acc2),0 8px 22px var(--glow);opacity:0;transition:transform .55s var(--ease),width .55s var(--ease),height .55s var(--ease),opacity .3s}
-.onode,.oband{transition:background-color .4s var(--ease),border-color .4s var(--ease),color .4s var(--ease)}
-.onode small{transition:color .4s var(--ease)}
+.osel{will-change:transform;position:absolute;left:0;top:0;z-index:2;pointer-events:none;border-radius:11px;box-shadow:0 0 0 2px var(--acc2),0 8px 22px var(--glow);opacity:0;transition:transform .38s var(--ease),width .38s var(--ease),height .38s var(--ease),opacity .3s}
+.onode,.oband{transition:background-color .22s,border-color .22s,color .22s,translate .3s var(--ease)}
+.onode small{transition:color .22s var(--ease)}
 </style>
-<link rel="stylesheet" href="stage.css?v=20261223b">
+<link rel="stylesheet" href="stage.css?v=20261223c">
 </head>
 <body>
 <a class="skip" href="#work">Skip to content</a>
@@ -552,8 +552,10 @@ const pk=[
 ];
 const signs=[['Sprints end with half the work \u201calmost done\u201d.',[1,4]],['Programmers wait on art, audio or UI nobody scheduled.',[2,1]],['The backlog doesn\u2019t match what the team is building.',[1,0]],['Nobody can say when the game launches, or what it must hit.',[5,2]],['We have an idea or GDD but no real plan yet.',[2]],['Something is wrong and we can\u2019t tell what.',[0]],['Nobody owns production day to day.',[4]],['Nobody is sure who owns what, or teams all work differently.',[3,0]]];
 const on=new Set();let cur=0;
-const showPk=i=>{cur=i;const x=pk[i];
- $('pktabs').innerHTML=pk.map((o,j)=>`<button role="tab" aria-selected="${j===i}" data-k="${j}">${esc(o.n)}</button>`).join('');
+let ind=null;
+const place=()=>{const b=$('pktabs').querySelector('[aria-selected=true]'),i=$('pktabs').querySelector('.ind');if(b&&i){ind=[b.offsetLeft,b.offsetWidth];i.style.transform=`translateX(${ind[0]}px) scaleX(${ind[1]/100})`}};
+const showPk=i=>{cur=i;const x=pk[i],from=ind;
+ $('pktabs').innerHTML=pk.map((o,j)=>`<button role="tab" aria-selected="${j===i}" data-k="${j}">${esc(o.n)}</button>`).join('')+`<i class="ind" aria-hidden="true"${from?` style="transform:translateX(${from[0]}px) scaleX(${from[1]/100})"`:''}></i>`;$('pktabs').querySelector('.ind').getBoundingClientRect();place();
  $('pkpanel').innerHTML=`<div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><p><b style="color:var(--ink)">Best when:</b> ${esc(x.best)}</p><div class="meta"><span>Typical length: ${esc(x.len)}</span></div></div><div><b>You keep</b><ul>${x.keep.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>`};
 /* starting point by logic, not click order: each sign maps to the package that fixes it; the start is the first needed package in priority order */
 const prim=[1,1,1,5,2,0,4,3];/* sign -> package: setup, setup, setup, launch, pre-production, audit, fractional producer, structure */
@@ -566,7 +568,7 @@ const score=()=>{$('n5').innerHTML=`<b>${pk.length}</b> packages${on.size?` · $
 $('signs').innerHTML=signs.map(([t],i)=>`<button aria-pressed="false" data-s="${i}">${esc(t)}</button>`).join('');
 $('signs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.s;on.has(i)?on.delete(i):on.add(i);b.setAttribute('aria-pressed',on.has(i));score()});
 $('pktabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showPk(+b.dataset.k)});
-showPk(0);score();
+showPk(0);score();addEventListener('resize',place);document.fonts&&document.fonts.ready.then(place);
 const steps=[['Intro call','30 minutes, free. Scope, availability, payment, where the project stands, team size and leads.'],['Read-only access','A few days with viewer access to your backlog, design docs and team channels.'],['Quick read','A one-page view: what works, the top 3 risks, and which package fits.'],['Proposal','Scope, deliverables, dates and engagement model in writing.'],['Kick-off','Agreed contacts on your side and a weekly check-in slot.']];
 $('steps').innerHTML=steps.map(([a,b],i)=>`<div><b><span>${i+1}.</span> ${esc(a)}</b><p>${esc(b)}</p></div>`).join('');
 const docs=[['Services sheet','Packages, deliverables, how I run production and how we start. 3 pages.','services.pdf','Yousef-Elyan-consulting-services.pdf',1],['Client guide','What happens from the first call to hand-over, the intake questions, and what you keep.','client-guide.pdf','Yousef-Elyan-client-guide.pdf'],['Studio self-check','Score your own studio on 40 production checks in 15 minutes.','studio-self-check.pdf','Studio-production-self-check.pdf']];
@@ -586,8 +588,8 @@ $('handles').addEventListener('click',async e=>{const b=e.target.closest('button
 {
 const sel='section .intro,.beyo>div,.beyc>article,.beyl,.strip .wrap>div,.offer>div,.qband blockquote,.qband .who,.idx,.method>div,.folds,.obs,.now>div,.tl>div,.pk,#handbook .btns,.handles>div';
 const els=[...document.querySelectorAll(sel)].filter(e=>e.getBoundingClientRect().top>innerHeight*.9);
-const sib=new Map();els.forEach(e=>{const p=e.parentElement,n=sib.get(p)||0;sib.set(p,n+1);e.style.setProperty('--d',Math.min(n,6)*0.07+'s');e.classList.add('rv')});
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+const sib=new Map();els.forEach(e=>{const p=e.parentElement,n=sib.get(p)||0;sib.set(p,n+1);e.style.setProperty('--d',Math.min(n,6)*0.045+'s');e.classList.add('rv')});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -4% 0px',threshold:.02});
 els.forEach(e=>io.observe(e));
 }
 /* OBS: how Joe structures a studio */
@@ -675,11 +677,11 @@ $('n6').innerHTML=`<b>${handles.length}</b> ways to reach me`;
 /* smooth wheel and anchor scrolling (native on touch); off for reduced motion */
 if(window.Lenis){
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const l=new Lenis({lerp:rm?.16:.06,wheelMultiplier:rm?1:.9,smoothWheel:true,allowNestedScroll:true,autoRaf:true});window.lenis=l;
- document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const id=a.getAttribute('href');const t=id==='#top'||id==='#'?0:document.querySelector(id);if(t===null)return;e.preventDefault();l.scrollTo(t,{offset:0,duration:rm?.6:1.4,easing:x=>1-Math.pow(1-x,4)});history.replaceState(null,'',id)});
+ const l=new Lenis({lerp:rm?.2:.13,wheelMultiplier:1,smoothWheel:true,allowNestedScroll:true,autoRaf:true});window.lenis=l;
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const id=a.getAttribute('href');const t=id==='#top'||id==='#'?0:document.querySelector(id);if(t===null)return;e.preventDefault();l.scrollTo(t,{offset:0,duration:rm?.5:.95,easing:x=>1-Math.pow(1-x,4)});history.replaceState(null,'',id)});
  document.querySelectorAll('dialog').forEach(d=>new MutationObserver(()=>d.open?l.stop():l.start()).observe(d,{attributes:true,attributeFilter:['open']}));
 }
 </script>
-<script src="stage.js?v=20261223b"></script>
+<script src="stage.js?v=20261223c"></script>
 </body>
 </html>
