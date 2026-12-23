@@ -11,9 +11,9 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="favicon-180.png">
 <meta property="og:title" content="joe. · Yousef Elyan">
-<meta property="og:description" content="Enterprise-grade production. Indie-speed delivery. What the best industries run on, brought to your studio.">
-<meta property="og:image" content="https://y-elyan.github.io/og-card.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="joe. Yousef Elyan, game production and project management consulting. Studio audits, production setup, live ops.">
+<meta property="og:description" content="I help game studios ship on time. Studio audits (40 checks, top 5 risks, a 30-day fix plan), production setup, and launch and live ops. Cairo, remote worldwide.">
+<meta property="og:image" content="https://y-elyan.github.io/og-card-2x.png">
+<meta property="og:image:width" content="2400"><meta property="og:image:height" content="1260"><meta property="og:image:alt" content="joe. Yousef Elyan, game production and project management consulting. Studio audits, production setup, live ops.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="joe.">
 <meta property="og:url" content="https://y-elyan.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -145,9 +145,9 @@ dialog#letter img{display:block;width:100%;height:auto}@media(min-width:700px) a
 .rec small{color:var(--soft);font-size:14px;display:block;margin-bottom:6px}
 .rec h3{margin-bottom:8px}.rec p{color:var(--soft);font-size:15.5px}
 .pk{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:22px}
-.pktabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line)}
+.pktabs{position:relative;display:flex;overflow-x:auto;border-bottom:1px solid var(--line)}
 .pktabs button{border:0;border-radius:0;flex:none;padding:0 18px;min-height:54px;color:var(--soft);border-bottom:2px solid transparent}
-.pktabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc2)}
+.pktabs button[aria-selected=true]{color:var(--ink)}.pktabs .ind{position:absolute;left:0;bottom:0;width:100px;height:2px;background:var(--acc2);transform-origin:0 50%;transition:transform .35s var(--ease)}
 .pkpanel{padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
 .pkpanel p{color:var(--soft)}.pkpanel h3{margin-bottom:10px}
 .pkpanel ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}.pkpanel li{margin-bottom:6px}
@@ -250,18 +250,18 @@ dialog#letter::backdrop,dialog#mailbox::backdrop{background-color:rgba(0,0,0,0);
 dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:var(--shade)}
 @starting-style{dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:rgba(0,0,0,0)}}
 @keyframes rise{from{opacity:0;transform:translateY(var(--rise))}}
-.opanel>*,.rec>*,#panel>div,.pkpanel>div{animation:rise .55s var(--ease) both}
+.opanel>*,.rec>*,#panel>div,.pkpanel>div{animation:rise .38s var(--ease) both}
 .opanel>:nth-child(2),.rec>:nth-child(2),#panel>div:nth-child(2),.pkpanel>div:nth-child(2){animation-delay:.05s}
 .opanel>:nth-child(3),.rec>:nth-child(3),.pkpanel>div:nth-child(3){animation-delay:.1s}
 .rec>:nth-child(n+4){animation-delay:.15s}
-.rv{opacity:0;transform:translateY(calc(var(--rise)*2));transition:opacity .8s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+.rv{opacity:0;transform:translateY(calc(var(--rise)*1.4));transition:opacity .45s var(--ease) var(--d,0s),transform .6s var(--ease) var(--d,0s),translate .3s var(--ease),border-color .25s,box-shadow .3s}
 .rv.in{opacity:1;transform:none}
 .oin path.run{stroke:var(--acc2);stroke-width:2.4;stroke-linecap:round}.oin path.run.rd{stroke-dasharray:4 4;stroke-linecap:butt}
-.osel{position:absolute;left:0;top:0;z-index:2;pointer-events:none;border-radius:11px;box-shadow:0 0 0 2px var(--acc2),0 8px 22px var(--glow);opacity:0;transition:transform .55s var(--ease),width .55s var(--ease),height .55s var(--ease),opacity .3s}
-.onode,.oband{transition:background-color .4s var(--ease),border-color .4s var(--ease),color .4s var(--ease)}
-.onode small{transition:color .4s var(--ease)}
+.osel{will-change:transform;position:absolute;left:0;top:0;z-index:2;pointer-events:none;border-radius:11px;box-shadow:0 0 0 2px var(--acc2),0 8px 22px var(--glow);opacity:0;transition:transform .38s var(--ease),width .38s var(--ease),height .38s var(--ease),opacity .3s}
+.onode,.oband{transition:background-color .22s,border-color .22s,color .22s,translate .3s var(--ease)}
+.onode small{transition:color .22s var(--ease)}
 </style>
-<link rel="stylesheet" href="stage.css?v=20261223a">
+<link rel="stylesheet" href="stage.css?v=20261223c">
 </head>
 <body>
 <a class="skip" href="#work">Skip to content</a>
@@ -278,7 +278,7 @@ dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:va
 <h1>hello, i'm <em>joe</em>.</h1>
 <div class="roles-line">i run <button id="rw" aria-live="polite">production</button><small>tap to change</small></div>
 <p class="slogan">Enterprise-grade production. <span>Indie-speed delivery.</span></p>
-<p class="sub">Yousef Elyan. <strong>What the best industries run on, brought to your studio.</strong> I bring what no studio has brought you before: production, design and project management in one seat, so your team ships on clean ground rules.</p>
+<p class="sub">Yousef Elyan. <strong>Production, design and project management in one seat.</strong></p><details class="mini"><summary>What that gives you</summary><p>What the best industries run on, brought to your studio. I bring what no studio has brought you before: three seats in one, so your team ships on clean ground rules.</p></details>
 <div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Intro%20call">Book a free intro call</a><a class="btn" href="#hire">See the services</a><a class="btn" href="services.pdf" target="_blank" rel="noopener">Download profile (PDF)</a></div>
 </div>
 <div class="board" aria-label="Interactive sample sprint board">
@@ -300,43 +300,46 @@ dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:va
 <div><strong>15+</strong><span>projects delivered at Solaria Interactive</span></div>
 <div><strong>160+</strong><span>people who have worked under me, from IBM to the studios I run</span></div>
 </div></div>
-<div class="wrap offer"><div><small>Start here</small><h3>A production audit, in 1 to 2 weeks</h3><p>I score how your studio plans, tracks and ships against 40 checks, then hand back the top five risks and a 30-day fix plan your team can run without me. Scope and fee are agreed together on a free intro call.</p></div><div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Intro%20call">Book a free intro call</a><a class="btn" href="#hire">See all six packages</a></div></div>
+<div class="wrap offer"><div><small>Start here</small><h3>A production audit, in 1 to 2 weeks</h3><p>Your top five risks and a 30-day fix plan.</p><details class="mini"><summary>How it works</summary><p>I score how your studio plans, tracks and ships against 40 checks, then hand back the top five risks and a 30-day fix plan your team can run without me. Scope and fee are agreed together on a free intro call.</p></details></div><div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Intro%20call">Book a free intro call</a><a class="btn" href="#hire">See all six packages</a></div></div>
+
+<div class="wrap allbar"><span>This is the short version. Tap any <i>+</i> for the detail.</span><button id="all" type="button" aria-pressed="false">Open everything</button></div>
 
 <section id="hire"><div class="wrap">
 <div class="head"><h2>the <em>services</em>.</h2><span class="num" id="n5"></span></div>
-<p class="intro">I help game studios ship on time by running, fixing or setting up their production, mostly for teams of about 5 to 60 people on Roblox, mobile or PC. Tick what sounds like your studio and I'll show you where to start. Not a game studio? See <a href="#beyond">beyond games</a>.</p>
-<div class="fit">
+<p class="intro">I help game studios ship on time by running, fixing or setting up their production. Mostly teams of 5 to 60 on Roblox, mobile or PC. Not a game studio? See <a href="#beyond">beyond games</a>.</p>
+<div class="pk"><div class="pktabs" role="tablist" id="pktabs"></div><div class="pkpanel" id="pkpanel" role="tabpanel"></div></div>
+<div class="folds">
+<details class="fold"><summary><b>Not sure which one? Tick what sounds like you</b><span>8 signs</span></summary><div class="fb"><div class="fit">
 <div class="signs" id="signs" role="group" aria-label="Signs your studio needs help"></div>
 <div class="rec" id="rec" aria-live="polite"></div>
-</div>
-<div class="pk"><div class="pktabs" role="tablist" id="pktabs"></div><div class="pkpanel" id="pkpanel" role="tabpanel"></div></div>
-<p class="note"><b>Studio recovery</b> can be added to any package when a game is in trouble: stabilise, talk to every developer, diagnose the drop, re-scope by cost against impact, re-staff on honest written terms, fix monetisation, and take a written continue, pivot or wind-down decision after six weeks.</p>
-<h3 class="sub3">How an engagement starts</h3>
-<div class="steps" id="steps"></div>
-<div class="models" id="models"></div>
-<div class="docs" id="docs"></div></div></section>
+</div></div></details>
+<details class="fold"><summary><b>How an engagement starts</b><span>5 steps</span></summary><div class="fb"><div class="steps" id="steps"></div></div></details>
+<details class="fold"><summary><b>Ways to pay</b><span>3 models</span></summary><div class="fb"><div class="models" id="models"></div></div></details>
+<details class="fold"><summary><b>Is the game already in trouble?</b><span>studio recovery</span></summary><div class="fb"><p class="note"><b>Studio recovery</b> can be added to any package when a game is in trouble: stabilise, talk to every developer, diagnose the drop, re-scope by cost against impact, re-staff on honest written terms, fix monetisation, and take a written continue, pivot or wind-down decision after six weeks.</p></div></details>
+<details class="fold"><summary><b>Take it with you</b><span>3 PDFs</span></summary><div class="fb"><div class="docs" id="docs"></div></div></details>
+</div></div></section>
 
 <section id="beyond" class="bey"><div class="wrap">
 <div class="head"><h2>beyond <em>games</em>.</h2><span class="num"><b>3</b> cases outside games</span></div>
-<p class="intro">Not a game studio? I also take on project management for any team that has to ship on time: setting up how projects are run, keeping delivery on track, and rolling out the tools that hold it together.</p>
+<p class="intro">Not a game studio? I also take on project management for any team that has to ship on time.</p><details class="mini"><summary>What that covers</summary><p>Setting up how projects are run, keeping delivery on track, and rolling out the tools that hold it together.</p></details>
 <div class="beyo">
-<div><b>PMO and process setup</b><p>A project management function built from zero: structure, roles, workflows, templates and standards, plus training for the people who run it.</p></div>
-<div><b>Delivery and governance</b><p>Sprint and milestone plans, reporting lines, status reporting to owners and stakeholders, and requirements kept visible to everyone.</p></div>
-<div><b>Risks and dependencies</b><p>Dependencies mapped across teams before work starts, blockers removed early, and conflicts resolved before they cost a deadline.</p></div>
-<div><b>Systems and tool rollouts</b><p>ERP implementation, Jira setup and automation, and moving manual operations onto digital processes, with cost tracking and documentation kept up.</p></div>
+<div><details class="mini"><summary><b>PMO and process setup</b></summary><p>A project management function built from zero: structure, roles, workflows, templates and standards, plus training for the people who run it.</p></details></div>
+<div><details class="mini"><summary><b>Delivery and governance</b></summary><p>Sprint and milestone plans, reporting lines, status reporting to owners and stakeholders, and requirements kept visible to everyone.</p></details></div>
+<div><details class="mini"><summary><b>Risks and dependencies</b></summary><p>Dependencies mapped across teams before work starts, blockers removed early, and conflicts resolved before they cost a deadline.</p></details></div>
+<div><details class="mini"><summary><b>Systems and tool rollouts</b></summary><p>ERP implementation, Jira setup and automation, and moving manual operations onto digital processes, with cost tracking and documentation kept up.</p></details></div>
 </div>
 <div class="beyc">
-<article><small>IBM · e-commerce</small><h3>Style<span class="ar">ك</span>, an e-commerce app</h3><p>Project Manager Intern on a product built by 50 interns across squads, to market standards, in a summer.</p><ul><li>Designed the cross-squad workflow so squads worked in parallel</li><li>Owned the sprint schedule and reporting lines</li><li>Ran sprint planning with the business analyst leads and architecture workshops with the lead architect</li><li>Built the product backlog and Jira work breakdown with the batch</li><li>Prototyped an AI-assisted Scrum workflow</li></ul></article>
-<article><small>Smart Construction · ERP</small><h3>Odoo ERP implementation</h3><p>Associate Project Manager, Sep 2026 to now, on the Odoo rollout and the move of company operations to digital processes.</p><ul><li>Assigned PM for the Odoo ERP implementation</li><li>Digitising the company’s operations processes</li><li>Came in knowing the operations: a year there first as an accounting intern, on inventory audits, usage and cost analysis, site logs with engineers and PMs, and cheque tracking with the treasury</li></ul></article>
-<article><small>Solaria Interactive · PMO</small><h3>A PM department from zero</h3><p>As Head Project Manager I founded the project management department and set the standards the whole company now uses.</p><ul><li>All workflows, templates and standards, company-wide</li><li>Trained junior project managers on company policy</li><li>Coordinated between ownership, clients and department heads</li><li>Wrote the CEO- and COO-approved PM Program Paper and Development Handbook</li><li>Moved issue tracking into Jira with end-to-end automation</li></ul></article>
+<article><small>IBM · e-commerce</small><h3>Style<span class="ar">ك</span>, an e-commerce app</h3><p>Project Manager Intern on a product built by 50 interns across squads, to market standards, in a summer.</p><details class="mini"><summary>What I did</summary><ul><li>Designed the cross-squad workflow so squads worked in parallel</li><li>Owned the sprint schedule and reporting lines</li><li>Ran sprint planning with the business analyst leads and architecture workshops with the lead architect</li><li>Built the product backlog and Jira work breakdown with the batch</li><li>Prototyped an AI-assisted Scrum workflow</li></ul></details></article>
+<article><small>Smart Construction · ERP</small><h3>Odoo ERP implementation</h3><p>Associate Project Manager, Sep 2026 to now, on the Odoo rollout and the move of company operations to digital processes.</p><details class="mini"><summary>What I did</summary><ul><li>Assigned PM for the Odoo ERP implementation</li><li>Digitising the company’s operations processes</li><li>Came in knowing the operations: a year there first as an accounting intern, on inventory audits, usage and cost analysis, site logs with engineers and PMs, and cheque tracking with the treasury</li></ul></details></article>
+<article><small>Solaria Interactive · PMO</small><h3>A PM department from zero</h3><p>As Head Project Manager I founded the project management department and set the standards the whole company now uses.</p><details class="mini"><summary>What I did</summary><ul><li>All workflows, templates and standards, company-wide</li><li>Trained junior project managers on company policy</li><li>Coordinated between ownership, clients and department heads</li><li>Wrote the CEO- and COO-approved PM Program Paper and Development Handbook</li><li>Moved issue tracking into Jira with end-to-end automation</li></ul></details></article>
 </div>
 <div class="beyl"><p>The method doesn’t change between a game and a business: <em>one source of truth</em> for the work, dependencies planned ahead, and acceptance criteria on every task. Only the vocabulary does.</p><div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Project%20management%20intro%20call">Book a free intro call</a><a class="btn" href="https://www.linkedin.com/in/yousefelyan" target="_blank" rel="noopener">Full history on LinkedIn ↗</a></div></div>
 </div></section>
 
 <section id="structure"><div class="wrap">
 <div class="head"><h2>the <em>structure</em>.</h2><span class="num" id="n2"></span></div>
-<p class="intro">My organisation breakdown structure. I sit in three seats, each with its own remit: consultant, head of production and project manager. Every role has one named owner, squads own whole systems, and discipline leads set the quality bar. Tap any role to see what it owns and produces.</p>
-<div class="obs"><div class="bar"><b>studio OBS · tap a role<span class="swipe"> · swipe sideways</span></b><div class="seg" role="group" aria-label="Studio size"><button id="obsFull" aria-pressed="true">Full studio</button><button id="obsSmall" aria-pressed="false">Small team</button></div></div>
+<p class="intro">Who owns what in a studio I run. Tap a role to see its job, or switch to the full studio.</p><details class="mini"><summary>How I set it up</summary><p>This is my organisation breakdown structure. I sit in three seats, each with its own remit: consultant, head of production and project manager. Every role has one named owner, squads own whole systems, and discipline leads set the quality bar.</p></details>
+<div class="obs"><div class="bar"><b>studio OBS · tap a role<span class="swipe"> · swipe sideways</span></b><div class="seg" role="group" aria-label="Studio size"><button id="obsSmall" aria-pressed="true">Small team</button><button id="obsFull" aria-pressed="false">Full studio</button></div></div>
 <div class="hats" id="hats" role="group" aria-label="My seats"></div><div class="obsg"><div class="otree"><div class="oin" id="oin"></div></div><div class="opanel" id="opanel" aria-live="polite"></div></div>
 <div class="olegend"><span>delivery and reporting</span><span class="d">advises or sets the quality bar</span></div></div>
 </div></section>
@@ -346,10 +349,7 @@ dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:va
 <div class="list" role="tablist" id="list"></div>
 <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
 </div>
-<div class="caps">
-<div class="caps-head"><h3>everything I can take on</h3><div class="capf" id="capf" role="group" aria-label="Filter by area"></div></div>
-<div class="capgrid" id="capgrid"></div>
-</div>
+<div class="folds"><details class="fold"><summary><b>Everything I can take on</b><span><i id="capn"></i></span></summary><div class="fb"><div class="caps-head"><div class="capf" id="capf" role="group" aria-label="Filter by area"></div></div><div class="capgrid" id="capgrid"></div></div></details></div>
 </div></section>
 
 <div class="qband"><div class="wrap"><blockquote>Yousef is, without question, the kind of leader who uplifts those around him.</blockquote><div class="who"><span><b>Founder &amp; CEO, Solaria Interactive</b> · recommendation letter, Oct 2025</span><button class="letterbtn" type="button">Read the full letter</button></div></div></div>
@@ -358,28 +358,28 @@ dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:va
 <section id="path"><div class="wrap">
 <div class="head"><h2>the <em>path</em>.</h2><span class="num" id="n3"></span></div>
 <div class="now" id="now"></div>
-<div class="tl" id="tl"></div>
+<div class="folds"><details class="fold"><summary><b>Before that</b><span>6 roles</span></summary><div class="fb"><div class="tl" id="tl"></div></div></details></div>
 </div></section>
 
 <section id="method"><div class="wrap">
 <div class="head"><h2>how i <em>work</em>.</h2><span class="num" id="n4"></span></div>
-<p class="intro">Production, design and project management are usually three separate seats. I cover all three: I own the planning, analysis and design phase and scale it up as the project grows.</p>
+<p class="intro">Three seats, usually three people. I cover all of them.</p><details class="mini"><summary>What that means</summary><p>Production, design and project management are usually separate. I own the planning, analysis and design phase and scale it up as the project grows.</p></details>
 <div class="method" id="mlist"></div>
-<div class="games"><b>See the work for yourself</b><div class="svc" id="games"></div></div>
+<div class="folds"><details class="fold"><summary><b>See the work for yourself</b><span>14 games &amp; groups</span></summary><div class="fb"><div class="svc" id="games"></div></div></details></div>
 </div></section>
 
 
 
 <section id="handbook"><div class="wrap">
-<div class="head"><h2>the <em>playbook</em>.</h2><span class="num"><b>10</b> / 10 chapters</span></div>
-<p class="intro">I run and audit studios with one production playbook, written to work at any studio size. These are its chapters. The full playbook, fitted to your studio, comes with every engagement.</p>
-<div class="hbk" id="hbk"></div>
+<div class="head"><h2>the <em>playbook</em>.</h2><span class="num"><b>10</b> chapters</span></div>
+<p class="intro">One production playbook for running and auditing studios of any size. The full version, fitted to your studio, comes with every engagement.</p>
+<div class="folds"><details class="fold"><summary><b>See what’s inside</b><span>10 chapters</span></summary><div class="fb"><div class="hbk" id="hbk"></div></div></details></div>
 <div class="btns"><a class="btn main" href="method/">Read my method</a><a class="btn" href="mailto:yousefelyan411@gmail.com?subject=Intro%20call">Book a free intro call</a></div>
 </div></section>
 
 <section id="contact"><div class="wrap">
 <div class="head"><h2>say <em>hi</em>.</h2><span class="num" id="n6"></span></div>
-<p class="intro">Want an intro call? Email or message me on Discord with your studio, your game and what's slowing you down. I reply within a day (Cairo time, UTC+2).</p>
+<p class="intro">Send me your studio, your game and what's slowing you down. I reply within a day (Cairo time, UTC+2).</p>
 <div class="handles" id="handles"></div>
 </div></section>
 
@@ -487,12 +487,13 @@ const caps=[
 const cats=['All',...new Set(caps.map(c=>c[0]))];let cf='All';
 const drawCaps=()=>{$('capf').innerHTML=cats.map(c=>`<button aria-pressed="${c===cf}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
  $('capgrid').innerHTML=caps.filter(c=>cf==='All'||c[0]===cf).map(([a,b,d])=>`<div class="cap"><span>${esc(a)}</span><b>${esc(b)}</b><p>${esc(d)}</p></div>`).join('')};
-$('capf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cf=b.dataset.c;drawCaps()}});drawCaps();
-let w=0,open3=false;
+$('capf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cf=b.dataset.c;drawCaps()}});drawCaps();$('capn').textContent=`${caps.length} things, ${cats.length-1} areas`;
+let w=0,open3=false,story=false;
 const pad=n=>String(n).padStart(2,'0');
 const showWork=()=>{const x=work[w];$('n1').innerHTML=`<b>${pad(w+1)}</b> / ${pad(work.length)} things I\u2019ve done`;
  if(w>=3)open3=true;$('list').innerHTML=work.map((o,i)=>(i<3||open3)?`<button role="tab" aria-selected="${i===w}" data-i="${i}"><span>${esc(o.t)}${o.k?`<span class="key">${esc(o.k)}</span>`:''}</span><span>${pad(i+1)}</span></button>`:'').join('')+(open3?'':`<button class="more" id="more" type="button">+ ${work.length-3} more things I’ve done</button>`);
- $('panel').innerHTML=`<div><div class="tag">${esc(x.tag)}</div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="pn"><button id="prev">← Prev</button><button id="next">Next →</button><span>${pad(w+1)} / ${pad(work.length)}</span></div></div><div><ul>${x.spec.map(([a,b])=>`<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('')}</ul>${x.u?`<a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.l)} ↗</a>`:''}</div>`;
+ $('panel').innerHTML=`<div><div class="tag">${esc(x.tag)}</div><h3>${esc(x.t)}</h3><details class="mini"${story?' open':''}><summary>Read the full story</summary><p>${esc(x.d)}</p></details><div class="pn"><button id="prev">← Prev</button><button id="next">Next →</button><span>${pad(w+1)} / ${pad(work.length)}</span></div></div><div><ul>${x.spec.map(([a,b])=>`<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('')}</ul>${x.u?`<a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.l)} ↗</a>`:''}</div>`;
+ $('panel').querySelector('details').addEventListener('toggle',e=>{story=e.target.open});
  $('prev').addEventListener('click',()=>{w=(w+work.length-1)%work.length;showWork()});
  $('next').addEventListener('click',()=>{w=(w+1)%work.length;showWork()})};
 $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='more'){open3=true;showWork();return}w=+b.dataset.i;showWork()});
@@ -518,7 +519,7 @@ const past=[
  ['Jan – Feb 2026','Texas Regional Judge, Business Professionals of America','Scored and coached visual design teams on their branding packages.'],
  ['2024 – 2026','Finance internships, Concrete Plus and Smart Construction','Inventory audits, usage and cost analysis, site logs and cheque tracking.']
 ];
-$('now').innerHTML=now.map(r=>`<div><span class="org">${esc(r.org)}</span><b>${esc(r.t)}</b>${r.d?`<p>${esc(r.d)}</p>`:''}<small>${esc(r.w)}</small>${r.u?`<a class="go" href="${esc(r.u)}"${r.u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(r.l)} ↗</a>`:''}</div>`).join('');
+$('now').innerHTML=now.map(r=>`<div><span class="org">${esc(r.org)}</span><b>${esc(r.t)}</b><small>${esc(r.w)}</small><details class="mini"><summary>What I do</summary>${r.d?`<p>${esc(r.d)}</p>`:''}${r.u?`<a class="go" href="${esc(r.u)}"${r.u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(r.l)} ↗</a>`:''}</details></div>`).join('');
 $('tl').innerHTML=past.map(([a,b,c,u,l,x])=>`<div><i>${esc(a)}</i><span><b>${esc(b)}</b>${c?`<p>${esc(c)}</p>`:''}<span class="links2">${x?`<button class="letterbtn" type="button">Read the CEO’s recommendation letter</button>`:''}${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`:''}</span></span></div>`).join('');
 const dlg=$('letter');document.addEventListener('click',e=>{if(e.target.closest('.letterbtn')){dlg.showModal();dlg.focus({preventScroll:true})}if(e.target.closest('#closel')||e.target===dlg)dlg.close()});
 
@@ -534,7 +535,7 @@ const method=[
  ['Technical literacy','I speak modelling, animation, programming and system design without being a hands-on developer, and I build internal tools with AI-assisted coding backed by proper architecture.'],
  ['Detailed, then simple','I start detailed, sometimes overcomplicated, to find out how the team should really run. Then I simplify until the work feels seamless.']
 ];
-$('mlist').innerHTML=method.map(([a,b])=>`<div><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('');
+$('mlist').innerHTML=method.map(([a,b])=>`<div><details class="mini"><summary><b>${esc(a)}</b></summary><p>${esc(b)}</p></details></div>`).join('');
 const proof=[['Solaria Interactive and studios I\u2019ve run',[['Kaiju Revolution','https://www.roblox.com/games/17253714789/Kaiju-Revolution'],['CyberNet BETA','https://www.roblox.com/games/94098365156148/CyberNet-BETA'],['Titanage REVAMP','https://www.roblox.com/communities/672765555/Titanage-REVAMP'],['Nocturnal Studios','https://www.roblox.com/communities/7421064']]],
  ['Other studios I project-manage',[['Escape from Roblox (EFR)','https://www.roblox.com/games/131734762450209/EFR'],['Noobly Studios','https://www.roblox.com/communities/35288134'],['OATHCROWN','https://www.roblox.com/communities/15749575/OATHCROWN']]],
  ['Willzic Productions, games I run live ops for',[['Urban Graffiti','https://www.roblox.com/games/124675142564227/Urban-Graffiti'],['A Very Deep Pool','https://www.roblox.com/games/16539629369/A-Very-Deep-Pool'],['Get Chased by Hulk','https://www.roblox.com/games/101527854251487/Get-Chased-by-Hulk'],['Roller Life','https://www.roblox.com/games/80379629003961/Roller-Life'],['Dress My Room','https://www.roblox.com/games/97346690830559/Dress-My-Room'],['Project Clutch Up','https://www.roblox.com/games/90861052496961/Project-Clutch-Up'],['Top Corner Free Kick','https://www.roblox.com/games/75402278775496/Top-Corner-Free-Kick']]]];
@@ -551,21 +552,23 @@ const pk=[
 ];
 const signs=[['Sprints end with half the work \u201calmost done\u201d.',[1,4]],['Programmers wait on art, audio or UI nobody scheduled.',[2,1]],['The backlog doesn\u2019t match what the team is building.',[1,0]],['Nobody can say when the game launches, or what it must hit.',[5,2]],['We have an idea or GDD but no real plan yet.',[2]],['Something is wrong and we can\u2019t tell what.',[0]],['Nobody owns production day to day.',[4]],['Nobody is sure who owns what, or teams all work differently.',[3,0]]];
 const on=new Set();let cur=0;
-const showPk=i=>{cur=i;const x=pk[i];
- $('pktabs').innerHTML=pk.map((o,j)=>`<button role="tab" aria-selected="${j===i}" data-k="${j}">${esc(o.n)}</button>`).join('');
+let ind=null;
+const place=()=>{const b=$('pktabs').querySelector('[aria-selected=true]'),i=$('pktabs').querySelector('.ind');if(b&&i){ind=[b.offsetLeft,b.offsetWidth];i.style.transform=`translateX(${ind[0]}px) scaleX(${ind[1]/100})`}};
+const showPk=i=>{cur=i;const x=pk[i],from=ind;
+ $('pktabs').innerHTML=pk.map((o,j)=>`<button role="tab" aria-selected="${j===i}" data-k="${j}">${esc(o.n)}</button>`).join('')+`<i class="ind" aria-hidden="true"${from?` style="transform:translateX(${from[0]}px) scaleX(${from[1]/100})"`:''}></i>`;$('pktabs').querySelector('.ind').getBoundingClientRect();place();
  $('pkpanel').innerHTML=`<div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><p><b style="color:var(--ink)">Best when:</b> ${esc(x.best)}</p><div class="meta"><span>Typical length: ${esc(x.len)}</span></div></div><div><b>You keep</b><ul>${x.keep.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>`};
 /* starting point by logic, not click order: each sign maps to the package that fixes it; the start is the first needed package in priority order */
 const prim=[1,1,1,5,2,0,4,3];/* sign -> package: setup, setup, setup, launch, pre-production, audit, fractional producer, structure */
 const ORDER=[0,2,4,3,1,5];/* audit, pre-production, fractional producer, structure & workflows, setup, launch */
 const why=['You can\u2019t fix what you haven\u2019t measured: the audit finds where it really breaks.','The work leaks in the backlog and the sprint rhythm, so that\u2019s where to fix first.','Nothing else sticks without a plan to build against.','Ownership and workflows come before tools and backlogs.','Someone has to own production before anything else can change.','Your pipeline works; what\u2019s missing is launch targets and go/no-go gates.'];/* indexed by package */
 const plan=set=>{const need=new Set([...set].map(i=>prim[i]));if(set.has(5)||need.size>=3)need.add(0);return ORDER.filter(p=>need.has(p))};
-const score=()=>{$('n5').innerHTML=`<b>${on.size}</b> / ${signs.length} signs ticked · ${pk.length} packages`;const seq=plan(on),best=seq[0];
- $('rec').innerHTML=on.size?`<small>Based on ${on.size} sign${on.size>1?'s':''}, start with</small><h3>${esc(pk[best].n)}</h3><p>${esc(pk[best].d)}</p><p class="why"><b>Why first:</b> ${esc(why[best])}</p>${seq.length>1?`<ol class="then">${seq.slice(1).map(p=>`<li><span>then</span>${esc(pk[p].n)}</li>`).join('')}</ol>`:''}${best===0&&on.size>=3?`<p class="why">If the game is already losing players or people, add <b>studio recovery</b> to the audit.</p>`:''}<div class="btns"><button id="see">See what you get</button><a class="btn main" href="#contact">Book an intro call</a></div>`:`<small>Your best starting point</small><h3>Tick a sign on the left</h3><p>Six packages, taken alone or combined. Every one ends with things your studio keeps and can run without me.</p>`;
+const score=()=>{$('n5').innerHTML=`<b>${pk.length}</b> packages${on.size?` · ${on.size} signs ticked`:''}`;const seq=plan(on),best=seq[0];
+ $('rec').innerHTML=on.size?`<small>Based on ${on.size} sign${on.size>1?'s':''}, start with</small><h3>${esc(pk[best].n)}</h3><p>${esc(pk[best].d)}</p><p class="why"><b>Why first:</b> ${esc(why[best])}</p>${seq.length>1?`<ol class="then">${seq.slice(1).map(p=>`<li><span>then</span>${esc(pk[p].n)}</li>`).join('')}</ol>`:''}${best===0&&on.size>=3?`<p class="why">If the game is already losing players or people, add <b>studio recovery</b> to the audit.</p>`:''}<div class="btns"><button id="see">See what you get</button><a class="btn main" href="#contact">Book an intro call</a></div>`:`<small>Your best starting point</small><h3>Tick a sign</h3><p>Six packages, taken alone or combined. Every one ends with things your studio keeps and can run without me.</p>`;
  if(on.size){$('see').addEventListener('click',()=>{showPk(best);(window.lenis?lenis.scrollTo($('pktabs'),{offset:-innerHeight/3,duration:1}):$('pktabs').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}))});showPk(best)}};
 $('signs').innerHTML=signs.map(([t],i)=>`<button aria-pressed="false" data-s="${i}">${esc(t)}</button>`).join('');
 $('signs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.s;on.has(i)?on.delete(i):on.add(i);b.setAttribute('aria-pressed',on.has(i));score()});
 $('pktabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showPk(+b.dataset.k)});
-showPk(0);score();
+showPk(0);score();addEventListener('resize',place);document.fonts&&document.fonts.ready.then(place);
 const steps=[['Intro call','30 minutes, free. Scope, availability, payment, where the project stands, team size and leads.'],['Read-only access','A few days with viewer access to your backlog, design docs and team channels.'],['Quick read','A one-page view: what works, the top 3 risks, and which package fits.'],['Proposal','Scope, deliverables, dates and engagement model in writing.'],['Kick-off','Agreed contacts on your side and a weekly check-in slot.']];
 $('steps').innerHTML=steps.map(([a,b],i)=>`<div><b><span>${i+1}.</span> ${esc(a)}</b><p>${esc(b)}</p></div>`).join('');
 const docs=[['Services sheet','Packages, deliverables, how I run production and how we start. 3 pages.','services.pdf','Yousef-Elyan-consulting-services.pdf',1],['Client guide','What happens from the first call to hand-over, the intake questions, and what you keep.','client-guide.pdf','Yousef-Elyan-client-guide.pdf'],['Studio self-check','Score your own studio on 40 production checks in 15 minutes.','studio-self-check.pdf','Studio-production-self-check.pdf']];
@@ -579,12 +582,14 @@ $('handles').innerHTML=handles.map(([a,b,c],i)=>`<div><b>${esc(a)}</b>${c?`<a hr
 $('handles').addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;try{await navigator.clipboard.writeText(+b.dataset.c<2?handles[+b.dataset.c][1]:handles[+b.dataset.c][2]);b.textContent='Copied'}catch{b.textContent=handles[+b.dataset.c][1]}setTimeout(()=>b.textContent=+b.dataset.c<2?'Copy':'Copy link',1800)});
 
 
+/* open everything / back to the short version */
+{const b=$('all');b.addEventListener('click',()=>{const o=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',o);b.textContent=o?'Back to the short version':'Open everything';document.querySelectorAll('details').forEach(d=>d.open=o)})}
 /* scroll reveal */
 {
-const sel='section .intro,.beyo>div,.beyc>article,.beyl,.strip .wrap>div,.offer>div,.qband blockquote,.qband .who,.idx,.caps-head,.capgrid,.method>div,.games,.obs,.now>div,.tl>div,.fit,.pk,.note,.sub3,.steps>div,.models,.docs>*,.hbk,#handbook .btns,.handles>div';
+const sel='section .intro,.beyo>div,.beyc>article,.beyl,.strip .wrap>div,.offer>div,.qband blockquote,.qband .who,.idx,.method>div,.folds,.obs,.now>div,.tl>div,.pk,#handbook .btns,.handles>div';
 const els=[...document.querySelectorAll(sel)].filter(e=>e.getBoundingClientRect().top>innerHeight*.9);
-const sib=new Map();els.forEach(e=>{const p=e.parentElement,n=sib.get(p)||0;sib.set(p,n+1);e.style.setProperty('--d',Math.min(n,6)*0.07+'s');e.classList.add('rv')});
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+const sib=new Map();els.forEach(e=>{const p=e.parentElement,n=sib.get(p)||0;sib.set(p,n+1);e.style.setProperty('--d',Math.min(n,6)*0.045+'s');e.classList.add('rv')});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -4% 0px',threshold:.02});
 els.forEach(e=>io.observe(e));
 }
 /* OBS: how Joe structures a studio */
@@ -616,7 +621,7 @@ const M={
  small:{rows:[[['sown','con']],[['sprod']],[['ssq']]],me:['con','sprod'],links:[['sown','sprod'],['con','sprod',1],['sprod','ssq']],
   squads:[['Programmer',['code']],['Modeler',['model']],['Animator',['anim']],['UI artist',['UI']],['QA',['part-time']]]}
 };
-let mode='full',sel='hop';
+let mode='small',sel='sprod',more=false;
 const oin=$('oin');
 const isMe=id=>M[mode].me.includes(id);
 const node=id=>{const [t,sub]=N[id];return `<button class="onode${isMe(id)?' me':''}" data-o="${id}" aria-pressed="${sel===id}">${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</button>`};
@@ -633,7 +638,7 @@ const lines=(anim)=>{const r=oin.getBoundingClientRect();const pos=id=>oin.query
  runs.forEach((pth,i)=>{const len=pth.getTotalLength();if(pth.classList.contains('rd')){pth.style.opacity=anim?0:1;if(anim){pth.getBoundingClientRect();pth.style.transition=`opacity .5s var(--ease) ${.1+i*.08}s`;pth.style.opacity=1}return}
   pth.style.strokeDasharray=len;pth.style.strokeDashoffset=anim?len:0;if(anim){pth.getBoundingClientRect();pth.style.transition=`stroke-dashoffset .6s cubic-bezier(.65,0,.35,1) ${(act[i][1]===sel?0:.35)+i*.04}s`;pth.style.strokeDashoffset=0}});
  const os=oin.querySelector('.osel'),n=oin.querySelector(`[data-o="${sel}"]`);if(os&&n){const b=n.getBoundingClientRect();os.style.width=b.width+'px';os.style.height=b.height+'px';os.style.transform=`translate3d(${b.left-r.left}px,${b.top-r.top}px,0)`;os.style.opacity=1;if(!anim){os.style.transition='none';os.getBoundingClientRect();os.style.transition=''}}};
-const panel=()=>{const [t,sub,own,rep,bl,pr,gv]=N[sel];const ids=M[mode].rows.flat(2);$('n2').innerHTML=`<b>${String(ids.indexOf(sel)+1).padStart(2,'0')}</b> / ${String(ids.length).padStart(2,'0')} roles · ${esc(t)}`;$('opanel').innerHTML=`<small>${isMe(sel)?'my seat · '+esc(sub||''):esc(sub||'role')}</small><h3>${esc(t)}</h3><dl><div><dt>Owns</dt><dd>${esc(own)}</dd></div><div><dt>Reports to</dt><dd>${esc(rep)}</dd></div><div><dt>On the backlog</dt><dd>${esc(bl)}</dd></div><div><dt>Produces</dt><dd>${esc(pr)}</dd></div>${gv?`<div class="gv"><dt>${isMe(sel)?'What this seat gives':'Gives me'}</dt><dd>${esc(gv)}</dd></div>`:''}</dl>`;
+const panel=()=>{const [t,sub,own,rep,bl,pr,gv]=N[sel];const ids=M[mode].rows.flat(2);$('n2').innerHTML=`<b>${String(ids.indexOf(sel)+1).padStart(2,'0')}</b> / ${String(ids.length).padStart(2,'0')} roles · ${esc(t)}`;$('opanel').innerHTML=`<small>${isMe(sel)?'my seat · '+esc(sub||''):esc(sub||'role')}</small><h3>${esc(t)}</h3><p class="own">${esc(own)}</p><details class="mini"${more?' open':''}><summary>Reports to, produces, gives</summary><dl><div><dt>Reports to</dt><dd>${esc(rep)}</dd></div><div><dt>On the backlog</dt><dd>${esc(bl)}</dd></div><div><dt>Produces</dt><dd>${esc(pr)}</dd></div>${gv?`<div class="gv"><dt>${isMe(sel)?'What this seat gives':'Gives me'}</dt><dd>${esc(gv)}</dd></div>`:''}</dl></details>`;$('opanel').querySelector('details').addEventListener('toggle',e=>{more=e.target.open});
  document.querySelectorAll('#hats button').forEach(h=>h.setAttribute('aria-pressed',h.dataset.h===sel))};
 const draw=()=>{oin.innerHTML='<svg aria-hidden="true"></svg><i class="osel" aria-hidden="true"></i>'+M[mode].rows.map((row,ri)=>`<div class="orow${ri===M[mode].compact?' cmp':''}">${row.map(g=>`<div class="grp">${g.map(id=>(id==='sq'||id==='ssq')?band(id):node(id)).join('')}</div>`).join('')}</div>`).join('');
  $('hats').innerHTML='<span>my seats</span>'+M[mode].me.map(id=>`<button data-h="${id}" aria-pressed="${sel===id}">${esc(N[id][0])}</button>`).join('');panel();requestAnimationFrame(()=>lines(true))};
@@ -672,11 +677,11 @@ $('n6').innerHTML=`<b>${handles.length}</b> ways to reach me`;
 /* smooth wheel and anchor scrolling (native on touch); off for reduced motion */
 if(window.Lenis){
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const l=new Lenis({lerp:rm?.16:.06,wheelMultiplier:rm?1:.9,smoothWheel:true,allowNestedScroll:true,autoRaf:true});window.lenis=l;
- document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const id=a.getAttribute('href');const t=id==='#top'||id==='#'?0:document.querySelector(id);if(t===null)return;e.preventDefault();l.scrollTo(t,{offset:0,duration:rm?.6:1.4,easing:x=>1-Math.pow(1-x,4)});history.replaceState(null,'',id)});
+ const l=new Lenis({lerp:rm?.2:.13,wheelMultiplier:1,smoothWheel:true,allowNestedScroll:true,autoRaf:true});window.lenis=l;
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const id=a.getAttribute('href');const t=id==='#top'||id==='#'?0:document.querySelector(id);if(t===null)return;e.preventDefault();l.scrollTo(t,{offset:0,duration:rm?.5:.95,easing:x=>1-Math.pow(1-x,4)});history.replaceState(null,'',id)});
  document.querySelectorAll('dialog').forEach(d=>new MutationObserver(()=>d.open?l.stop():l.start()).observe(d,{attributes:true,attributeFilter:['open']}));
 }
 </script>
-<script src="stage.js?v=20261223a"></script>
+<script src="stage.js?v=20261223c"></script>
 </body>
 </html>

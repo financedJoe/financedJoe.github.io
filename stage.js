@@ -65,6 +65,15 @@ if('IntersectionObserver' in window){
  if(nav.length){const n=new IntersectionObserver(es=>es.forEach(x=>{const a=nav.find(y=>y[1]===x.target)[0];if(x.isIntersecting)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}),{rootMargin:'-45% 0px -54% 0px'});nav.forEach(x=>n.observe(x[1]))}
 }
 
+/* ---------- slow light behind the page, numbers that count up ---------- */
+{const a=document.createElement('div');a.className='amb';a.setAttribute('aria-hidden','true');document.body.prepend(a)}
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;io.unobserve(x.target);
+  const el=x.target,full=el.textContent,t0=performance.now();el.style.fontVariantNumeric='tabular-nums';
+  const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/900)),e=1-Math.pow(1-k,4);el.textContent=k<1?full.replace(/\d+/g,n=>Math.round(n*e)):full;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
+ document.querySelectorAll('.strip strong').forEach(e=>io.observe(e));
+}
+
 if(host)return; /* a page inside the layer leaves the player and the curtain to the page below */
 
 /* ---------- page to page ---------- */
@@ -79,7 +88,7 @@ const stage=window.joeStage={async go(href,push=true){
  if(busy){next=[href,push];return}busy=true;
  try{
   C.querySelector('b').textContent=label(u);C.className='';C.getBoundingClientRect();C.className='in';
-  const closed=wait(rm?260:850);
+  const closed=wait(rm?260:600);
   if(clean(u)===HOME){
    await closed;if(push)history.pushState(null,'',u.href);
    if(layer){layer.remove();layer=null}below(false);document.title=TITLE;
@@ -94,7 +103,7 @@ const stage=window.joeStage={async go(href,push=true){
    if(layer)layer.remove();layer=f;f.title=title;document.title=title;below(true);f.classList.add('on');f.contentWindow.focus();
   }
   at=clean(u);
-  C.className='out';await wait(rm?300:700);C.className='';
+  C.className='out';await wait(rm?300:530);C.className='';
  }catch(e){location.href=u.href;return}
  busy=false;if(next){const n=next;next=null;stage.go(...n)}
 }};
@@ -116,7 +125,10 @@ const ui=()=>{const t=tr[cur];if((used||resume)&&t){$('npt').textContent=t[1];$(
  N.classList.toggle('playing',playing);D.setAttribute('aria-label',playing?'Pause music':'Play joe’s playlist')};
 /* a refresh does reload the player: remember the song and the second it was on */
 addEventListener('pagehide',()=>{try{if(used&&cur>-1)sessionStorage.setItem('music',JSON.stringify([tr[cur][0],pos]))}catch(e){}});
-window.onSpotifyIframeApiReady=api=>{api.createController($('spi'),{uri:resume?uri():pick(),width:300,height:80},c=>{ctl=c;if(pend){pend=false;c.play()}
+window.onSpotifyIframeApiReady=api=>{api.createController($('spi'),{uri:resume?uri():pick(),width:300,height:80},c=>{ctl=c;
+ /* a new song normally adds a browser-history step, which makes Back look stuck: swap songs in place instead */
+ const f=$('sp').querySelector('iframe');if(f){let v=f.src;Object.defineProperty(f,'src',{configurable:true,get:()=>v,set:x=>{v=x;f.contentWindow.location.replace(x)}})}
+ if(pend){pend=false;c.play()}
  c.addListener('playback_update',e=>{const d=e.data;if(!d)return;playing=!d.isPaused;
   if(resume&&playing&&d.duration){const p=resume;resume=null;if(p<d.duration-5000)c.seek(p/1000)}else if(!resume)pos=d.position||0;
   if(d.duration&&!d.isPaused&&d.position<d.duration-1500)ended=false;

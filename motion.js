@@ -5,15 +5,15 @@ const me=document.currentScript,rm=matchMedia('(prefers-reduced-motion: reduce)'
 /* glide scrolling: on for everyone, shorter with reduced motion */
 let l=null;
 if(window.Lenis&&getComputedStyle(document.documentElement).overflow!=='hidden'){
- l=new Lenis({lerp:rm?.16:.06,wheelMultiplier:rm?1:.9,smoothWheel:true,allowNestedScroll:true,autoRaf:true});window.lenis=l;
- document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const id=a.getAttribute('href');const t=id==='#'||id==='#top'?0:document.querySelector(id);if(t===null)return;e.preventDefault();l.scrollTo(t,{offset:0,duration:rm?.6:1.4,easing:x=>1-Math.pow(1-x,4)});history.replaceState(null,'',id)});
+ l=new Lenis({lerp:rm?.2:.13,wheelMultiplier:1,smoothWheel:true,allowNestedScroll:true,autoRaf:true});window.lenis=l;
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const id=a.getAttribute('href');const t=id==='#'||id==='#top'?0:document.querySelector(id);if(t===null)return;e.preventDefault();l.scrollTo(t,{offset:0,duration:rm?.5:.95,easing:x=>1-Math.pow(1-x,4)});history.replaceState(null,'',id)});
 }
 /* scroll reveal */
 const sel=me&&me.dataset.reveal;
 if(sel&&'IntersectionObserver' in window){
  const els=[...document.querySelectorAll(sel)].filter(e=>e.getBoundingClientRect().top>innerHeight*.9);const sib=new Map();
- els.forEach(e=>{const p=e.parentElement,n=sib.get(p)||0;sib.set(p,n+1);e.style.setProperty('--d',Math.min(n,6)*.07+'s');e.classList.add('rv')});
- const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+ els.forEach(e=>{const p=e.parentElement,n=sib.get(p)||0;sib.set(p,n+1);e.style.setProperty('--d',Math.min(n,6)*.045+'s');e.classList.add('rv')});
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -4% 0px',threshold:.02});
  els.forEach(e=>io.observe(e));
 }
 /* contact chooser: a bare mailto opens a blank page for anyone without a mail app */
