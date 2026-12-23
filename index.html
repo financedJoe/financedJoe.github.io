@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>joe. · Yousef Elyan</title>
-<meta name="claude:search" content="A light, minimal one-page personal portfolio for a game production director and project management consultant. Visitors read a playful lowercase intro, click through an interactive sprint board, browse case studies one at a time with a spec panel, scan a dated experience timeline, see a three-step way to work together and copy contact links. Warm cream background, near-black text, deep crimson (#760000) accent. Also called a resume site, CV page or personal homepage.">
+<meta name="claude:search" content="A light, minimal one-page personal portfolio for a game production director and project management consultant. Visitors read a playful lowercase intro, click through an interactive sprint board, open illustrated software and game projects, browse case studies one at a time with a spec panel, scan a dated experience timeline, see a three-step way to work together and copy contact links. Warm cream background, near-black text, deep crimson (#760000) accent. Also called a resume site, CV page or personal homepage.">
 <meta name="description" content="Enterprise-grade production. Indie-speed delivery. Yousef Elyan (Joe): game production and project management consulting for game studios. Studio audits, production setup, pre-production planning, structure and workflows, fractional producer, launch and live ops.">
 <meta name="theme-color" content="#f6f1e9">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -260,16 +260,64 @@ dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:va
 .osel{will-change:transform;position:absolute;left:0;top:0;z-index:2;pointer-events:none;border-radius:11px;box-shadow:0 0 0 2px var(--acc2),0 8px 22px var(--glow);opacity:0;transition:transform .38s var(--ease),width .38s var(--ease),height .38s var(--ease),opacity .3s}
 .onode,.oband{transition:background-color .22s,border-color .22s,color .22s,translate .3s var(--ease)}
 .onode small{transition:color .22s var(--ease)}
+/* projects: two groups, pictures first */
+#projects{padding-top:clamp(44px,6vw,80px)}
+.pg2+.pg2{margin-top:clamp(48px,7vw,84px)}
+.pgh{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}.pgh h3{font-size:clamp(28px,3.6vw,42px)}.pgh span{color:var(--soft);font-size:14.5px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;align-items:start}
+.gm .pj:last-child{grid-column:1/-1}.gm .pj:last-child .im{aspect-ratio:16/6}
+.pj{display:block;width:100%;min-height:0;padding:0;border:0;border-radius:16px;background:none;text-align:left;font-weight:400}
+.pj:first-child{grid-column:1/-1}
+.pj .im{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--col);border:1px solid var(--line);transition:border-color .25s}
+.pj .im>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.pj:hover .im{border-color:var(--acc2)}.pj:hover .im>img{transform:scale(1.03)}
+.pj b{display:block;margin-top:11px;font-size:17px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.pj small{display:block;margin-top:3px;color:var(--soft);font-size:14px;line-height:1.35}
+.pj:first-child b{font-size:clamp(21px,2.4vw,28px)}.pj:first-child small{font-size:15px}
+.im.paper{background:var(--acc)}
+.pj .im.paper>img{position:absolute;height:auto;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pj .im.paper .p1{width:35%;right:7%;top:50%;transform:translateY(-50%) rotate(4deg)}.pj .im.paper .p2{width:62%;left:6%;top:50%;transform:translateY(-50%) rotate(-3deg)}
+.pj:hover .im.paper .p1{transform:translateY(-50%) rotate(6deg)}.pj:hover .im.paper .p2{transform:translateY(-50%) rotate(-4deg)}
+.pj .im.top>img{object-position:50% 22%}
+.im svg{display:block;width:100%;height:100%}
+.pj{gap:0}
+.row2{margin-top:30px}.row2>p{margin:0 0 12px;font-weight:600}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.certs button{display:block;min-height:0;padding:0;border:0;border-radius:10px;background:none;text-align:left}
+.certs img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}.certs button:hover img{border-color:var(--acc2)}
+.certs span{display:block;margin-top:7px;color:var(--soft);font-size:13.5px;font-weight:500;line-height:1.3}
+dialog#pjd{width:100%;max-width:min(980px,94vw);max-height:94vh;margin:auto;padding:0;overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--bg2);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog#pjd::backdrop{background-color:rgba(0,0,0,0);transition:background-color .4s var(--ease),overlay .5s allow-discrete,display .5s allow-discrete}dialog#pjd[open]::backdrop{background-color:var(--shade)}
+.sh{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.sh figure{flex:0 0 100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.sh .z{display:block;width:100%;height:min(54vh,540px);min-height:0;padding:0;border:0;border-radius:0;background:var(--col);overflow:auto;cursor:zoom-in}
+.sh .z img{display:block;width:100%;height:100%;object-fit:contain}
+.sh .z.big{cursor:zoom-out}.sh .z.big img{width:var(--zw,1600px);max-width:none;height:auto}
+.sh .z:focus-visible{outline-offset:-3px}
+.sh figcaption{padding:10px 20px 0;background:var(--bg2);color:var(--soft);font-size:14px}
+@media(max-width:640px){.sh .z{height:40vh}}
+#pjx{position:absolute;top:12px;right:12px;z-index:2;width:44px;min-height:44px;padding:0;justify-content:center;background:var(--bg2)}
+.shn{display:flex;align-items:center;gap:8px;padding:12px 20px 0}.shn button{min-height:44px;padding:0 16px;font-size:14px}.shn span{color:var(--soft);font-size:14px;margin-left:4px}
+.pjt{padding:18px 20px 22px}.pjt h3{font-size:clamp(24px,3vw,34px)}.pjt .rl{margin:6px 0 12px;color:var(--acc2);font-weight:600;font-size:15px}
+.pjt ul{margin:0 0 14px;padding-left:18px;color:var(--soft)}.pjt li{margin:4px 0}
+.pjt .btns .btn,.pjt .btns button{min-height:44px;font-size:15px}
+@media(min-width:760px){.sw .pgrid{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);grid-template-rows:auto auto;gap:22px}.sw .pj:first-child{grid-column:1;grid-row:1/3}
+.sw .pj:first-child,.gm .pj:nth-child(-n+3){display:flex;flex-direction:column;align-items:stretch;align-self:stretch}
+.sw .pj:first-child .im,.gm .pj:nth-child(2) .im,.gm .pj:nth-child(3) .im{flex:1;aspect-ratio:auto;min-height:120px}
+.gm .pgrid{grid-template-columns:repeat(12,minmax(0,1fr));gap:26px 22px}.gm .pj,.gm .pj:last-child{grid-column:span 4}.gm .pj:last-child .im{aspect-ratio:16/9}
+.gm .pj:first-child{grid-column:1/10;grid-row:1/3}.gm .pj:nth-child(2),.gm .pj:nth-child(3){grid-column:10/13}
+.gm .pj:nth-child(2) .im>img,.gm .pj:nth-child(3) .im>img{position:absolute;inset:0}
+.certs{max-width:620px}}
 </style>
 <link rel="stylesheet" href="stage.css?v=20261223c">
 </head>
 <body>
-<a class="skip" href="#work">Skip to content</a>
+<a class="skip" href="#projects">Skip to content</a>
 <div id="loader" aria-hidden="true"><div>studio loading. <b id="pct">0%</b><small>Planning sprint…</small></div></div>
 
 <nav><div class="wrap">
 <a class="logo" href="#top">joe<span>.</span></a>
-<div class="links"><a href="#hire">Services</a><a href="#beyond">Beyond games</a><a href="#structure">Structure</a><a href="#work">Work<sup>12</sup></a><a href="method/">Method</a><a href="#path">Experience</a><a href="#contact">Contact</a></div><button class="theme" id="theme" type="button" aria-label="Switch to dark mode">☾</button>
+<div class="links"><a href="#projects">Projects</a><a href="#hire">Services</a><a href="#beyond">Beyond games</a><a href="#structure">Structure</a><a href="#work">Work<sup>12</sup></a><a href="method/">Method</a><a href="#path">Experience</a><a href="#contact">Contact</a></div><button class="theme" id="theme" type="button" aria-label="Switch to dark mode">☾</button>
 </div></nav>
 
 <header id="top"><div class="glow" id="glow" aria-hidden="true"></div><div class="wrap">
@@ -300,6 +348,13 @@ dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:va
 <div><strong>15+</strong><span>projects delivered at Solaria Interactive</span></div>
 <div><strong>160+</strong><span>people who have worked under me, from IBM to the studios I run</span></div>
 </div></div>
+<section id="projects"><div class="wrap">
+<div class="head"><h2>the <em>projects</em>.</h2><span class="num" id="n0"></span></div>
+<div class="pg2 sw"><div class="pgh"><h3>Software</h3></div><div class="pgrid" id="pjs"></div>
+<div class="row2"><p>Course certificates</p><div class="certs" id="certs"></div></div></div>
+<div class="pg2 gm"><div class="pgh"><h3>Games</h3></div><div class="pgrid" id="pjg"></div>
+<div class="row2"><p>Live operations at Willzic Productions</p><div class="svc" id="pjl"></div></div></div>
+</div></section>
 <div class="wrap offer"><div><small>Start here</small><h3>A production audit, in 1 to 2 weeks</h3><p>Your top five risks and a 30-day fix plan.</p><details class="mini"><summary>How it works</summary><p>I score how your studio plans, tracks and ships against 40 checks, then hand back the top five risks and a 30-day fix plan your team can run without me. Scope and fee are agreed together on a free intro call.</p></details></div><div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Intro%20call">Book a free intro call</a><a class="btn" href="#hire">See all six packages</a></div></div>
 
 <div class="wrap allbar"><span>This is the short version. Tap any <i>+</i> for the detail.</span><button id="all" type="button" aria-pressed="false">Open everything</button></div>
@@ -320,18 +375,13 @@ dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:va
 </div></div></section>
 
 <section id="beyond" class="bey"><div class="wrap">
-<div class="head"><h2>beyond <em>games</em>.</h2><span class="num"><b>3</b> cases outside games</span></div>
+<div class="head"><h2>beyond <em>games</em>.</h2><a class="go" href="#projects">See the software projects</a></div>
 <p class="intro">Not a game studio? I also take on project management for any team that has to ship on time.</p><details class="mini"><summary>What that covers</summary><p>Setting up how projects are run, keeping delivery on track, and rolling out the tools that hold it together.</p></details>
 <div class="beyo">
 <div><details class="mini"><summary><b>PMO and process setup</b></summary><p>A project management function built from zero: structure, roles, workflows, templates and standards, plus training for the people who run it.</p></details></div>
 <div><details class="mini"><summary><b>Delivery and governance</b></summary><p>Sprint and milestone plans, reporting lines, status reporting to owners and stakeholders, and requirements kept visible to everyone.</p></details></div>
 <div><details class="mini"><summary><b>Risks and dependencies</b></summary><p>Dependencies mapped across teams before work starts, blockers removed early, and conflicts resolved before they cost a deadline.</p></details></div>
 <div><details class="mini"><summary><b>Systems and tool rollouts</b></summary><p>ERP implementation, Jira setup and automation, and moving manual operations onto digital processes, with cost tracking and documentation kept up.</p></details></div>
-</div>
-<div class="beyc">
-<article><small>IBM · e-commerce</small><h3>Style<span class="ar">ك</span>, an e-commerce app</h3><p>Project Manager Intern on a product built by 50 interns across squads, to market standards, in a summer.</p><details class="mini"><summary>What I did</summary><ul><li>Designed the cross-squad workflow so squads worked in parallel</li><li>Owned the sprint schedule and reporting lines</li><li>Ran sprint planning with the business analyst leads and architecture workshops with the lead architect</li><li>Built the product backlog and Jira work breakdown with the batch</li><li>Prototyped an AI-assisted Scrum workflow</li></ul></details></article>
-<article><small>Smart Construction · ERP</small><h3>Odoo ERP implementation</h3><p>Associate Project Manager, Sep 2026 to now, on the Odoo rollout and the move of company operations to digital processes.</p><details class="mini"><summary>What I did</summary><ul><li>Assigned PM for the Odoo ERP implementation</li><li>Digitising the company’s operations processes</li><li>Came in knowing the operations: a year there first as an accounting intern, on inventory audits, usage and cost analysis, site logs with engineers and PMs, and cheque tracking with the treasury</li></ul></details></article>
-<article><small>Solaria Interactive · PMO</small><h3>A PM department from zero</h3><p>As Head Project Manager I founded the project management department and set the standards the whole company now uses.</p><details class="mini"><summary>What I did</summary><ul><li>All workflows, templates and standards, company-wide</li><li>Trained junior project managers on company policy</li><li>Coordinated between ownership, clients and department heads</li><li>Wrote the CEO- and COO-approved PM Program Paper and Development Handbook</li><li>Moved issue tracking into Jira with end-to-end automation</li></ul></details></article>
 </div>
 <div class="beyl"><p>The method doesn’t change between a game and a business: <em>one source of truth</em> for the work, dependencies planned ahead, and acceptance criteria on every task. Only the vocabulary does.</p><div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Project%20management%20intro%20call">Book a free intro call</a><a class="btn" href="https://www.linkedin.com/in/yousefelyan" target="_blank" rel="noopener">Full history on LinkedIn ↗</a></div></div>
 </div></section>
@@ -384,6 +434,7 @@ dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:va
 </div></section>
 
 <dialog id="letter" tabindex="-1" data-lenis-prevent aria-label="Recommendation letter from Solaria Interactive"><div class="dhead"><b>Recommendation · Kerven Wolf Sincere, Founder &amp; CEO, Solaria Interactive</b><button id="closel" type="button">Close</button></div><img src="solaria-recommendation.jpg" alt="Letter of recommendation for Yousef Elyan from the Founder and CEO of Solaria Interactive LLC, dated October 23, 2025"><p class="quote">“Yousef is, without question, the kind of leader who uplifts those around him.”</p></dialog>
+<dialog id="pjd" tabindex="-1" data-lenis-prevent aria-labelledby="pjh"><button id="pjx" type="button" aria-label="Close">✕</button><div class="sh" id="sh"></div><div class="shn" id="shn"></div><div class="pjt" id="pjt"></div></dialog>
 <dialog id="mailbox" tabindex="-1" data-lenis-prevent aria-label="Contact Joe"><button class="x" id="mbx" type="button" aria-label="Close">✕</button><h3>Let’s talk</h3><p>Pick how you’d like to reach me. I reply within a day (Cairo, UTC+2).</p><div class="mopts">
 <a class="btn" id="mgm" target="_blank" rel="noopener">Gmail <small>opens in your browser</small></a>
 <a class="btn" id="mol" target="_blank" rel="noopener">Outlook <small>opens in your browser</small></a>
@@ -435,6 +486,53 @@ $('rw').addEventListener('click',()=>{wi=(wi+1)%words.length;$('rw').textContent
 if(!reduce)setInterval(()=>{if(document.activeElement!==$('rw')){wi=(wi+1)%words.length;$('rw').textContent=words[wi]}},2600);
 const hd=document.getElementById('top'),gl=document.getElementById('glow');let gq=null;hd.addEventListener('pointermove',e=>{const x=e.clientX,y=e.clientY;if(gq)return;gq=requestAnimationFrame(()=>{gq=null;const r=hd.getBoundingClientRect();gl.style.transform=`translate3d(${x-r.left}px,${y-r.top}px,0)`})},{passive:true});
 $('glow').style.cssText='';
+/* projects: each one opens its pictures first, then the facts */
+{
+const I=(f,c,a)=>({f:'projects/'+f+'.jpg',c,a:a||c});
+const sol='Head of Development, Solaria Interactive';
+const soft=[
+ {n:'Styleك, an e-commerce app',r:'Project Manager Intern, IBM',s:'50 interns across squads, one summer',
+  tile:`<span class="im paper"><img class="p1" src="projects/ibm-letter.jpg" alt=""><img class="p2" src="projects/ibm-certificate.jpg" alt=""></span>`,
+  im:[I('ibm-certificate','Signed certificate, IBM Consulting FutureNow Center Egypt'),I('ibm-letter','Stamped letter from IBM Egypt HR. My ID number is covered.')],
+  f:['Designed the workflow that let squads work in parallel','Wrote the Summer Internship 2026 Playbook','Owned the sprint schedule and reporting lines']},
+ {n:'Limewize',r:'Project Manager',s:'Online learning platform',
+  tile:`<span class="im"><img src="projects/limewize-tile.jpg" alt=""></span>`,
+  im:[I('limewize-flow','User flow, from sign-up to course complete'),I('limewize-use-case','Use cases for visitors, students, instructors and admins'),I('limewize-activity','Activity diagram, from building a course to completing it')],
+  f:['Every step in the diagrams points to its backlog item','Covers course building, quizzes, grading and live classes']},
+ {n:'Odoo ERP rollout',r:'Associate Project Manager, Smart Construction',s:'Smart Construction, in progress',
+  tile:`<span class="im"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="var(--col)"/><g fill="var(--card)" stroke="var(--line)" stroke-width="1.5"><rect x="38" y="48" width="66" height="86" rx="5" transform="rotate(-9 71 91)"/><rect x="50" y="45" width="66" height="86" rx="5" transform="rotate(5 83 88)"/></g><g stroke="var(--soft)" stroke-width="3" stroke-linecap="round" opacity=".55" transform="rotate(5 83 88)"><path d="M60 63h34M60 76h46M60 89h40M60 102h46M60 115h26"/></g><path d="M136 90h36m-11-10 11 10-11 10" fill="none" stroke="var(--acc2)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="192" y="42" width="96" height="96" rx="12" fill="var(--acc)"/><g fill="#fff"><rect x="206" y="56" width="30" height="30" rx="6"/><rect x="244" y="56" width="30" height="30" rx="6" opacity=".55"/><rect x="206" y="94" width="30" height="30" rx="6" opacity=".55"/><rect x="244" y="94" width="30" height="30" rx="6" opacity=".8"/></g></svg></span>`,
+  im:[],f:['Moving a construction company from paper and spreadsheets to one system','Assigned project manager since September 2026','Worked there first as an accounting intern, so I know the processes being replaced']}
+];
+const pic=(f,c='')=>`<span class="im ${c}"><img src="projects/${f}.jpg" alt=""></span>`;
+const games=[
+ {n:'Kaiju Revolution',r:sol,s:'Solaria Interactive',tile:pic('kaiju-city'),im:[I('kaiju-city','City gameplay'),I('kaiju-mobile','Mobile gameplay and controls')],f:['Held the roadmap and staffing','Tracked cost against progress'],u:'https://www.roblox.com/games/17253714789/Kaiju-Revolution',l:'Play on Roblox'},
+ {n:'Titanage REVAMP',r:sol,s:'Solaria Interactive',tile:pic('titanage-town'),im:[I('titanage-town','The town square'),I('titanage-street','Main street'),I('titanage-arches','Market side')],f:['Held the roadmap and staffing','Tracked cost against progress'],u:'https://www.roblox.com/communities/672765555/Titanage-REVAMP',l:'See it on Roblox'},
+ {n:'Starfall',r:'Project Manager, Solaria Interactive',s:'Solaria Interactive',tile:pic('starfall-teaser'),im:[I('starfall-teaser','Teaser art'),I('starfall-soldier','Teaser art, lone soldier')],f:[]},
+ {n:'CyberNet BETA',r:sol,s:'Solaria Interactive',tile:pic('cybernet-art'),im:[I('cybernet-art','Official art from the game’s Roblox page')],f:['More than 1M visits on Roblox','Held the roadmap and staffing','Tracked cost against progress'],u:'https://www.roblox.com/games/94098365156148/CyberNet-BETA',l:'Play on Roblox'},
+ {n:'The Last Dance',r:sol,s:'Oathcrown, under Solaria',tile:pic('tld-knight','top'),im:[I('tld-knight','Official image from Oathcrown’s Roblox community')],f:['Oathcrown’s game, run as part of my Solaria roles'],u:'https://www.roblox.com/communities/15749575/OATHCROWN',l:'Oathcrown on Roblox'},
+ {n:'Escape from Roblox',r:'Project Manager, Noobly Studios',s:'Noobly Studios, in beta',tile:pic('efr-logo'),im:[I('efr-logo','Official art from the game’s Roblox page'),I('efr-soldier','Official art from the game’s Roblox page')],f:['In beta, with about 947K visits'],u:'https://www.roblox.com/games/131734762450209/EFR',l:'Play on Roblox'}
+];
+const certs=[['intro','Introduction to Project Management','PEBKHJM8CV9P'],['foundations','Project Management Foundations, Initiation, and Planning','AWPI2AHBE172'],['lifecycle','Project Lifecycle, Information Sharing, and Risk Management','RVGU76XUWH97']]
+ .map(([f,n,v])=>({n,r:'Coursera, September 2026',im:[I('cert-'+f,'Course certificate')],f:[],u:'https://coursera.org/verify/'+v,l:'Verify on Coursera',th:f}));
+const all=[...soft,...games,...certs];
+const card=x=>`<button class="pj" type="button" data-p="${all.indexOf(x)}">${x.tile}<b>${esc(x.n)}</b><small>${esc(x.s)}</small></button>`;
+$('pjs').innerHTML=soft.map(card).join('');$('pjg').innerHTML=games.map(card).join('');
+$('certs').innerHTML=certs.map(x=>`<button type="button" data-p="${all.indexOf(x)}"><img src="projects/cert-${x.th}.jpg" alt="" loading="lazy"><span>${esc(x.n)}</span></button>`).join('');
+const D=$('pjd'),S=$('sh');let at=0,cnt=0;
+const go=i=>{at=Math.max(0,Math.min(cnt-1,i));S.scrollTo({left:at*S.clientWidth,behavior:reduce?'auto':'smooth'})};
+const mark=()=>{const s=$('shn').querySelector('span');if(!s)return;s.textContent=`${at+1} of ${cnt}`;$('shp').disabled=at===0;$('shx').disabled=at===cnt-1};
+const show=x=>{at=0;cnt=x.im.length;S.hidden=!cnt;S.style.display=cnt?'':'none';
+ S.innerHTML=x.im.map(m=>`<figure><button class="z" type="button" aria-label="Zoom: ${esc(m.a)}"><img src="${m.f}" alt="${esc(m.a)}"></button><figcaption>${esc(m.c)}</figcaption></figure>`).join('');
+ $('shn').style.display=cnt>1?'':'none';$('shn').innerHTML=cnt>1?'<button id="shp" type="button">Previous</button><button id="shx" type="button">Next</button><span aria-live="polite"></span>':'';mark();
+ $('pjt').innerHTML=`<h3 id="pjh">${esc(x.n)}</h3><p class="rl">${esc(x.r)}</p>${x.f.length?`<ul>${x.f.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}<div class="btns">${x.u?`<a class="btn main" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.l)} ↗</a>`:''}<button id="pjc" type="button">Close</button></div>`;
+ D.showModal();D.scrollTop=0;S.scrollLeft=0;D.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)show(all[+b.dataset.p]);if(e.target===D||e.target.closest('#pjc,#pjx'))D.close();
+ if(e.target.closest('#shp'))go(at-1);if(e.target.closest('#shx'))go(at+1);
+ const z=e.target.closest('.z');if(z){const im=z.firstChild,big=z.classList.toggle('big');im.style.setProperty('--zw',Math.min(im.naturalWidth,Math.max(z.clientWidth*2.4,900))+'px');if(!big)z.scrollTo(0,0)}});
+S.addEventListener('scroll',()=>{const i=Math.round(S.scrollLeft/S.clientWidth);if(i!==at){at=i;}mark()},{passive:true});
+D.addEventListener('keydown',e=>{if(cnt>1&&!e.target.closest('.z.big')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();go(at+(e.key==='ArrowRight'?1:-1))}});
+$('n0').innerHTML=`<b>${soft.length}</b> software · <b>${games.length}</b> games`;
+}
 /* work index */
 const work=[
  {t:'Building a PM department from zero',k:'60–100+ contributors',tag:'Solaria Interactive · governance',d:'Founded Solaria\u2019s project management department and the company-wide workflow it runs on: intake, backlog structure, sprint rhythm, status flow and reporting. I wrote the PM Program Paper and the Development Program & Handbook, set the rules every project followed, and grew the department from me alone to a team of trained PMs.',spec:[['Scale','60–100+ contributors'],['Wrote','PM Program Paper, Development Handbook'],['Built','Department, roles, reporting lines'],['Period','Apr 2025 – Dec 2026']],u:'https://discord.gg/V7r2YbGEKf',l:'Solaria Interactive community'},
@@ -508,7 +606,7 @@ const now=[
  {org:'Aquartz Studios',t:'Project Manager',d:'Runs project delivery for a Roblox studio building its own games, from prototype to post-launch updates.',w:'Current',u:'https://aquartzstudios.com/#team',l:'Aquartz Studios'},
  {org:'HammerDev',t:'Project Coordinator',d:'Author of the HammerDev Development Program: squads, sprint rhythm, status flow and dependency planning.',w:'Current',u:'https://www.roblox.com/communities/318915049',l:'HammerDev on Roblox'},
  {org:'Noobly Studios',t:'Project Manager',d:'Project management on Escape from Roblox (EFR), the studio\u2019s game, now in beta (about 947K visits).',w:'Roblox studio',u:'https://www.roblox.com/games/131734762450209/EFR',l:'Escape from Roblox'},
- {org:'Smart Construction',t:'Associate Project Manager',d:'Assigned PM for the Odoo ERP implementation and the move of company operations to digital processes.',w:'Sep 2026 to now',u:'#beyond',l:'See the case'}
+ {org:'Smart Construction',t:'Associate Project Manager',d:'Assigned PM for the Odoo ERP implementation and the move of company operations to digital processes.',w:'Sep 2026 to now',u:'#projects',l:'See the project'}
 ];
 const past=[
  ['Dec 2025 – Dec 2026','Head Project Manager, Solaria Interactive','Founded the PM department and its company-wide workflows, trained junior PMs, launched a full-lifecycle internship program. 15+ projects delivered across the studio.','https://discord.gg/V7r2YbGEKf','Solaria Interactive community','letter'],
@@ -539,6 +637,8 @@ const proof=[['Solaria Interactive and studios I\u2019ve run',[['Kaiju Revolutio
  ['Other studios I project-manage',[['Escape from Roblox (EFR)','https://www.roblox.com/games/131734762450209/EFR'],['Noobly Studios','https://www.roblox.com/communities/35288134']]],
  ['Willzic Productions, games I run live ops for',[['Urban Graffiti','https://www.roblox.com/games/124675142564227/Urban-Graffiti'],['A Very Deep Pool','https://www.roblox.com/games/16539629369/A-Very-Deep-Pool'],['Get Chased by Hulk','https://www.roblox.com/games/101527854251487/Get-Chased-by-Hulk'],['Roller Life','https://www.roblox.com/games/80379629003961/Roller-Life'],['Dress My Room','https://www.roblox.com/games/97346690830559/Dress-My-Room'],['Project Clutch Up','https://www.roblox.com/games/90861052496961/Project-Clutch-Up'],['Top Corner Free Kick','https://www.roblox.com/games/75402278775496/Top-Corner-Free-Kick']]]];
 $('games').innerHTML=proof.map(([h,g])=>`<small class="pg">${esc(h)}</small>`+g.map(([a,b])=>`<a class="chip" href="${esc(b)}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join('')).join('');
+
+$('pjl').innerHTML=proof[2][1].map(([a,b])=>`<a class="chip" href="${esc(b)}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join('');
 
 /* consulting */
 const pk=[
